@@ -96,6 +96,32 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" hreflang="zh-CN" href="https://cutguild.com/">
   <link rel="alternate" hreflang="en" href="https://cutguild.com/en/">
+<!-- mirror-language-redirect -->
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get("lang") === "zh") {
+      document.cookie = "lang=zh; Path=/; Max-Age=31536000; SameSite=Lax";
+      return;
+    }
+    if (q.get("lang") === "en") {
+      location.replace("https://cutguild.com/en/");
+      return;
+    }
+    var m = document.cookie.match(/(?:^|;\s*)lang=(en|zh)/);
+    if (m && m[1] === "zh") return;
+    if (m && m[1] === "en") {
+      location.replace("https://cutguild.com/en/");
+      return;
+    }
+    var ua = (navigator.userAgent || "").toLowerCase();
+    if (/bot|crawl|spider|slurp|bing|google|yandex|baidu|facebook|twitter/.test(ua)) return;
+    var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    if (lang && !/^zh/i.test(lang)) location.replace("https://cutguild.com/en/");
+  } catch (e) {}
+})();
+</script>
   <meta name="baidu-site-verification" content="codeva-2h3yAs3IB0" />
 </head>
 <body>
@@ -182,7 +208,7 @@
       <h3>买断授权</h3>
       <div class="amount">¥99 <span style="font-size:14px;color:var(--dim);text-decoration:line-through">¥169</span></div>
       <p class="license-main">首发价，之后恢复 ¥169</p>
-      <p class="license-sub">一次买断，永久使用当前大版本；当前大版本内的更新免费。未来大版本以发布公告为准。</p>
+      <p class="license-sub">一次买断，永久使用当前大版本；当前大版本内的更新免费。</p>
       <ul>
         <li>去掉 10 条素材上限</li>
         <li>批量导出所有片段</li>
@@ -207,7 +233,7 @@
   <details><summary>买了不满意能退吗？</summary>
     <p>未激活的话，7 天内可以全额退款。已激活如果遇到解决不了的技术问题，也可以退。发邮件到 hi@cutguild.com 就行。</p></details>
   <details><summary>以后更新要另外付费吗？</summary>
-    <p>当前大版本内的更新免费，已购买的版本继续可用。未来大版本以发布公告为准。</p></details>
+    <p>当前大版本内的更新免费，已购买的版本继续可用。</p></details>
   <details><summary>换电脑了怎么办？</summary>
     <p>在设置里点「解除本机授权」，再到新电脑上激活即可。旧电脑不在了也没关系，可以用购买邮箱验证后移除旧设备。</p></details>
   <details><summary>激活码能用在几台电脑？</summary>
