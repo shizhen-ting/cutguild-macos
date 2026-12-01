@@ -3,7 +3,7 @@
 **macOS 上的无损批量粗剪工具。**  
 不重新编码，只按关键帧切原片数据；一次导入整个文件夹，标记片段后批量导出。
 
-[官网](https://cutguild.com/) · [下载 0.6.13](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.13) · [安装说明](https://shizhen-ting.github.io/cutguild-macos/install.html) · [更新日志](https://cutguild.com/changelog.html)
+[官网](https://cutguild.com/) · [下载 0.6.13](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.13) · [安装说明](https://cutguild.com/download/install-guide.pdf) · [更新日志](https://cutguild.com/changelog.html)
 
 ![CutGuild 主界面](docs/assets/shot-main.jpg)
 
@@ -115,7 +115,7 @@ SHA256: a8930a6d12525a39556f55e780186ba67e13f1c8213537b53da38c27dc65bb26
 更完整的图文步骤：
 
 ```text
-https://shizhen-ting.github.io/cutguild-macos/install.html
+https://cutguild.com/download/install-guide.pdf
 ```
 
 ## 免费版与授权
