@@ -1,5 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://shizhen-ting.github.io/cutguild-macos/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://shizhen-ting.github.io/cutguild-macos/install.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cutguild.com/</loc><lastmod>2026-11-25</lastmod><priority>1.0</priority></url>
+  <url><loc>https://cutguild.com/buy.html</loc><lastmod>2026-11-25</lastmod><priority>0.9</priority></url>
+  <url><loc>https://cutguild.com/changelog.html</loc><lastmod>2026-11-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://cutguild.com/terms.html</loc><lastmod>2026-11-25</lastmod><priority>0.3</priority></url>
+  <url><loc>https://cutguild.com/privacy.html</loc><lastmod>2026-11-25</lastmod><priority>0.3</priority></url>
+  <url><loc>https://cutguild.com/refund.html</loc><lastmod>2026-11-25</lastmod><priority>0.4</priority></url>
+
+  <url><loc>https://cutguild.com/en/</loc><lastmod>2026-11-26</lastmod><priority>0.9</priority></url>
+  <url><loc>https://cutguild.com/en/buy.html</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cutguild.com/en/changelog.html</loc><lastmod>2026-11-26</lastmod><priority>0.5</priority></url>
+  <url><loc>https://cutguild.com/en/terms.html</loc><lastmod>2026-11-26</lastmod><priority>0.3</priority></url>
+  <url><loc>https://cutguild.com/en/privacy.html</loc><lastmod>2026-11-26</lastmod><priority>0.3</priority></url>
+  <url><loc>https://cutguild.com/en/refund.html</loc><lastmod>2026-11-26</lastmod><priority>0.4</priority></url>
+  <url><loc>https://cutguild.com/download.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cutguild.com/en/download.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cutguild.com/help.html</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://cutguild.com/en/help.html</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://cutguild.com/devices.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
+  <url><loc>https://cutguild.com/en/devices.html</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://cutguild.com/guide-batch-cut.html</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://cutguild.com/en/guide-batch-cut.html</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://cutguild.com/guide-lossless-vs-transcode.html</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://cutguild.com/en/guide-lossless-vs-transcode.html</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://cutguild.com/guide-choose-editor.html</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://cutguild.com/en/guide-choose-editor.html</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
 </urlset>

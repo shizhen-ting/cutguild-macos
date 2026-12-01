@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://shizhen-ting.github.io/cutguild-macos/sitemap.xml
+
+Sitemap: https://cutguild.com/sitemap.xml

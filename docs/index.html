@@ -3,187 +3,233 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CutGuild 首剪 — macOS 无损批量粗剪工具</title>
-<meta name="description" content="CutGuild 首剪是一款 macOS 无损批量粗剪工具：按关键帧切 MP4/MOV，不重新编码，保留原画质；支持批量导入、片段标记、批量导出。">
-<meta name="keywords" content="CutGuild,首剪,macOS视频剪辑,无损剪辑,批量剪辑,不转码,MP4,MOV,H.264,HEVC,ProRes,Final Cut Pro 粗剪">
-<meta name="robots" content="index,follow">
-<link rel="icon" href="assets/icon.png">
-<link rel="canonical" href="https://cutguild.com/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="CutGuild 首剪 — macOS 无损批量粗剪工具">
-<meta property="og:description" content="不重新编码，按关键帧切原片；批量导入、标记片段、批量导出。">
-<meta property="og:url" content="https://shizhen-ting.github.io/cutguild-macos/">
-<meta property="og:image" content="https://cutguild.com/assets/og.png">
-<meta property="og:site_name" content="CutGuild 首剪">
-<meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CutGuild 首剪 — macOS 无损批量粗剪">
-<meta name="twitter:description" content="不重新编码，按关键帧切原片；批量导入、标记片段、批量导出。">
+<title>CutGuild 首剪 — macOS 无损批量粗剪</title>
+<meta name="description" content="CutGuild 是 macOS 上的无损批量粗剪工具：不转码、不重新编码，批量把长视频切成多条，画质零损失。">
+<meta property="og:title" content="CutGuild 首剪 — macOS 无损批量粗剪">
+<meta property="og:description" content="整批素材一起切，一次批量导出；无损剪切原片，画质保持原样。">
+<link rel="icon" href="/assets/icon.png">
 <style>
-  :root{--bg:#120E0B;--panel:#1A1511;--panel2:#211A14;--line:#2A211A;--text:#F6EBDC;--dim:#AA987D;--gold:#E8B473;--gold-hi:#F2CE97;--ok:#7FC49A}
+  :root{
+    --bg:#120E0B; --panel:#1A1511; --line:#2A211A;
+    --text:#F6EBDC; --dim:#AA987D; --gold:#E8B473; --gold-hi:#F2CE97;
+  }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif}
-  a{color:var(--gold);text-decoration:none}a:hover{color:var(--gold-hi)}
+  html,body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--gold);text-decoration:none}
+  a:hover{color:var(--gold-hi)}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  header{display:flex;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
-  header img{width:32px;height:32px;border-radius:8px}
-  header strong{font-size:16px;color:var(--gold)}
-  header nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:10px 18px;border-radius:9px;font-weight:700;font-size:14px}
-  .primary{background:var(--gold);color:#2A1B0C}.primary:hover{background:var(--gold-hi);color:#2A1B0C}
-  .ghost{border:1px solid var(--line);color:var(--text)}.ghost:hover{border-color:var(--gold);color:var(--gold)}
-  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:64px 0 44px}
-  .hero h1{font-size:48px;line-height:1.15;margin:12px 0 12px;letter-spacing:-1px}
-  .hero h1 span{color:var(--gold)}
-  .lead{color:var(--dim);font-size:17px;max-width:560px}
-  .hero .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-  .hero img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 80px rgba(0,0,0,.35)}
-  .kicker{color:var(--gold);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-  .meta{color:var(--dim);font-size:12px;margin-top:10px}
-  section{padding:42px 0;border-top:1px solid var(--line)}
-  h2{font-size:28px;margin:0 0 8px}
-  .section-lead{color:var(--dim);margin:0 0 22px;max-width:720px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-  .card h3{font-size:16px;margin:0 0 6px;color:var(--gold)}
-  .card p{color:var(--dim);font-size:14px;margin:0}
-  .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .shots img{width:100%;border-radius:12px;border:1px solid var(--line)}
-  .format{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--dim);font-size:14px;margin:18px 0}
-  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin:9px 0}
-  summary{cursor:pointer;font-weight:600}
-  details p{color:var(--dim);font-size:14px;margin:10px 0 0}
-  .cta{text-align:center;padding:58px 0}
-  .cta h2{font-size:30px}
-  footer{padding:34px 0 54px;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
-  footer a{margin-right:14px}
-  @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:40px}.hero h1{font-size:38px}.grid,.shots,.format{grid-template-columns:1fr}}
+  header{display:flex;align-items:center;gap:12px;padding:22px 0}
+  header img{width:34px;height:34px;border-radius:8px}
+  header .name{font-size:19px;font-weight:600;letter-spacing:.3px}
+  header .sub{color:var(--dim);font-size:13px;margin-left:6px}
+  header nav{margin-left:auto;display:flex;gap:22px;font-size:14px}
+  header nav a{color:var(--dim)} header nav a:hover{color:var(--text)}
+
+  .hero{padding:56px 0 40px;text-align:center}
+  .hero img.icon{width:96px;height:96px;border-radius:22px;box-shadow:0 18px 60px rgba(232,180,115,.18)}
+  h1{font-size:44px;line-height:1.25;margin:26px 0 14px;font-weight:700;letter-spacing:.5px}
+  .lead{font-size:18px;color:var(--dim);max-width:620px;margin:0 auto 30px}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:10px;
+    font-size:15px;font-weight:600;border:1px solid var(--line)}
+  .btn.primary{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#2A1B0C;border-color:transparent}
+  .btn.ghost{color:var(--text);background:rgba(255,255,255,.03)}
+  .meta{color:var(--dim);font-size:13px;margin-top:16px}
+
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;margin:0 0 10px;font-weight:650}
+  .section-lead{color:var(--dim);margin:0 0 32px;max-width:640px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;color:var(--dim);font-size:14.5px}
+  .stage{position:relative;border-radius:18px;padding:12px;
+    background:linear-gradient(180deg,#1C1611,#141009);border:1px solid #2B2119}
+  .stage::after{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .shot{width:100%;height:auto;border-radius:10px;display:block;background:#120E0B}
+  .shot-cap{color:var(--dim);font-size:13px;text-align:center;margin-top:18px}
+
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--dim);font-weight:500;font-size:13px}
+  td:first-child{color:var(--text)}
+  .yes{color:var(--gold)} .no{color:#6E6153}
+
+  .price{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  table th:nth-child(2),table td:nth-child(2){background:rgba(232,180,115,0.06)}
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .plan h3{margin:0 0 6px;font-size:18px}
+  .plan .amount{font-size:34px;font-weight:700;margin:10px 0 4px}
+  .plan ul{margin:14px 0 0;padding-left:18px;color:var(--dim);font-size:14.5px}
+  .plan li{margin:6px 0}
+
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{cursor:pointer;font-size:16px;font-weight:550}
+  details p{color:var(--dim);margin:10px 0 0;font-size:14.5px}
+
+  footer{padding:40px 0 60px;color:var(--dim);font-size:13.5px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  footer .sep{opacity:.4}
+  @media (max-width:860px){
+    h1{font-size:32px} .grid{grid-template-columns:1fr} .price{grid-template-columns:1fr}
+    header nav{display:none}
+  }
+  .license-main{margin:6px 0 4px;color:var(--text);font-size:15px;font-weight:600}
+  .license-sub{margin:0;color:var(--dim);font-size:13px;line-height:1.6}
 </style>
 <script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"SoftwareApplication",
-  "name":"CutGuild 首剪",
-  "alternateName":"CutGuild",
-  "operatingSystem":"macOS 14+",
-  "applicationCategory":"MultimediaApplication",
-  "applicationSubCategory":"Video Editor",
-  "description":"macOS 无损批量粗剪工具：按关键帧切 MP4/MOV，不重新编码，支持批量导入和批量导出。",
-  "url":"https://cutguild.com/",
-  "downloadUrl":"https://cutguild.com/download.html",
-  "softwareVersion":"0.6.13",
-  "image":"https://cutguild.com/assets/og.png",
-  "screenshot":"https://cutguild.com/assets/shot-main.jpg",
-  "offers":{"@type":"Offer","price":"99","priceCurrency":"CNY","availability":"https://schema.org/InStock"},
-  "publisher":{"@type":"Organization","name":"CutGuild","url":"https://cutguild.com/"}
-}
+{"@context":"https://schema.org","@type":"SoftwareApplication",
+"name":"CutGuild 首剪","alternateName":"CutGuild","applicationCategory":"MultimediaApplication",
+"operatingSystem":"macOS 14+","description":"CutGuild 是 macOS 上的无损批量粗剪工具：不转码、不重新编码，批量把长视频切成多条，画质零损失。",
+"url":"https://cutguild.com/","downloadUrl":"https://cutguild.com/download/CutGuild-0.6.13.zip",
+"offers":{"@type":"Offer","price":"99","priceCurrency":"CNY"}}
 </script>
+  <meta name="baidu-site-verification" content="codeva-8wjOOcC92" />
+  <meta name="msvalidate.01" content="88213B8B7CECD3A01152944952CF9053">
+  <link rel="canonical" href="https://cutguild.com/">
+  <meta property="og:url" content="https://cutguild.com/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="CutGuild">
+  <meta property="og:image" content="https://cutguild.com/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="zh-CN" href="/">
+  <link rel="alternate" hreflang="en" href="/en/">
+  <meta name="baidu-site-verification" content="codeva-2h3yAs3IB0" />
 </head>
 <body>
 <div class="wrap">
+
 <header>
-  <img src="assets/icon.png" alt="CutGuild 图标">
-  <strong>CutGuild 首剪</strong>
+  <img src="/assets/icon.png" alt="">
+  <span class="name">CutGuild</span><span class="sub">macOS 无损批量粗剪</span>
   <nav>
     <a href="#features">功能</a>
-    <a href="#formats">格式</a>
-    <a href="install.html">安装</a>
-    <a href="https://cutguild.com/download.html">官方下载</a>
-    <a href="https://github.com/shizhen-ting/cutguild-macos/releases">GitHub Releases</a>
+    <a href="#compare">对比</a>
+    <a href="#pricing">价格</a>
+    <a href="#faq">常见问题</a>
+    <a href="/download.html">下载</a>
+    <a href="/help.html">帮助</a>
+    <a href="/changelog.html">更新日志</a>
+    <a href="https://github.com/shizhen-ting/cutguild-macos" target="_blank" rel="noopener">GitHub</a>
+    <a href="/en/">English</a>
   </nav>
 </header>
 
-<div class="hero">
-  <div>
-    <div class="kicker">macOS · 无损 · 批量粗剪</div>
-    <h1>先粗剪，<br><span>不转码。</span></h1>
-    <p class="lead">CutGuild 首剪按关键帧切原片数据，不重新编码。一次导入整个文件夹，标记片段后批量导出，画质、码率、拍摄时间都保持原样。</p>
-    <div class="actions">
-      <a class="btn primary" href="https://cutguild.com/download.html">下载 macOS 版</a>
-      <a class="btn ghost" href="install.html">查看安装说明</a>
-    </div>
-    <div class="meta">v0.6.13 · macOS 14+ · Apple 芯片 / Intel · 一次买断</div>
+<section class="hero" style="border-top:0;padding-top:36px">
+  <img class="icon" src="/assets/icon.png" alt="CutGuild">
+  <h1>整批素材一起切<br>一次批量导出</h1>
+  <p class="lead">无损剪切原片，不重新编码，画质保持原样。<br>拖进来，全部切完，一次导出所有片段。</p>
+  <div class="cta">
+    <a class="btn primary" href="/download/CutGuild-0.6.13.zip">下载 Mac 版</a>
+    <a class="btn ghost" href="#features">看看能做什么</a>
   </div>
-  <img src="assets/shot-main.jpg" alt="CutGuild 主界面：素材、预览和时间轴">
-</div>
+  <p class="meta">当前版本 0.6.13 · macOS 14 及以上 · Apple 芯片与 Intel</p>
+  <p class="meta">系统要求：macOS 14 及以上 · Apple 芯片或 Intel · 约 30 MB 磁盘空间 · 激活和更新需要联网</p>
+</section>
 
 <section id="features">
-  <h2>为“先过一遍素材”设计</h2>
-  <p class="section-lead">适合无人机、相机、手机素材的快速粗剪；删掉废片后，再进 Final Cut Pro、Premiere 或 Resolve 精剪。</p>
+  <h2>为什么用它</h2>
+  <p class="section-lead">剪片最烦的不是剪，是等转码、是找不到准点、是一条条重复。</p>
   <div class="grid">
-    <div class="card"><h3>无损剪切</h3><p>按关键帧切原片，不重新编码，导出画质和码率不变。</p></div>
-    <div class="card"><h3>批量导入与导出</h3><p>一次导入整个文件夹，按文件名排序，多段标记后统一导出。</p></div>
-    <div class="card"><h3>逐帧粗剪</h3><p>入点/出点、拆分、撤销重做，快速处理长素材。</p></div>
-    <div class="card"><h3>保留拍摄时间</h3><p>导出文件保留原片拍摄日期，方便归档。</p></div>
-    <div class="card"><h3>本地处理</h3><p>视频和项目文件留在本机，不上传素材。</p></div>
-    <div class="card"><h3>一次买断</h3><p>免费版可单段导出；买断版移除素材限制，支持批量导出。</p></div>
+    <div class="card"><h3>真·无损</h3><p>只切关键帧边界，不重新编码。导出的就是原片数据，画质与码率保持原样。</p></div>
+    <div class="card"><h3>批量处理</h3><p>一次导入整个文件夹，标记完全部片段再一起导出，不用一条条等。</p></div>
+    <div class="card"><h3>帧级预览</h3><p>时间轴带帧网格和波形，黄色手柄拖到哪就是哪一帧，切在画面切换处。</p></div>
+    <div class="card"><h3>快捷键流</h3><p>⇧Space 切换整条/本段播放，⌘K 在播放头处切一刀，键盘不用离开。</p></div>
+    <div class="card"><h3>中英界面</h3><p>中文为母语设计，也提供英文；不是机翻。深色暖金主题，四套配色可换。</p></div>
+    <div class="card"><h3>不上传</h3><p>全部在本机处理，素材不出机器，也不收集任何使用数据。</p></div>
   </div>
 </section>
 
 <section>
-  <h2>界面</h2>
-  <p class="section-lead">左侧素材、中间预览、右侧导出；下方时间轴专注粗剪。</p>
-  <div class="shots">
-    <img src="assets/shot-timeline.png" alt="CutGuild 时间轴与片段标记">
-    <img src="assets/shot-export.png" alt="CutGuild 导出设置">
+  <h2>界面长这样</h2>
+  <p class="section-lead">左边素材批次，中间预览，右边导出，下面是时间轴。</p>
+  <div class="stage">
+    <img class="shot" src="/assets/shot-main.jpg?v=0.6.13" alt="CutGuild 主界面" loading="lazy" width="1440" height="820">
   </div>
+  <p class="shot-cap">界面展示</p>
 </section>
 
-<section id="formats">
-  <h2>支持格式</h2>
-  <div class="format">
-    <div class="note">
-      <strong>直接导入</strong><br>
-      MP4 / MOV / M4V / MTS / M2TS<br>
-      H.264 / HEVC（含 10bit）/ ProRes / MPEG-4 Part 2<br>
-      AAC / PCM 音频<br>
-      macOS 14 及以上
+<section id="compare">
+  <h2>和别人比</h2>
+  <table>
+    <tr><th>能力</th><th>CutGuild（我们）</th><th>其他无损工具</th><th>常规剪辑软件</th></tr>
+    <tr><td>无损剪切（不重新编码）</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗ 要转码</td></tr>
+    <tr><td>批量处理素材</td><td class="yes">✓</td><td class="no">大多没有</td><td class="no">要手动</td></tr>
+    <tr><td>批量导出</td><td class="yes">✓</td><td class="no">大多没有</td><td class="no">要手动</td></tr>
+    <tr><td>帧级预览与网格</td><td class="yes">✓</td><td class="no">部分</td><td class="yes">✓</td></tr>
+    <tr><td>中英界面</td><td class="yes">✓</td><td class="no">部分</td><td class="no">部分</td></tr>
+    <tr><td>价格</td><td>买断（另有免费版）</td><td>免费，单条编辑</td><td>订阅制</td></tr>
+  </table>
+</section>
+
+<section id="pricing">
+  <h2>价格</h2>
+  <p class="section-lead">免费版就能用；觉得顺手，再买断。</p>
+  <div class="price">
+    <div class="plan">
+      <h3>免费版</h3>
+      <div class="amount">¥0</div>
+      <p style="color:var(--dim);margin:0">永久可用，不用注册，也不限次数。</p>
+      <ul>
+        <li>单段无损导出，无水印</li>
+        <li>素材栏可同时处理 10 条素材，随时整批更换</li>
+        <li>前 7 天全部功能开放（含批量导出）</li>
+      </ul>
     </div>
-    <div class="note">
-      <strong>暂不支持</strong><br>
-      MKV / AVI / WebM<br>
-      AV1 / MPEG-2 / DV 等需要重新编码的格式<br>
-      不支持转码、调色、特效、字幕
+    <div class="plan">
+      <h3>买断授权</h3>
+      <div class="amount">¥99 <span style="font-size:14px;color:var(--dim);text-decoration:line-through">¥169</span></div>
+      <p class="license-main">首发价，之后恢复 ¥169</p>
+      <p class="license-sub">一次买断，永久使用当前大版本；当前大版本内的更新免费。未来大版本以发布公告为准。</p>
+      <ul>
+        <li>去掉 10 条素材上限</li>
+        <li>批量导出所有片段</li>
+        <li>1 台 Mac，可自助解绑换机</li>
+        <li>有问题直接邮件找我</li>
+      </ul>
+      <div style="margin-top:16px"><a class="btn primary" href="/buy.html" style="display:inline-flex">购买授权</a></div>
     </div>
   </div>
 </section>
 
-<section>
-  <h2>安装</h2>
-  <div class="grid">
-    <div class="card"><h3>1. 下载</h3><p>从官网下载 Zip；也可以从 GitHub Releases 下载同一个安装包。</p></div>
-    <div class="card"><h3>2. 拖进应用程序</h3><p>解压后把 CutGuild.app 拖进「应用程序」文件夹。</p></div>
-    <div class="card"><h3>3. 右键打开</h3><p>第一次提示“无法验证开发者”时，右键 → 打开。装好后以后直接双击。</p></div>
-  </div>
-  <div class="note">下载包 SHA256：<code>a8930a6d12525a39556f55e780186ba67e13f1c8213537b53da38c27dc65bb26</code>。完整步骤见 <a href="install.html">安装说明</a>。</div>
-</section>
-
-<section>
+<section id="faq">
   <h2>常见问题</h2>
-  <details><summary>导出会重新编码吗？</summary><p>不会。只按关键帧切原片数据，画质和码率保持原样。</p></details>
-  <details><summary>支持 MKV 或 AV1 吗？</summary><p>当前不支持。CutGuild 只做无损直剪，不支持需要重新编码的格式。</p></details>
-  <details><summary>第一次打开被 macOS 拦截怎么办？</summary><p>右键 App → 打开 → 再点“打开”；或到「系统设置 → 隐私与安全性」里选择“仍要打开”。</p></details>
-  <details><summary>换电脑怎么办？</summary><p>在 App 里解除本机授权，或打开网页设备管理解绑旧设备，再到新 Mac 激活。</p></details>
-  <details><summary>断网还能用吗？</summary><p>离线租约 30 天；联网启动会自动续期。</p></details>
+  <details><summary>导出会重新编码吗？画质会变吗？</summary>
+    <p>不会。CutGuild 只按关键帧切原片数据，导出的文件画质、码率与原片一致。</p></details>
+  <details><summary>支持哪些格式？</summary>
+    <p>常见的 MP4 / MOV（H.264、HEVC）都能直接导入，导出保持原格式。</p></details>
+  <details><summary>第一次打开提示“无法验证开发者”怎么办？</summary>
+    <p>这是 macOS 对未公证应用的默认拦截。安装包里附了图文说明（PDF），照着点一次就好。</p></details>
+  <details><summary>需要什么系统？</summary>
+    <p>macOS 14（Sonoma）及以上，Apple 芯片和 Intel 都支持。</p></details>
+  <details><summary>买了不满意能退吗？</summary>
+    <p>未激活的话，7 天内可以全额退款。已激活如果遇到解决不了的技术问题，也可以退。发邮件到 hi@cutguild.com 就行。</p></details>
+  <details><summary>以后更新要另外付费吗？</summary>
+    <p>当前大版本内的更新免费，已购买的版本继续可用。未来大版本以发布公告为准。</p></details>
+  <details><summary>换电脑了怎么办？</summary>
+    <p>在设置里点「解除本机授权」，再到新电脑上激活即可。旧电脑不在了也没关系，可以用购买邮箱验证后移除旧设备。</p></details>
+  <details><summary>激活码能用在几台电脑？</summary>
+    <p>同一时间只能激活 1 台。换机请先解绑旧设备，再激活新设备；每张授权 12 个月内最多记录 4 台不同设备（同一台电脑重复激活只算 1 台）。达到上限后解绑不会重置名额，需要联系我们处理。</p></details>
+  <details><summary>素材会被上传吗？</summary>
+    <p>不会。所有处理都在本机完成，App 只在检查更新时读取一个公开的版本清单，不上传任何信息。</p></details>
 </section>
-
-<div class="cta">
-  <h2>先把素材过一遍，再进精剪。</h2>
-  <p class="lead" style="margin:10px auto 22px">下载 CutGuild 首剪，保留原画质地完成粗剪。</p>
-  <a class="btn primary" href="https://cutguild.com/download.html">下载 macOS 版</a>
-  <a class="btn ghost" href="https://cutguild.com/buy.html">查看授权</a>
-</div>
 
 <footer>
-  <a href="https://cutguild.com/">官网</a>
-  <a href="https://cutguild.com/download.html">下载</a>
-  <a href="https://cutguild.com/help.html">帮助</a>
-  <a href="https://cutguild.com/changelog.html">更新日志</a>
-  <a href="https://github.com/shizhen-ting/cutguild-macos">GitHub</a>
-  <span>© 2026 CutGuild 首剪</span>
+  <a href="https://github.com/shizhen-ting/cutguild-macos" target="_blank" rel="noopener">GitHub</a><span class="sep">·</span>
+  <span>© 2026 CutGuild</span><span class="sep">·</span>
+  <a href="/terms.html">用户协议</a><span class="sep">·</span>
+  <a href="/privacy.html">隐私政策</a><span class="sep">·</span>
+  <a href="/refund.html">退款政策</a><span class="sep">·</span>
+  <a href="/changelog.html">更新日志</a><span class="sep">·</span>
+  <a href="/download.html">下载</a><span class="sep">·</span>
+  <a href="/update/latest.json">版本清单</a><span class="sep">·</span>
+  <span>独立开发者</span><span class="sep">·</span>
+  <a href="mailto:hi@cutguild.com">hi@cutguild.com</a><span class="sep">·</span>
+  <span>不收集任何使用数据</span>
 </footer>
+
 </div>
 </body>
 </html>

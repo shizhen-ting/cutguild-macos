@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CutGuild — Lossless batch rough cut for macOS</title>
+<meta name="description" content="CutGuild is a lossless batch rough-cutting tool for macOS: no transcoding, no re-encoding. Cut long videos into many clips while keeping the original quality.">
+<meta property="og:title" content="CutGuild — Lossless batch rough cut for macOS">
+<meta property="og:description" content="Cut a whole batch at once and export it in one go. Lossless cuts, original quality untouched.">
+<link rel="icon" href="/assets/icon.png">
+<style>
+  :root{
+    --bg:#120E0B; --panel:#1A1511; --line:#2A211A;
+    --text:#F6EBDC; --dim:#AA987D; --gold:#E8B473; --gold-hi:#F2CE97;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--gold);text-decoration:none}
+  a:hover{color:var(--gold-hi)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{display:flex;align-items:center;gap:12px;padding:22px 0}
+  header img{width:34px;height:34px;border-radius:8px}
+  header .name{font-size:19px;font-weight:600;letter-spacing:.3px}
+  header .sub{color:var(--dim);font-size:13px;margin-left:6px}
+  header nav{margin-left:auto;display:flex;gap:22px;font-size:14px}
+  header nav a{color:var(--dim)} header nav a:hover{color:var(--text)}
+
+  .hero{padding:56px 0 40px;text-align:center}
+  .hero img.icon{width:96px;height:96px;border-radius:22px;box-shadow:0 18px 60px rgba(232,180,115,.18)}
+  h1{font-size:44px;line-height:1.25;margin:26px 0 14px;font-weight:700;letter-spacing:.5px}
+  .lead{font-size:18px;color:var(--dim);max-width:620px;margin:0 auto 30px}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:10px;
+    font-size:15px;font-weight:600;border:1px solid var(--line)}
+  .btn.primary{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#2A1B0C;border-color:transparent}
+  .btn.ghost{color:var(--text);background:rgba(255,255,255,.03)}
+  .meta{color:var(--dim);font-size:13px;margin-top:16px}
+
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;margin:0 0 10px;font-weight:650}
+  .section-lead{color:var(--dim);margin:0 0 32px;max-width:640px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;color:var(--dim);font-size:14.5px}
+  .stage{position:relative;border-radius:18px;padding:12px;
+    background:linear-gradient(180deg,#1C1611,#141009);border:1px solid #2B2119}
+  .stage::after{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .shot{width:100%;height:auto;border-radius:10px;display:block;background:#120E0B}
+  .shot-cap{color:var(--dim);font-size:13px;text-align:center;margin-top:18px}
+
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--dim);font-weight:500;font-size:13px}
+  td:first-child{color:var(--text)}
+  .yes{color:var(--gold)} .no{color:#6E6153}
+
+  .price{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  table th:nth-child(2),table td:nth-child(2){background:rgba(232,180,115,0.06)}
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .plan h3{margin:0 0 6px;font-size:18px}
+  .plan .amount{font-size:34px;font-weight:700;margin:10px 0 4px}
+  .plan ul{margin:14px 0 0;padding-left:18px;color:var(--dim);font-size:14.5px}
+  .plan li{margin:6px 0}
+
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{cursor:pointer;font-size:16px;font-weight:550}
+  details p{color:var(--dim);margin:10px 0 0;font-size:14.5px}
+
+  footer{padding:40px 0 60px;color:var(--dim);font-size:13.5px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  footer .sep{opacity:.4}
+  @media (max-width:860px){
+    h1{font-size:32px} .grid{grid-template-columns:1fr} .price{grid-template-columns:1fr}
+    header nav{display:none}
+  }
+  .license-main{margin:6px 0 4px;color:var(--text);font-size:15px;font-weight:600}
+  .license-sub{margin:0;color:var(--dim);font-size:13px;line-height:1.6}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication",
+"name":"CutGuild 首剪","alternateName":"CutGuild","applicationCategory":"MultimediaApplication",
+"operatingSystem":"macOS 14+","description":"CutGuild is a lossless batch rough-cutting tool for macOS: no transcoding, no re-encoding. Cut long videos into many clips while keeping the original quality.",
+"url":"https://cutguild.com/","downloadUrl":"https://cutguild.com/download/CutGuild-0.6.13.zip",
+"offers":{"@type":"Offer","price":"99","priceCurrency":"CNY"}}
+</script>
+  <meta name="baidu-site-verification" content="codeva-8wjOOcC92" />
+  <meta name="msvalidate.01" content="88213B8B7CECD3A01152944952CF9053">
+  <link rel="canonical" href="https://cutguild.com/en/">
+  <meta property="og:url" content="https://cutguild.com/en/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="CutGuild">
+  <meta property="og:image" content="https://cutguild.com/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="/en/">
+  <link rel="alternate" hreflang="zh-CN" href="/">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <img src="/assets/icon.png" alt="">
+  <span class="name">CutGuild</span><span class="sub">Lossless batch rough cut for macOS</span>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#compare">Compare</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="/en/download.html">Download</a>
+    <a href="/en/help.html">Help</a>
+    <a href="/en/changelog.html">Changelog</a>
+    <a href="https://github.com/shizhen-ting/cutguild-macos" target="_blank" rel="noopener">GitHub</a>
+    <a href="/">中文</a>
+  </nav>
+</header>
+
+<section class="hero" style="border-top:0;padding-top:36px">
+  <img class="icon" src="/assets/icon.png" alt="CutGuild">
+  <h1>Cut a whole batch at once<br>Export it all in one go</h1>
+  <p class="lead">Lossless cuts on the original files, no re-encoding — quality stays untouched.<br>Drop them in, cut everything, export all clips in one go.</p>
+  <div class="cta">
+    <a class="btn primary" href="/download/CutGuild-0.6.13.zip">Download for Mac</a>
+    <a class="btn ghost" href="#features">See what it does</a>
+  </div>
+  <p class="meta">Version 0.6.13 · macOS 14+ · Apple silicon and Intel</p>
+  <p class="meta">Requires macOS 14+ · Apple silicon or Intel · about 30 MB disk space · internet for activation and updates</p>
+</section>
+
+<section id="features">
+  <h2>Why use it</h2>
+  <p class="section-lead">The worst part of rough cutting isn’t the cutting — it’s waiting for transcodes, missing the right frame, and doing it one clip at a time.</p>
+  <div class="grid">
+    <div class="card"><h3>Truly lossless</h3><p>Cuts only on keyframe boundaries, no re-encoding. The export is the original data — same quality, same bitrate.</p></div>
+    <div class="card"><h3>Batch processing</h3><p>Import a whole folder, mark every clip, then export them together — no waiting one by one.</p></div>
+    <div class="card"><h3>Frame-accurate preview</h3><p>The timeline shows frame grid and waveform; drag the gold handles to the exact frame and cut where the picture changes.</p></div>
+    <div class="card"><h3>Keyboard-first</h3><p>⇧Space switches whole-clip/segment playback, ⌘K cuts at the playhead — your hands never leave the keyboard.</p></div>
+    <div class="card"><h3>Chinese and English UI</h3><p>Designed in Chinese first, with a real English UI — not machine translation. Dark warm-gold theme with four palettes.</p></div>
+    <div class="card"><h3>Nothing uploaded</h3><p>Everything runs locally. Your media never leaves the machine, and no usage data is collected.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>What it looks like</h2>
+  <p class="section-lead">Source batch on the left, preview in the middle, export on the right, timeline below.</p>
+  <div class="stage">
+    <img class="shot" src="/assets/shot-main-en.jpg?v=0.6.13" alt="CutGuild main window" loading="lazy" width="1440" height="820">
+  </div>
+  <p class="shot-cap">Interface preview</p>
+</section>
+
+<section id="compare">
+  <h2>How it compares</h2>
+  <table>
+    <tr><th>Capability</th><th>CutGuild (us)</th><th>Other lossless tools</th><th>Mainstream editors</th></tr>
+    <tr><td>Lossless cuts (no re-encoding)</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗ Needs transcoding</td></tr>
+    <tr><td>Batch processing</td><td class="yes">✓</td><td class="no">Mostly not</td><td class="no">Manual</td></tr>
+    <tr><td>Batch export</td><td class="yes">✓</td><td class="no">Mostly not</td><td class="no">Manual</td></tr>
+    <tr><td>Frame-accurate preview and grid</td><td class="yes">✓</td><td class="no">Partial</td><td class="yes">✓</td></tr>
+    <tr><td>Chinese and English UI</td><td class="yes">✓</td><td class="no">Partial</td><td class="no">Partial</td></tr>
+    <tr><td>Price</td><td>One-time (free plan available)</td><td>Free, single-clip editing</td><td>Subscription</td></tr>
+  </table>
+</section>
+
+<section id="pricing">
+  <h2>Pricing</h2>
+  <p class="section-lead">The free plan works; buy a license when it earns its place.</p>
+  <div class="price">
+    <div class="plan">
+      <h3>Free</h3>
+      <div class="amount">¥0</div>
+      <p style="color:var(--dim);margin:0">Works forever. No sign-up, no usage limit.</p>
+      <ul>
+        <li>Lossless export of one segment, no watermark</li>
+        <li>Up to 10 clips in the library, replace the whole batch anytime</li>
+        <li>All features open for the first 7 days (including batch export)</li>
+      </ul>
+    </div>
+    <div class="plan">
+      <h3>One-time license</h3>
+      <div class="amount">¥99 <span style="font-size:14px;color:var(--dim);text-decoration:line-through">¥169</span></div>
+      <p class="license-main">Launch price; returns to ¥169 later</p>
+      <p class="license-sub">Buy once, use the current major version forever; updates within this major version are free. Future major versions will be announced at release.</p>
+      <ul>
+        <li>Remove the 10-clip limit</li>
+        <li>Batch export every clip</li>
+        <li>One Mac; self-service deactivation when you switch</li>
+        <li>Email me directly if anything goes wrong</li>
+      </ul>
+      <div style="margin-top:16px"><a class="btn primary" href="/en/buy.html" style="display:inline-flex">Buy a license</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <details><summary>Will export re-encode? Does quality change?</summary>
+    <p>No. CutGuild cuts the original data on keyframes; the exported file keeps the same quality and bitrate.</p></details>
+  <details><summary>Which formats are supported?</summary>
+    <p>Common MP4 / MOV (H.264, HEVC) files import directly, and exports keep the original format.</p></details>
+  <details><summary>What if macOS says “cannot verify the developer” on first launch?</summary>
+    <p>That’s macOS blocking an unnotarized app. The package includes a short illustrated PDF; follow it once.</p></details>
+  <details><summary>What are the system requirements?</summary>
+    <p>macOS 14 (Sonoma) or later, on both Apple silicon and Intel.</p></details>
+  <details><summary>Can I get a refund?</summary>
+    <p>If it’s not activated, you can get a full refund within 7 days. If it’s activated and we can’t solve a technical problem, that’s refundable too — just email hi@cutguild.com.</p></details>
+  <details><summary>Do future updates cost extra?</summary>
+    <p>Updates within the current major version are free, and your purchased version keeps working. Future major versions will be announced at release.</p></details>
+  <details><summary>What if I switch Macs?</summary>
+    <p>Deactivate this Mac in Settings, then activate on the new one. If the old Mac is gone, verify with your purchase email to remove the old device.</p></details>
+  <details><summary>How many Macs can one license cover?</summary>
+    <p>One Mac at a time. To switch, deactivate the old Mac first, then activate the new one. Each license can register up to 4 different devices within 12 months (reactivating the same Mac counts as one). Deactivating does not reset that limit; contact us if you reach it.</p></details>
+  <details><summary>Is my footage uploaded?</summary>
+    <p>No. Everything is processed locally. The app only reads a public version manifest to check for updates, and uploads nothing.</p></details>
+</section>
+
+<footer>
+  <a href="https://github.com/shizhen-ting/cutguild-macos" target="_blank" rel="noopener">GitHub</a><span class="sep">·</span>
+  <span>© 2026 CutGuild</span><span class="sep">·</span>
+  <a href="/terms.html">Terms</a><span class="sep">·</span>
+  <a href="/privacy.html">Privacy</a><span class="sep">·</span>
+  <a href="/refund.html">Refund policy</a><span class="sep">·</span>
+  <a href="/en/changelog.html">Changelog</a><span class="sep">·</span>
+  <a href="/en/download.html">Download</a><span class="sep">·</span>
+  <a href="/update/latest.json">Version manifest</a><span class="sep">·</span>
+  <span>Independent developer</span><span class="sep">·</span>
+  <a href="mailto:hi@cutguild.com">hi@cutguild.com</a><span class="sep">·</span>
+  <span>No usage data collected</span>
+</footer>
+
+</div>
+</body>
+</html>
