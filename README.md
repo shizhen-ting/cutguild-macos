@@ -133,12 +133,6 @@ https://cutguild.com/download/install-guide.pdf
 https://cutguild.com/buy.html
 ```
 
-## 截图
-
-![时间轴与批量剪切](docs/assets/shot-timeline.png)
-
-![导出设置](docs/assets/shot-export.png)
-
 ## 常见问题
 
 ### 导出会重新编码吗？
