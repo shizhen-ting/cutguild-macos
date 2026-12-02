@@ -3,7 +3,7 @@
 **macOS 上的无损批量粗剪工具。**  
 不重新编码，只按关键帧切原片数据；一次导入整个文件夹，标记片段后批量导出。
 
-[官网](https://cutguild.com/) · [下载 0.6.14](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.14) · [安装说明](https://cutguild.com/download/install-guide.pdf) · [更新日志](https://cutguild.com/changelog.html)
+[官网](https://cutguild.com/) · [下载 0.6.15](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.15) · [安装说明](https://cutguild.com/download/install-guide.pdf) · [更新日志](https://cutguild.com/changelog.html)
 
 ![CutGuild 主界面](docs/assets/shot-main.jpg)
 
@@ -74,14 +74,14 @@ https://cutguild.com/download.html
 或从 GitHub Release 下载：
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.14
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.15
 ```
 
 文件：
 
 ```text
-CutGuild-0.6.14.zip
-SHA256: b789bcc55a8af4e330948db1454085f95ffb2295ca781dfb9547a611dee1b085
+CutGuild-0.6.15.zip
+SHA256: ff16f7ecfaaf21e099578acb7d310839ac771efb20d748c0e3acb149602f04d3
 ```
 
 ### 2. 解压并拖进「应用程序」
