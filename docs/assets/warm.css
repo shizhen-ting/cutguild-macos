@@ -399,9 +399,11 @@ body.paid-page h1,body.paid-page .lead,body.paid-page #step1,body.paid-page #ste
 
 /* download */
 body:has(.download-stage) h1{font-size:clamp(32px,3.8vw,48px)}
-.download-stage{width:100%;margin:0;min-width:0}
+.download-stage{width:100%;margin:0;min-width:0;container-type:inline-size}
 .download-stage::before{display:none!important}
-.download-stage .download-shot{display:block;width:100%;height:auto;border:0;border-radius:0;background:transparent;box-shadow:none}
+/* Same visual radii as the 1122px homepage stage: 24/1122 and 13/1122. */
+.download-stage .stage{border-radius:10px;border-radius:2.14cqw}
+.download-stage .shot{border-radius:5px;border-radius:1.16cqw}
 .step-num{font-family:var(--mono)}
 .after-steps{color:var(--text4);font-size:13px;margin:18px 0 0}
 
