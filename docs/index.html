@@ -7,78 +7,7 @@
 <meta name="description" content="CutGuild 是 macOS 上的无损批量粗剪工具：不转码、不重新编码，批量把长视频切成多条，画质零损失。">
 <meta property="og:title" content="CutGuild 首剪 — macOS 无损批量粗剪">
 <meta property="og:description" content="整批素材一起切，一次批量导出；无损剪切原片，画质保持原样。">
-<link rel="icon" href="/assets/icon.png">
-<style>
-  :root{
-    --bg:#120E0B; --panel:#1A1511; --line:#2A211A;
-    --text:#F6EBDC; --dim:#AA987D; --gold:#E8B473; --gold-hi:#F2CE97;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--text);
-    font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;
-    -webkit-font-smoothing:antialiased}
-  a{color:var(--gold);text-decoration:none}
-  a:hover{color:var(--gold-hi)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  header{display:flex;align-items:center;gap:12px;padding:22px 0}
-  header img{width:34px;height:34px;border-radius:8px}
-  header .name{font-size:19px;font-weight:600;letter-spacing:.3px}
-  header .sub{color:var(--dim);font-size:13px;margin-left:6px}
-  header nav{margin-left:auto;display:flex;gap:22px;font-size:14px}
-  header nav a{color:var(--dim)} header nav a:hover{color:var(--text)}
-
-  .hero{padding:56px 0 40px;text-align:center}
-  .hero img.icon{width:96px;height:96px;border-radius:22px;box-shadow:0 18px 60px rgba(232,180,115,.18)}
-  h1{font-size:44px;line-height:1.25;margin:26px 0 14px;font-weight:700;letter-spacing:.5px}
-  .lead{font-size:18px;color:var(--dim);max-width:620px;margin:0 auto 30px}
-  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:10px;
-    font-size:15px;font-weight:600;border:1px solid var(--line)}
-  .btn.primary{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#2A1B0C;border-color:transparent}
-  .btn.ghost{color:var(--text);background:rgba(255,255,255,.03)}
-  .meta{color:var(--dim);font-size:13px;margin-top:16px}
-
-  section{padding:64px 0;border-top:1px solid var(--line)}
-  h2{font-size:26px;margin:0 0 10px;font-weight:650}
-  .section-lead{color:var(--dim);margin:0 0 32px;max-width:640px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .card h3{margin:0 0 8px;font-size:17px}
-  .card p{margin:0;color:var(--dim);font-size:14.5px}
-  .stage{position:relative;border-radius:18px;padding:12px;
-    background:linear-gradient(180deg,#1C1611,#141009);border:1px solid #2B2119}
-  .stage::after{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-  .shot{width:100%;height:auto;border-radius:10px;display:block;background:#120E0B}
-  .shot-cap{color:var(--dim);font-size:13px;text-align:center;margin-top:18px}
-
-  table{width:100%;border-collapse:collapse;font-size:14.5px}
-  th,td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left}
-  th{color:var(--dim);font-weight:500;font-size:13px}
-  td:first-child{color:var(--text)}
-  .yes{color:var(--gold)} .no{color:#6E6153}
-
-  .price{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  table th:nth-child(2),table td:nth-child(2){background:rgba(232,180,115,0.06)}
-  .plan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
-  .plan h3{margin:0 0 6px;font-size:18px}
-  .plan .amount{font-size:34px;font-weight:700;margin:10px 0 4px}
-  .plan ul{margin:14px 0 0;padding-left:18px;color:var(--dim);font-size:14.5px}
-  .plan li{margin:6px 0}
-
-  details{border-bottom:1px solid var(--line);padding:16px 0}
-  summary{cursor:pointer;font-size:16px;font-weight:550}
-  details p{color:var(--dim);margin:10px 0 0;font-size:14.5px}
-
-  footer{padding:40px 0 60px;color:var(--dim);font-size:13.5px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-  footer .sep{opacity:.4}
-  @media (max-width:860px){
-    h1{font-size:32px} .grid{grid-template-columns:1fr} .price{grid-template-columns:1fr}
-    header nav{display:none}
-  }
-  .license-main{margin:6px 0 4px;color:var(--text);font-size:15px;font-weight:600}
-  .license-sub{margin:0;color:var(--dim);font-size:13px;line-height:1.6}
-</style>
+<link rel="icon" href="/assets/icon.png?v=f5c5b8ed38">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication",
 "name":"CutGuild 首剪","alternateName":"CutGuild","applicationCategory":"MultimediaApplication",
@@ -92,10 +21,13 @@
   <meta property="og:url" content="https://cutguild.com/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="CutGuild">
-  <meta property="og:image" content="https://cutguild.com/assets/og.png">
+  <meta property="og:image" content="https://cutguild.com/assets/og.png?v=f5c5b8ed38">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" hreflang="zh-CN" href="https://cutguild.com/">
   <link rel="alternate" hreflang="en" href="https://cutguild.com/en/">
+  <link rel="stylesheet" href="/assets/warm.css?v=f5c5b8ed38">
+  <script defer src="/assets/site.js?v=f5c5b8ed38"></script>
+  <script defer src="/assets/liquid-metal.js?v=f5c5b8ed38"></script>
 <!-- mirror-language-redirect -->
 <script>
 (function () {
@@ -123,14 +55,19 @@
 })();
 </script>
   <meta name="robots" content="noindex, follow">
-  <meta name="cutguild-version" content="0.6.56">
+  <meta name="cutguild-version" content="0.6.59">
   <meta name="baidu-site-verification" content="codeva-2h3yAs3IB0" />
 </head>
-<body>
+<body><canvas class="liquid-metal" aria-hidden="true"></canvas><div class="ambient" aria-hidden="true">
+  <div class="ambient-sun"></div>
+  <div class="ambient-sheen"></div>
+  <div class="ambient-sheen-dark"></div>
+  <div class="ambient-brush"></div>
+</div>
 <div class="wrap">
 
 <header>
-  <img src="/assets/icon.png" alt="">
+  <img src="/assets/icon.png?v=f5c5b8ed38" alt="">
   <span class="name">CutGuild</span><span class="sub">macOS 无损批量粗剪</span>
   <nav>
     <a href="https://cutguild.com/#features">功能</a>
@@ -145,8 +82,8 @@
   </nav>
 </header>
 
-<section class="hero" style="border-top:0;padding-top:36px">
-  <img class="icon" src="/assets/icon.png" alt="CutGuild">
+<section class="hero hero-center" style="border-top:0">
+  <img class="icon" src="/assets/icon.png?v=f5c5b8ed38" alt="CutGuild">
   <h1>整批素材一起切<br>一次批量导出</h1>
   <p class="lead">无损剪切原片，不重新编码，画质保持原样。<br>拖进来，全部切完，一次导出所有片段。</p>
   <div class="cta">
@@ -154,6 +91,12 @@
     <a class="btn ghost" href="https://cutguild.com/#features">看看能做什么</a>
   </div>
   <p class="meta">系统要求：macOS 14 及以上 · Apple 芯片或 Intel · 约 30 MB 磁盘空间 · 激活和更新需要联网</p>
+  <div class="hero-stage">
+    <div class="stage">
+      <img class="shot" src="/assets/shot-main-demo.png?v=9650707f40" alt="CutGuild 主界面" loading="eager">
+    </div>
+    <p class="shot-cap">界面展示</p>
+  </div>
 </section>
 
 <section id="features">
@@ -164,18 +107,9 @@
     <div class="card"><h3>批量处理</h3><p>一次导入整个文件夹，标记完全部片段再一起导出，不用一条条等。</p></div>
     <div class="card"><h3>帧级预览</h3><p>时间轴带帧网格和波形，黄色手柄拖到哪就是哪一帧，切在画面切换处。</p></div>
     <div class="card"><h3>快捷键流</h3><p>⇧Space 切换整条/本段播放，⌘K 在播放头处切一刀，键盘不用离开。</p></div>
-    <div class="card"><h3>中英界面</h3><p>中文为母语设计，也提供英文；不是机翻。深色暖金主题，四套配色可换。</p></div>
+    <div class="card"><h3>中英界面</h3><p>中文为母语设计，也提供英文；不是机翻。深色暖金主题，六套配色可换。</p></div>
     <div class="card"><h3>不上传</h3><p>全部在本机处理，素材不出机器，也不收集任何使用数据。</p></div>
   </div>
-</section>
-
-<section>
-  <h2>界面长这样</h2>
-  <p class="section-lead">左边素材批次，中间预览，右边导出，下面是时间轴。</p>
-  <div class="stage">
-    <img class="shot" src="/assets/shot-main.jpg?v=836c372ba3" alt="CutGuild 主界面" loading="lazy" width="1440" height="820">
-  </div>
-  <p class="shot-cap">界面展示</p>
 </section>
 
 <section id="compare">
@@ -194,7 +128,7 @@
 <section id="pricing">
   <h2>价格</h2>
   <p class="section-lead">免费版就能用；觉得顺手，再买断。</p>
-  <div class="price">
+  <div class="plans">
     <div class="plan">
       <h3>免费版</h3>
       <div class="amount">¥0</div>
