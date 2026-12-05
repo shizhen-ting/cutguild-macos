@@ -400,6 +400,10 @@ body.paid-page h1,body.paid-page .lead,body.paid-page #step1,body.paid-page #ste
 /* download */
 body:has(.download-stage) h1{font-size:clamp(32px,3.8vw,48px)}
 .download-stage{width:100%;margin:0;min-width:0;container-type:inline-size}
+/* Keep the homepage stage animation, remove only its visible frame/background. */
+.download-stage .stage,
+.liquid-ready .download-stage .stage{border:0!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.download-stage .stage::after{display:none!important}
 .download-stage::before{display:none!important}
 /* Same visual radii as the 1122px homepage stage: 24/1122 and 13/1122. */
 .download-stage .stage{border-radius:10px;border-radius:2.14cqw}
