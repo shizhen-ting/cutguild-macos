@@ -5,7 +5,7 @@
 
 [官网](https://cutguild.com/) · [下载 0.6.60](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.60) · [安装说明](https://cutguild.com/download/install-guide.pdf) · [更新日志](https://cutguild.com/changelog.html)
 
-![CutGuild 主界面](docs/assets/shot-main-cn-original.png)
+![CutGuild 主界面](docs/assets/shot-main-demo-1200.png)
 
 ## 是什么
 
