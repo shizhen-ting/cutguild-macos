@@ -514,8 +514,21 @@ footer .sep{opacity:.45}
   .download-stage{order:-1}
   .hero h1{font-size:clamp(32px,5.2vw,46px)}
 }
+@keyframes stageFloatMobile{
+  0%,100%{transform:translate3d(-2.5px,-4.5px,0) rotate(-.22deg)}
+  50%{transform:translate3d(2.5px,6.5px,0) rotate(.22deg)}
+}
 @media(max-width:680px){
+  :root{--radius:14px;--radius-sm:10px}
   html,body{max-width:100%;overflow-x:hidden}
+  body{background-attachment:scroll}
+  .hero .icon{width:82px;height:82px;margin-bottom:20px;border-radius:18px}
+  .hero-stage .stage{border-radius:18px;backdrop-filter:blur(9px) saturate(1.08);-webkit-backdrop-filter:blur(9px) saturate(1.08);animation-name:stageFloatMobile}
+  .hero-stage .shot{border-radius:10px}
+  .stage::after{border-radius:18px}
+  .hero-visual{border-radius:18px}
+  .hero-visual img{border-radius:10px}
+  header{backdrop-filter:blur(8px) saturate(1.08);-webkit-backdrop-filter:blur(8px) saturate(1.08)}
   .wrap{width:100%;max-width:100%;padding:0 16px 54px}
   header{width:auto;max-width:100%;margin:8px 0 0;top:8px;padding:8px 10px;gap:8px;min-height:56px;min-width:0;border-radius:14px}
   header img{width:30px;height:30px}
