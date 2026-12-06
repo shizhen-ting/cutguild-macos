@@ -31,7 +31,7 @@
       return fbm(p+2.9*r);
     }
     void main(){
-      vec2 p=(gl_FragCoord.xy-0.5*uRes)/uRes.y*0.68;
+      vec2 p=(gl_FragCoord.xy-0.5*uRes)/uRes.y*0.70;
       float t=uTime*0.080;
       float e=0.0045;
       float h=field(p,t);
@@ -46,24 +46,33 @@
       vec3 H1=normalize(L1+V);
       vec3 H2=normalize(L2+V);
       float spec=pow(max(dot(n,H1),0.0),34.0)*0.48+pow(max(dot(n,H2),0.0),34.0)*0.48;
-      float sharp=pow(max(dot(n,H1),0.0),115.0)*0.5+pow(max(dot(n,H2),0.0),115.0)*0.5;
+      float sharp=pow(max(dot(n,H1),0.0),95.0)*0.5+pow(max(dot(n,H2),0.0),95.0)*0.5;
       float fres=pow(1.0-max(dot(n,V),0.0),3.4);
       float ridge=smoothstep(0.18,0.58,h);
       float flow=smoothstep(0.34,0.70,field(p*1.25+vec2(t*0.30,-t*0.22),t));
       float veins=abs(h-hx)+abs(h-hy);
+      // Champagne metal: keep the warm hue but pull the yellow/orange gain
+      // toward the app's #F0B55F accent instead of bright brass.
       vec3 deep=vec3(0.018,0.010,0.005);
-      vec3 coffee=vec3(0.098,0.053,0.018);
-      vec3 bronze=vec3(0.260,0.150,0.044);
-      vec3 gold=vec3(0.89,0.56,0.13);
-      vec3 col=deep + coffee*0.60 + bronze*0.020;
-      col += gold*spec*0.18;
-      col += gold*sharp*0.48;
-      col += gold*fres*0.025;
-      col += bronze*veins*0.065;
-      col*=1.12;
+      vec3 coffee=vec3(0.106,0.050,0.025);
+      vec3 bronze=vec3(0.262,0.144,0.057);
+      vec3 gold=vec3(0.948,0.625,0.250);
+      // Keep the champagne highlights, but give the metal a visible middle
+      // tone: h drives the body, ridge drives the broad rolled edge.
+      vec3 col=deep + coffee*(0.62 + 0.30*h) + bronze*(0.025 + 0.065*ridge);
+      col += bronze*flow*0.012;
+      col += gold*spec*0.13;
+      col += gold*sharp*0.44;
+      col += gold*fres*0.015;
+      col += bronze*veins*0.055;
+      col*=1.07;
+      // Compress only the luminance range slightly, preserving hue/saturation.
+      float baseLuma=dot(col,vec3(0.2126,0.7152,0.0722));
+      float compressed=0.020+(baseLuma-0.020)*0.90;
+      col*=compressed/max(baseLuma,0.0001);
       float luma=dot(col,vec3(0.2126,0.7152,0.0722));
-      col=mix(vec3(luma),col,0.53);
-      col=pow(max(col,vec3(0.0)),vec3(1.04));
+      col=mix(vec3(luma),col,0.66);
+      col=pow(max(col,vec3(0.0)),vec3(1.00));
       gl_FragColor=vec4(col,1.0);
     }`;
 
