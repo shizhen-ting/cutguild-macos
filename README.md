@@ -3,7 +3,7 @@
 **macOS 上的无损批量粗剪工具。**  
 不重新编码，只按关键帧切原片数据；一次导入整个文件夹，标记片段后批量导出。
 
-[官网](https://cutguild.com/) · [下载 0.6.60](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.60) · [安装说明](https://cutguild.com/download/install-guide.pdf) · [更新日志](https://cutguild.com/changelog.html)
+[官网](https://cutguild.com/) · [下载 0.6.61](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.61) · [安装说明](https://cutguild.com/download/install-guide.pdf) · [更新日志](https://cutguild.com/changelog.html)
 
 ![CutGuild 主界面](docs/assets/shot-main-demo-1200.png)
 
@@ -22,13 +22,12 @@ CutGuild 首剪是一款面向 Mac 的视频无损粗剪工具，适合：
 - 不重新压缩画面
 - 不替代 Final Cut Pro / DaVinci Resolve
 
-## 最新更新 0.6.60
+## 最新更新 0.6.61
 
-- 石墨主题免费开放，免费版可使用暖曜与石墨两套主题
-- 免费版支持单条素材全部片段一键导出；多条素材批量导出仍需专业版
-- 最小界面调整为 1120×694，预览卡精确 16:9
-- 修复空状态布局、预览边框、播放条对齐和设置窗口尺寸
-- 修复跳过缺失素材后免费单条素材导出被误拦
+- 修复 Apple 芯片版本最低系统被错误编译为 macOS 27 的问题，恢复 macOS 14+ 支持
+- 重新签名安装包，并增加解压后签名、双架构 minOS 和 SHA 校验
+- 0.6.60 的石墨主题免费、单条素材全部片段导出和 16:9 预览继续保留
+
 
 ## 核心功能
 
@@ -82,14 +81,14 @@ https://cutguild.com/download.html
 或从 GitHub Release 下载：
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.60
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.61
 ```
 
 文件：
 
 ```text
-CutGuild-0.6.60.zip
-SHA256: ff80938e2581c71220fd94cb91a7a70b9dbf11437872e427667d890f53443c16
+CutGuild-0.6.61.zip
+SHA256: 2157e9fb30c40e0168775949b4e45e6af1b3fd2326719015c3b84d5c8d874987
 ```
 
 ### 2. 解压并拖进「应用程序」
