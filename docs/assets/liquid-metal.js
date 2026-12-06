@@ -31,7 +31,7 @@
       return fbm(p+2.9*r);
     }
     void main(){
-      vec2 p=(gl_FragCoord.xy-0.5*uRes)/uRes.y*0.66;
+      vec2 p=(gl_FragCoord.xy-0.5*uRes)/uRes.y*0.62;
       float t=uTime*0.080;
       float e=0.0045;
       float h=field(p,t);
