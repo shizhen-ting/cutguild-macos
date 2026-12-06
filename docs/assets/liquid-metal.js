@@ -31,7 +31,11 @@
       return fbm(p+2.9*r);
     }
     void main(){
-      vec2 p=(gl_FragCoord.xy-0.5*uRes)/uRes.y*0.70;
+      float aspect=uRes.x/max(uRes.y,1.0);
+      // Portrait screens show a narrower crop; enlarge the texture so it does
+      // not read as dense/stacked. Desktop keeps the original 0.70 scale.
+      float texScale=aspect < 0.90 ? 0.58 : 0.70;
+      vec2 p=(gl_FragCoord.xy-0.5*uRes)/uRes.y*texScale;
       float t=uTime*0.080;
       float e=0.0045;
       float h=field(p,t);
@@ -115,8 +119,14 @@
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (!reduce) raf = requestAnimationFrame(draw);
   }
-  document.documentElement.classList.add("liquid-ready");
   draw(performance.now());
+  document.documentElement.classList.add("liquid-ready");
+  canvas.addEventListener("webglcontextlost", e => {
+    e.preventDefault();
+    document.documentElement.classList.remove("liquid-ready");
+    cancelAnimationFrame(raf);
+    raf = 0;
+  });
   document.addEventListener("visibilitychange", () => {
     if (reduce) return;
     if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
