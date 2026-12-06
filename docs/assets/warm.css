@@ -50,24 +50,13 @@ body{
   color:var(--text2);font:16px/1.75 var(--font);-webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
   background:
-    radial-gradient(1500px 980px at 16% -12%,rgba(255,233,194,.12),transparent 56%),
-    radial-gradient(900px 700px at 108% 12%,rgba(240,181,95,.06),transparent 64%),
-    linear-gradient(112deg,#030201 0%,#080504 16%,#100A06 33%,#1E120A 48%,#100A06 60%,#080504 78%,#030201 100%);
-  background-color:var(--metal-base);background-attachment:fixed;
+    radial-gradient(ellipse at 50% 28%,rgba(240,181,95,.10),transparent 58%),
+    linear-gradient(155deg,#28190F 0%,#1A120B 42%,#0B0705 100%);
+  background-color:#1A120B;background-attachment:fixed;
 }
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;
-  background:
-    repeating-linear-gradient(93deg,rgba(255,255,255,.011) 0 1px,transparent 1px 3px),
-    linear-gradient(115deg,transparent 15%,rgba(255,233,194,.045) 36%,rgba(255,233,194,.01) 48%,transparent 62%);
-  mix-blend-mode:soft-light;opacity:.68;
-  animation:metalBreath 18s ease-in-out infinite alternate;
-}
+body::before{display:none!important}
 @keyframes metalBreath{from{opacity:.72}to{opacity:.96}}
-body::after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
-  background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.24) 100%);
-}
+body::after{display:none!important}
 img{max-width:100%;height:auto}
 a{color:var(--gold);text-decoration:none;transition:color .14s ease,opacity .14s ease}
 a:hover{color:var(--gold-hi)}
@@ -93,11 +82,12 @@ section:first-of-type{border-top:0}
 
 /* Flowing liquid metal canvas; hidden until WebGL is ready. */
 .liquid-metal{
-  position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:none;
+  position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block;
   pointer-events:none;background:var(--metal-base);
+  visibility:hidden;opacity:0;transition:opacity .45s ease;
 }
-.liquid-ready .liquid-metal{display:block}
-.liquid-ready .ambient{display:none}
+.liquid-ready .liquid-metal{visibility:visible;opacity:1}
+.ambient{display:none!important}
 .liquid-ready body::before,.liquid-ready body::after{display:none}
 /* ---------------------------------------------------------------------------
    Sunlit leaf-shadow environment
