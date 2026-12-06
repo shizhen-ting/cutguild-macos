@@ -61,10 +61,10 @@
           const r = hero.getBoundingClientRect();
           const nx = (event.clientX - r.left) / r.width - .5;
           const ny = (event.clientY - r.top) / r.height - .5;
-          stage.style.setProperty("--tilt-x", (ny * -9.0).toFixed(2) + "deg");
-          stage.style.setProperty("--tilt-y", (nx * 12.0).toFixed(2) + "deg");
-          stage.style.setProperty("--shift-x", (nx * 42).toFixed(2) + "px");
-          stage.style.setProperty("--shift-y", (ny * 30).toFixed(2) + "px");
+          stage.style.setProperty("--tilt-x", (ny * -5.5).toFixed(2) + "deg");
+          stage.style.setProperty("--tilt-y", (nx * 7.5).toFixed(2) + "deg");
+          stage.style.setProperty("--shift-x", (nx * 26).toFixed(2) + "px");
+          stage.style.setProperty("--shift-y", (ny * 18).toFixed(2) + "px");
         });
       }, { passive: true });
       hero.addEventListener("pointerleave", () => {
@@ -89,7 +89,7 @@
               { opacity: 0, transform: "translateY(220px)" },
               { opacity: 1, transform: "translateY(0)" }
             ],
-            { duration: 2800, easing: "cubic-bezier(.2,.8,.2,1)", fill: "none" }
+            { duration: 2200, easing: "cubic-bezier(.2,.8,.2,1)", fill: "none" }
           );
         }
       }, { threshold: .12, rootMargin: "0px 0px -8% 0px" });
