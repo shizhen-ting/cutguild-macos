@@ -515,20 +515,25 @@ footer .sep{opacity:.45}
   .hero h1{font-size:clamp(32px,5.2vw,46px)}
 }
 @keyframes stageFloatMobile{
-  0%,100%{transform:translate3d(-2.5px,-4.5px,0) rotate(-.22deg)}
-  50%{transform:translate3d(2.5px,6.5px,0) rotate(.22deg)}
+  0%,100%{transform:translate3d(calc(-5px * var(--ui-scale)),calc(-9px * var(--ui-scale)),0) rotate(calc(-.45deg * var(--ui-scale)))}
+  50%{transform:translate3d(calc(5px * var(--ui-scale)),calc(13px * var(--ui-scale)),0) rotate(calc(.45deg * var(--ui-scale)))}
 }
 @media(max-width:680px){
-  :root{--radius:14px;--radius-sm:10px}
+  :root{
+    /* No-JS fallback; site.js replaces this with the exact viewport ratio. */
+    --ui-scale:.32;
+    --radius:calc(18px * var(--ui-scale));
+    --radius-sm:calc(11px * var(--ui-scale));
+  }
   html,body{max-width:100%;overflow-x:hidden}
   body{background-attachment:scroll}
-  .hero .icon{width:82px;height:82px;margin-bottom:20px;border-radius:18px}
-  .hero-stage .stage{border-radius:18px;backdrop-filter:blur(9px) saturate(1.08);-webkit-backdrop-filter:blur(9px) saturate(1.08);animation-name:stageFloatMobile}
-  .hero-stage .shot{border-radius:10px}
-  .stage::after{border-radius:18px}
-  .hero-visual{border-radius:18px}
-  .hero-visual img{border-radius:10px}
-  header{backdrop-filter:blur(8px) saturate(1.08);-webkit-backdrop-filter:blur(8px) saturate(1.08)}
+  .hero .icon{width:82px;height:82px;margin-bottom:20px;border-radius:calc(24px * var(--ui-scale))}
+  header{border-radius:calc(17px * var(--ui-scale));backdrop-filter:blur(calc(12px * var(--ui-scale))) saturate(1.08);-webkit-backdrop-filter:blur(calc(12px * var(--ui-scale))) saturate(1.08)}
+  .hero-stage .stage{border-radius:calc(24px * var(--ui-scale));backdrop-filter:blur(calc(14px * var(--ui-scale))) saturate(1.08);-webkit-backdrop-filter:blur(calc(14px * var(--ui-scale))) saturate(1.08);animation-name:stageFloatMobile}
+  .hero-stage .shot{border-radius:calc(13px * var(--ui-scale))}
+  .stage::after{border-radius:calc(24px * var(--ui-scale))}
+  .hero-visual{border-radius:calc(22px * var(--ui-scale))}
+  .hero-visual img{border-radius:calc(14px * var(--ui-scale))}
   .wrap{width:100%;max-width:100%;padding:0 16px 54px}
   header{width:auto;max-width:100%;margin:8px 0 0;top:8px;padding:8px 10px;gap:8px;min-height:56px;min-width:0;border-radius:14px}
   header img{width:30px;height:30px}
