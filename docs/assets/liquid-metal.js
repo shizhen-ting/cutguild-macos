@@ -31,12 +31,7 @@
       return fbm(p+2.9*r);
     }
     void main(){
-      float aspect=uRes.x/max(uRes.y,1.0);
-      // Portrait screens show a narrower crop; enlarge the texture so it does
-      // not read as dense/stacked. Desktop keeps the original 0.70 scale.
-      float portrait=aspect < 0.90 ? 1.0 : 0.0;
-      float texScale=mix(0.70,0.58,portrait);
-      vec2 p=(gl_FragCoord.xy-0.5*uRes)/uRes.y*texScale;
+      vec2 p=(gl_FragCoord.xy-0.5*uRes)/uRes.y*0.70;
       float t=uTime*0.080;
       float e=0.0045;
       float h=field(p,t);
@@ -67,9 +62,9 @@
       vec3 col=deep + coffee*(0.62 + 0.30*h) + bronze*(0.025 + 0.065*ridge);
       col += bronze*flow*0.012;
       col += gold*spec*0.13;
-      col += gold*sharp*mix(0.44,0.30,portrait);
+      col += gold*sharp*0.44;
       col += gold*fres*0.015;
-      col += bronze*veins*mix(0.055,0.025,portrait);
+      col += bronze*veins*0.055;
       col*=1.07;
       // Compress only the luminance range slightly, preserving hue/saturation.
       float baseLuma=dot(col,vec3(0.2126,0.7152,0.0722));
@@ -109,10 +104,8 @@
     const cssW = Math.max(1, canvas.clientWidth);
     const cssH = Math.max(1, canvas.clientHeight);
     const dpr = Math.min(1.5, window.devicePixelRatio || 1);
-    const portrait = cssH > cssW;
-    const detail = portrait ? 1.0 : 0.86; // portrait gets more backing pixels to avoid hairline aliasing
-    const w = Math.max(1, Math.floor(cssW * dpr * detail));
-    const h = Math.max(1, Math.floor(cssH * dpr * detail));
+    const w = Math.max(1, Math.floor(cssW * dpr * 0.86));
+    const h = Math.max(1, Math.floor(cssH * dpr * 0.86));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w; canvas.height = h;
       gl.viewport(0, 0, w, h);
