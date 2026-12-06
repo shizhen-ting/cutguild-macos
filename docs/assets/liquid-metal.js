@@ -99,33 +99,105 @@
   const uRes = gl.getUniformLocation(prog, "uRes");
   const uTime = gl.getUniformLocation(prog, "uTime");
 
-  let raf = 0, started = performance.now();
+  const levels = [1.0, 1.15, 1.3, 1.5];
+  const maxPixels = 3_200_000;
+  const still = reduce || (navigator.connection && navigator.connection.saveData === true);
+  let level = still ? levels.length - 1 : 0;
+  let ceiling = levels.length - 1;
+  let raf = 0;
+  let started = performance.now();
+  let pausedTotal = 0;
+  let pauseStarted = 0;
+  let lastFrame = 0;
+  let samples = [];
+  let settle = 45;
+  let slowWindows = 0;
+  let stopped = false;
+
+  function pixelRatio(cssW, cssH) {
+    const area = Math.max(1, cssW * cssH);
+    const areaCap = Math.sqrt(maxPixels / area);
+    return Math.max(0.75, Math.min(levels[level], window.devicePixelRatio || 1, areaCap, 1.5));
+  }
+
+  function stopMotion() {
+    stopped = true;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    document.documentElement.classList.remove("liquid-ready");
+  }
+
+  function tune() {
+    if (!samples.length) return;
+    const sorted = samples.slice().sort((a, b) => a - b);
+    const p75 = sorted[Math.floor(sorted.length * 0.75)];
+    samples = [];
+    if (p75 <= 20 && level < ceiling) {
+      level++;
+      settle = 45;
+      slowWindows = 0;
+      lastFrame = 0;
+    } else if (p75 >= 30) {
+      if (level > 0) {
+        level--;
+        ceiling = level;
+        settle = 45;
+        lastFrame = 0;
+      } else if (++slowWindows >= 2) {
+        stopMotion();
+      }
+    } else {
+      slowWindows = 0;
+    }
+  }
+
   function draw(now) {
+    if (stopped) return;
     const cssW = Math.max(1, canvas.clientWidth);
     const cssH = Math.max(1, canvas.clientHeight);
-    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
-    const w = Math.max(1, Math.floor(cssW * dpr * 0.86));
-    const h = Math.max(1, Math.floor(cssH * dpr * 0.86));
+    const dpr = pixelRatio(cssW, cssH);
+    const w = Math.max(1, Math.floor(cssW * dpr));
+    const h = Math.max(1, Math.floor(cssH * dpr));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w; canvas.height = h;
       gl.viewport(0, 0, w, h);
     }
     gl.uniform2f(uRes, w, h);
-    gl.uniform1f(uTime, reduce ? 12.0 : (now - started) / 1000.0);
+    const elapsed = still ? 12.0 : Math.max(0, now - started - pausedTotal) / 1000.0;
+    gl.uniform1f(uTime, elapsed);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    if (!reduce) raf = requestAnimationFrame(draw);
+    if (still) return;
+    if (lastFrame) {
+      if (settle > 0) settle--;
+      else {
+        samples.push(now - lastFrame);
+        if (samples.length >= 45) tune();
+      }
+    }
+    lastFrame = now;
+    raf = requestAnimationFrame(draw);
   }
-  draw(performance.now());
+
+  draw(started);
   document.documentElement.classList.add("liquid-ready");
   canvas.addEventListener("webglcontextlost", e => {
     e.preventDefault();
-    document.documentElement.classList.remove("liquid-ready");
-    cancelAnimationFrame(raf);
-    raf = 0;
+    stopMotion();
   });
   document.addEventListener("visibilitychange", () => {
-    if (reduce) return;
-    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
-    else if (!raf) { started = performance.now(); raf = requestAnimationFrame(draw); }
+    if (still) return;
+    if (document.hidden) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      pauseStarted = performance.now();
+    } else if (!raf && !stopped) {
+      if (pauseStarted) {
+        pausedTotal += performance.now() - pauseStarted;
+        pauseStarted = 0;
+      }
+      lastFrame = 0;
+      raf = requestAnimationFrame(draw);
+    }
   });
+
 })();
