@@ -3,9 +3,9 @@
 **macOS 上的无损批量粗剪工具。**  
 不重新编码，只按关键帧切原片数据；一次导入整个文件夹，标记片段后批量导出。
 
-[官网](https://cutguild.com/) · [下载 0.6.18](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.18) · [安装说明](https://cutguild.com/download/install-guide.pdf) · [更新日志](https://cutguild.com/changelog.html)
+[官网](https://cutguild.com/) · [下载 0.6.60](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.60) · [安装说明](https://cutguild.com/download/install-guide.pdf) · [更新日志](https://cutguild.com/changelog.html)
 
-![CutGuild 主界面](docs/assets/shot-main.jpg)
+![CutGuild 主界面](docs/assets/shot-main-demo-1200.png)
 
 ## 是什么
 
@@ -21,6 +21,14 @@ CutGuild 首剪是一款面向 Mac 的视频无损粗剪工具，适合：
 - 不做转码、调色、特效、字幕
 - 不重新压缩画面
 - 不替代 Final Cut Pro / DaVinci Resolve
+
+## 最新更新 0.6.60
+
+- 石墨主题免费开放，免费版可使用暖曜与石墨两套主题
+- 免费版支持单条素材全部片段一键导出；多条素材批量导出仍需专业版
+- 最小界面调整为 1120×694，预览卡精确 16:9
+- 修复空状态布局、预览边框、播放条对齐和设置窗口尺寸
+- 修复跳过缺失素材后免费单条素材导出被误拦
 
 ## 核心功能
 
@@ -74,14 +82,14 @@ https://cutguild.com/download.html
 或从 GitHub Release 下载：
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.18
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.60
 ```
 
 文件：
 
 ```text
-CutGuild-0.6.18.zip
-SHA256: 547649ea9cf63cf5518b2806d4d6ec8bf90c34fde50e8bec382476fe7e563452
+CutGuild-0.6.60.zip
+SHA256: ff80938e2581c71220fd94cb91a7a70b9dbf11437872e427667d890f53443c16
 ```
 
 ### 2. 解压并拖进「应用程序」
@@ -120,9 +128,10 @@ https://cutguild.com/download/install-guide.pdf
 
 ## 免费版与授权
 
-- 免费版可导入、单段导出、无水印
+- 免费版可导入，单条素材的全部片段可一键导出，无水印
 - 免费版素材栏最多 10 条
-- 买断版移除素材数量限制，支持批量导出
+- 免费版可使用暖曜与石墨主题
+- 买断版移除素材数量限制，支持多条素材批量导出
 - 一个激活码同一时间绑定 1 台 Mac
 - 换机可在 App 内或网页设备管理解绑
 - 支持微信支付 / 支付宝
