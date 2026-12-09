@@ -50,13 +50,24 @@ body{
   color:var(--text2);font:16px/1.75 var(--font);-webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
   background:
-    radial-gradient(ellipse at 50% 28%,rgba(240,181,95,.10),transparent 58%),
-    linear-gradient(155deg,#28190F 0%,#1A120B 42%,#0B0705 100%);
-  background-color:#1A120B;background-attachment:fixed;
+    radial-gradient(1500px 980px at 16% -12%,rgba(255,233,194,.12),transparent 56%),
+    radial-gradient(900px 700px at 108% 12%,rgba(240,181,95,.06),transparent 64%),
+    linear-gradient(112deg,#030201 0%,#080504 16%,#100A06 33%,#1E120A 48%,#100A06 60%,#080504 78%,#030201 100%);
+  background-color:var(--metal-base);background-attachment:fixed;
 }
-body::before{display:none!important}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;
+  background:
+    repeating-linear-gradient(93deg,rgba(255,255,255,.011) 0 1px,transparent 1px 3px),
+    linear-gradient(115deg,transparent 15%,rgba(255,233,194,.045) 36%,rgba(255,233,194,.01) 48%,transparent 62%);
+  mix-blend-mode:soft-light;opacity:.68;
+  animation:metalBreath 18s ease-in-out infinite alternate;
+}
 @keyframes metalBreath{from{opacity:.72}to{opacity:.96}}
-body::after{display:none!important}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.24) 100%);
+}
 img{max-width:100%;height:auto}
 a{color:var(--gold);text-decoration:none;transition:color .14s ease,opacity .14s ease}
 a:hover{color:var(--gold-hi)}
@@ -82,12 +93,11 @@ section:first-of-type{border-top:0}
 
 /* Flowing liquid metal canvas; hidden until WebGL is ready. */
 .liquid-metal{
-  position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block;
+  position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:none;
   pointer-events:none;background:var(--metal-base);
-  visibility:hidden;opacity:0;transition:opacity .45s ease;
 }
-.liquid-ready .liquid-metal{visibility:visible;opacity:1}
-.ambient{display:none!important}
+.liquid-ready .liquid-metal{display:block}
+.liquid-ready .ambient{display:none}
 .liquid-ready body::before,.liquid-ready body::after{display:none}
 /* ---------------------------------------------------------------------------
    Sunlit leaf-shadow environment
@@ -294,7 +304,7 @@ input[type=text],input[type=email],input[type=password],input[type=search],texta
   backdrop-filter:blur(14px) saturate(1.10);
   box-shadow:0 34px 96px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,233,194,.24),inset 0 -1px 0 rgba(0,0,0,.38);
 }
-.hero-stage .shot, .download-stage .shot{background:transparent;border-radius:13px;filter:saturate(1.02) brightness(0.99) contrast(1.03)}
+.hero-stage .shot{background:transparent;border-radius:13px}
 @keyframes stageFloat{
   0%,100%{transform:translate3d(-5px,-9px,0) rotate(-.45deg)}
   50%{transform:translate3d(5px,13px,0) rotate(.45deg)}
@@ -514,26 +524,8 @@ footer .sep{opacity:.45}
   .download-stage{order:-1}
   .hero h1{font-size:clamp(32px,5.2vw,46px)}
 }
-@keyframes stageFloatMobile{
-  0%,100%{transform:translate3d(calc(-5px * var(--ui-scale)),calc(-9px * var(--ui-scale)),0) rotate(calc(-.45deg * var(--ui-scale)))}
-  50%{transform:translate3d(calc(5px * var(--ui-scale)),calc(13px * var(--ui-scale)),0) rotate(calc(.45deg * var(--ui-scale)))}
-}
 @media(max-width:680px){
-  :root{
-    /* No-JS fallback; site.js replaces this with the exact viewport ratio. */
-    --ui-scale:.32;
-    --radius:calc(18px * var(--ui-scale));
-    --radius-sm:calc(11px * var(--ui-scale));
-  }
   html,body{max-width:100%;overflow-x:hidden}
-  body{background-attachment:scroll}
-  .hero .icon{width:82px;height:82px;margin-bottom:20px;border-radius:calc(24px * var(--ui-scale))}
-  header{border-radius:calc(17px * var(--ui-scale));backdrop-filter:blur(calc(12px * var(--ui-scale))) saturate(1.08);-webkit-backdrop-filter:blur(calc(12px * var(--ui-scale))) saturate(1.08)}
-  .hero-stage .stage{border-radius:calc(24px * var(--ui-scale));backdrop-filter:blur(calc(14px * var(--ui-scale))) saturate(1.08);-webkit-backdrop-filter:blur(calc(14px * var(--ui-scale))) saturate(1.08);animation-name:stageFloatMobile}
-  .hero-stage .shot{border-radius:calc(13px * var(--ui-scale))}
-  .stage::after{border-radius:calc(24px * var(--ui-scale))}
-  .hero-visual{border-radius:calc(22px * var(--ui-scale))}
-  .hero-visual img{border-radius:calc(14px * var(--ui-scale))}
   .wrap{width:100%;max-width:100%;padding:0 16px 54px}
   header{width:auto;max-width:100%;margin:8px 0 0;top:8px;padding:8px 10px;gap:8px;min-height:56px;min-width:0;border-radius:14px}
   header img{width:30px;height:30px}
