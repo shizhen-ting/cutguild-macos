@@ -2,11 +2,15 @@
    One full-screen WebGL plane, no libraries. Falls back to the CSS metal if unavailable. */
 (() => {
   const canvas = document.querySelector("canvas.liquid-metal");
-  if (!canvas) return;
+  const fallback = () => {
+    document.documentElement.classList.remove("liquid-ready");
+    document.documentElement.classList.add("liquid-fallback");
+  };
+  if (!canvas) { fallback(); return; }
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
-  if (!gl) return;
+  if (!gl) { fallback(); return; }
 
   const vs = `attribute vec2 a; void main(){ gl_Position=vec4(a,0.0,1.0); }`;
   const fs = `precision highp float;
@@ -183,6 +187,7 @@
   canvas.addEventListener("webglcontextlost", e => {
     e.preventDefault();
     stopMotion();
+    fallback();
   });
   document.addEventListener("visibilitychange", () => {
     if (still) return;
