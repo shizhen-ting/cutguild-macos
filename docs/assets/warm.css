@@ -563,3 +563,15 @@ footer .sep{opacity:.45}
 
 /* Keep mobile taps from painting a temporary block over the hairline UI. */
 a,button{-webkit-tap-highlight-color:transparent}
+
+/* Final hero rule: the screenshot alpha is the ONLY window silhouette/corner. */
+.hero-stage .stage{
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+.hero-stage .shot{
+  border-radius:0!important;
+}
+.stage::after{display:none!important;}
