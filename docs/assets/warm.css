@@ -561,15 +561,3 @@ footer .sep{opacity:.45}
 
 /* Keep mobile taps from painting a temporary block over the hairline UI. */
 a,button{-webkit-tap-highlight-color:transparent}
-/* final local: cards are the only opaque content; stage is the single glass pane */
-.hero-stage .stage{
-  border:0!important;
-  border-radius:24px!important;
-  background:rgba(34,23,15,.58)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(1.10)!important;
-  backdrop-filter:blur(18px) saturate(1.10)!important;
-  box-shadow:none!important;
-  overflow:hidden;
-}
-.hero-stage .shot{border-radius:0!important;background:transparent!important;}
-.stage::after{display:none!important;}
