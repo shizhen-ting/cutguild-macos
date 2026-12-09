@@ -304,7 +304,7 @@ input[type=text],input[type=email],input[type=password],input[type=search],texta
   backdrop-filter:blur(14px) saturate(1.10);
   box-shadow:0 34px 96px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,233,194,.24),inset 0 -1px 0 rgba(0,0,0,.38);
 }
-.hero-stage .shot{background:transparent;border-radius:13px}
+.hero-stage .shot, .download-stage .shot{background:transparent;border-radius:13px}
 @keyframes stageFloat{
   0%,100%{transform:translate3d(-5px,-9px,0) rotate(-.45deg)}
   50%{transform:translate3d(5px,13px,0) rotate(.45deg)}
