@@ -50,9 +50,10 @@ body{
   color:var(--text2);font:16px/1.75 var(--font);-webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
   background:
-    radial-gradient(1500px 980px at 16% -12%,rgba(255,233,194,.12),transparent 56%),
-    radial-gradient(900px 700px at 108% 12%,rgba(240,181,95,.06),transparent 64%),
-    linear-gradient(112deg,#030201 0%,#080504 16%,#100A06 33%,#1E120A 48%,#100A06 60%,#080504 78%,#030201 100%);
+    radial-gradient(ellipse 1200px 760px at 54% 10%,rgba(255,233,194,.16),transparent 66%),
+    radial-gradient(ellipse 900px 620px at 8% 82%,rgba(240,181,95,.075),transparent 70%),
+    radial-gradient(ellipse 900px 620px at 108% 72%,rgba(240,181,95,.055),transparent 72%),
+    linear-gradient(112deg,#050302 0%,#0C0704 18%,#1B1009 38%,#0A0604 58%,#21140B 78%,#050302 100%);
   background-color:var(--metal-base);background-attachment:fixed;
 }
 body::before{
@@ -60,10 +61,8 @@ body::before{
   background:
     repeating-linear-gradient(93deg,rgba(255,255,255,.011) 0 1px,transparent 1px 3px),
     linear-gradient(115deg,transparent 15%,rgba(255,233,194,.045) 36%,rgba(255,233,194,.01) 48%,transparent 62%);
-  mix-blend-mode:soft-light;opacity:.68;
-  animation:metalBreath 18s ease-in-out infinite alternate;
+  mix-blend-mode:soft-light;opacity:.82;
 }
-@keyframes metalBreath{from{opacity:.72}to{opacity:.96}}
 body::after{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
   background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.24) 100%);
@@ -561,3 +560,10 @@ footer .sep{opacity:.45}
 
 /* Keep mobile taps from painting a temporary block over the hairline UI. */
 a,button{-webkit-tap-highlight-color:transparent}
+
+
+/* No-WebGL / context-lost fallback: a static liquid-metal field, no animation. */
+.ambient > div{animation:none!important;transform:none!important;}
+.liquid-fallback .liquid-metal{display:none!important}
+.liquid-fallback .ambient{display:block!important}
+.liquid-fallback .ambient > div{animation:none!important;transform:none!important;}
