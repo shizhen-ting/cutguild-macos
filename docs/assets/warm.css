@@ -578,3 +578,18 @@ a,button{-webkit-tap-highlight-color:transparent}
   font-size:13.5px;
   line-height:1.7;
 }
+
+/* Utility classes replacing inline styles for a strict CSP. */
+.hero-flush{border-top:0}
+.plan-note{color:var(--dim);margin:0}
+.plan-old{font-size:14px;color:var(--dim);text-decoration:line-through}
+.inline-flex{display:inline-flex}
+.mt6{margin-top:6px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt18{margin-top:18px}
+.ml12{margin-left:12px}.ml16{margin-left:16px}
+.gold{color:var(--gold)}
+.no-underline{text-decoration:none}
+.flex1{flex:1}.flex2{flex:2}
+.min140{min-width:140px}.min180{min-width:180px}.min260{min-width:260px}
+.w100{width:100%}
+.order-id-lg{font-size:22px}
+.admin-title{font-size:17px;margin:0 0 8px;color:var(--gold)}
