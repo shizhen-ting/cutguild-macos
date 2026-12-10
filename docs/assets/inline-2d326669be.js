@@ -1,0 +1,1 @@
+document.documentElement.style.setProperty("--ui-scale", (innerWidth<=680 ? Math.max(.25,Math.min(1,(innerWidth-32)/1120)) : 1).toFixed(4)); addEventListener("resize",()=>document.documentElement.style.setProperty("--ui-scale", (innerWidth<=680 ? Math.max(.25,Math.min(1,(innerWidth-32)/1120)) : 1).toFixed(4)));
