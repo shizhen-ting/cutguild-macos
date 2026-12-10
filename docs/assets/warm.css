@@ -596,3 +596,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 /* HTML hidden must beat .modal display:flex. */
 .modal[hidden]{display:none}
+
+/* Global initial-state guard: never let a component class override hidden. */
+[hidden]{display:none !important}
