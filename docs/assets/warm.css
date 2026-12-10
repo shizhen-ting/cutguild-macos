@@ -593,3 +593,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 .w100{width:100%}
 .order-id-lg{font-size:22px}
 .admin-title{font-size:17px;margin:0 0 8px;color:var(--gold)}
+
+/* HTML hidden must beat .modal display:flex. */
+.modal[hidden]{display:none}
