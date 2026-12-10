@@ -567,3 +567,14 @@ a,button{-webkit-tap-highlight-color:transparent}
 .liquid-fallback .liquid-metal{display:none!important}
 .liquid-fallback .ambient{display:block!important}
 .liquid-fallback .ambient > div{animation:none!important;transform:none!important;}
+
+/* Brand copy pass: keep section headings clear of dense blocks and keep the pricing promise readable. */
+#compare h2,
+#faq h2{
+  display:block;
+  margin:0 0 24px;
+}
+.plan .license-sub{
+  font-size:13.5px;
+  line-height:1.7;
+}
