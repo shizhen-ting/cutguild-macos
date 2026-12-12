@@ -2,7 +2,7 @@
   try {
     var q = new URLSearchParams(location.search);
     if (q.get("lang") === "zh") {
-      document.cookie = "lang=zh; Path=/; Max-Age=31536000; SameSite=Lax";
+      document.cookie = "lang=zh; Path=/; SameSite=Lax";
       return;
     }
     if (q.get("lang") === "en") {
