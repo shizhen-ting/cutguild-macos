@@ -1,9 +1,9 @@
 # CutGuild 首剪
 
-**macOS 上的无损批量粗剪工具。**  
+**macOS 上的无损批量剪辑工具。**  
 不重新编码，只按关键帧切原片数据；一次导入整个文件夹，标记片段后批量导出。
 
-[官网](https://cutguild.com/) · [下载 0.6.62](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.62) · [安装说明](https://cutguild.com/download/install-guide.pdf) · [更新日志](https://cutguild.com/changelog.html)
+[官网](https://cutguild.com/) · [下载 0.6.95](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.95) · [中文安装说明](https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.95/CutGuild-0.6.95-Install-Guide-zh.pdf) · [更新日志](https://cutguild.com/changelog.html)
 
 ![CutGuild 主界面](docs/assets/shot-main-demo-1200.png)
 
@@ -22,14 +22,11 @@ CutGuild 首剪是一款面向 Mac 的视频无损粗剪工具，适合：
 - 不重新压缩画面
 - 不替代 Final Cut Pro / DaVinci Resolve
 
-## 最新更新 0.6.62
+## 最新更新 0.6.95
 
-- 修复关闭主窗口后剪辑界面无法从 Dock 恢复的问题
-- 关闭主窗口时同步关闭设置窗口，避免只剩设置窗口
-- 点 Dock 图标或重新打开 App 会恢复原来的剪辑窗口
-- 导出进行中退出 App 会提示确认，避免误取消
-
-
+- 修复时间轴手柄快速拖动时的最小间距与松手停位不稳定
+- 优化播放头跟随，降低拖动卡顿
+- 统一滚动条、缩放滑块和侧栏拖拽的最终位置
 
 ## 核心功能
 
@@ -57,7 +54,7 @@ CutGuild 首剪是一款面向 Mac 的视频无损粗剪工具，适合：
 
 ```text
 容器：MP4 / MOV / M4V / MTS / M2TS
-视频：H.264 / HEVC（含 10bit）/ ProRes / MPEG-4 Part 2
+视频：H.264 / HEVC（含 10bit）/ ProRes / AV1 / MPEG-4 Part 2
 音频：AAC / PCM
 系统：macOS 14 及以上
 架构：Apple 芯片 / Intel
@@ -67,7 +64,7 @@ CutGuild 首剪是一款面向 Mac 的视频无损粗剪工具，适合：
 
 ```text
 MKV / AVI / WebM
-AV1 / MPEG-2 / DV 等需要重新编码的格式
+MPEG-2 / DV 等需要重新编码的格式
 ```
 
 ## 安装
@@ -83,14 +80,14 @@ https://cutguild.com/download.html
 或从 GitHub Release 下载：
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.62
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.95
 ```
 
 文件：
 
 ```text
-CutGuild-0.6.62.zip
-SHA256: 06c4903a0ea42dcfd463c0d63bf7ef7691abffbe8056bb8dc2a4b604459cfce8
+CutGuild-0.6.95.zip
+SHA256: c27033f1e35b04bddaf6bc7686f891775d8a0fa2483821704354214aa0ffd95d
 ```
 
 ### 2. 解压并拖进「应用程序」
@@ -121,10 +118,11 @@ SHA256: 06c4903a0ea42dcfd463c0d63bf7ef7691abffbe8056bb8dc2a4b604459cfce8
 
 装好后系统会记住，以后直接双击即可。
 
-更完整的图文步骤：
+更完整的图文步骤（Release 附件）：
 
 ```text
-https://cutguild.com/download/install-guide.pdf
+中文：https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.95/CutGuild-0.6.95-Install-Guide-zh.pdf
+英文：https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.95/CutGuild-0.6.95-Install-Guide-en.pdf
 ```
 
 ## 免费版与授权
@@ -151,7 +149,7 @@ https://cutguild.com/buy.html
 
 ### 支持 MKV 或 AV1 吗？
 
-当前不支持。App 只做无损直剪，不支持需要重新编码的格式。
+AV1 在 MP4 / MOV / M4V 中支持无损直剪。MKV、AVI、WebM，以及需要重新编码的格式当前不支持。
 
 ### 第一次打开被 macOS 拦截怎么办？
 
@@ -177,9 +175,10 @@ https://cutguild.com/help.html
 
 - macOS 14+
 - Apple silicon and Intel
-- H.264 / HEVC / ProRes
-- No MKV / AV1 / re-encoding
+- H.264 / HEVC / ProRes / AV1
+- No MKV / AVI / WebM / re-encoding
 - Download: https://cutguild.com/download.html
+- Install guide: https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.95/CutGuild-0.6.95-Install-Guide-en.pdf
 
 ## 链接
 
