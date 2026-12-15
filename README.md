@@ -1,5 +1,7 @@
 # CutGuild 首剪 · CutGuild
 
+**先整理，再创作。 / Organize first. Create next.**
+
 **macOS 无损批量剪辑工具 / Lossless batch video trimming for macOS**  
 不重新编码，只按关键帧切原片数据；一次导入整个文件夹，标记片段后批量导出。  
 Cuts video on keyframes without re-encoding, supports batch import/export, and preserves original quality and capture dates.
