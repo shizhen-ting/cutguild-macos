@@ -10,9 +10,11 @@ Cuts video on keyframes without re-encoding, supports batch import/export, and p
 
 [中文](#中文) · [English](#english)
 
-![CutGuild 主界面 / Main window](docs/assets/shot-main-demo-1200.png)
+![CutGuild interface (English) / 英文界面](docs/assets/shot-main-en-demo-1200.png)
 
 ## 中文
+
+![CutGuild 中文界面](docs/assets/shot-main-demo-1200.png)
 
 ### 是什么
 
