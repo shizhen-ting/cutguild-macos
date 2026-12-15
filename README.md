@@ -1,13 +1,18 @@
-# CutGuild 首剪
+# CutGuild 首剪 · CutGuild
 
-**macOS 上的无损批量剪辑工具。**  
-不重新编码，只按关键帧切原片数据；一次导入整个文件夹，标记片段后批量导出。
+**macOS 无损批量剪辑工具 / Lossless batch video trimming for macOS**  
+不重新编码，只按关键帧切原片数据；一次导入整个文件夹，标记片段后批量导出。  
+Cuts video on keyframes without re-encoding, supports batch import/export, and preserves original quality and capture dates.
 
-[官网](https://cutguild.com/) · [下载 0.6.95](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.95) · [中文安装说明](https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.95/CutGuild-0.6.95-Install-Guide-zh.pdf) · [更新日志](https://cutguild.com/changelog.html)
+[官网 / Website](https://cutguild.com/) · [下载 0.6.95 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.95) · [中文安装说明 / Install Guide (ZH)](https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.95/CutGuild-0.6.95-Install-Guide-zh.pdf) · [English Install Guide](https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.95/CutGuild-0.6.95-Install-Guide-en.pdf) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
 
-![CutGuild 主界面](docs/assets/shot-main-demo-1200.png)
+[中文](#中文) · [English](#english)
 
-## 是什么
+![CutGuild 主界面 / Main window](docs/assets/shot-main-demo-1200.png)
+
+## 中文
+
+### 是什么
 
 CutGuild 首剪是一款面向 Mac 的视频无损剪辑工具，适合：
 
@@ -22,35 +27,35 @@ CutGuild 首剪是一款面向 Mac 的视频无损剪辑工具，适合：
 - 不重新压缩画面
 - 不替代 Final Cut Pro / DaVinci Resolve
 
-## 最新更新 0.6.95
+### 最新更新 0.6.95
 
 - 修复时间轴手柄快速拖动时的最小间距与松手停位不稳定
 - 优化播放头跟随，降低拖动卡顿
 - 统一滚动条、缩放滑块和侧栏拖拽的最终位置
 
-## 核心功能
+### 核心功能
 
-### 无损剪切
+#### 无损剪切
 
 按关键帧切割原片，导出不重新编码，画质和码率保持原样。
 
-### 批量工作流
+#### 批量工作流
 
 一次导入整个文件夹，按文件名排序，标记多段后统一导出。
 
-### 时间轴剪辑
+#### 时间轴剪辑
 
 逐帧定位、入点/出点、拆分片段、撤销/重做，适合快速过一遍长素材。
 
-### 保留拍摄时间
+#### 保留拍摄时间
 
 导出文件可保留原片拍摄日期，方便后续归档和素材管理。
 
-### 本地处理
+#### 本地处理
 
 视频和项目文件留在本机；不上传素材，不依赖云端。
 
-## 支持格式
+### 支持格式
 
 ```text
 容器：MP4 / MOV / M4V / MTS / M2TS
@@ -67,9 +72,9 @@ MKV / AVI / WebM
 MPEG-2 / DV 等需要重新编码的格式
 ```
 
-## 安装
+### 安装
 
-### 1. 下载
+#### 1. 下载
 
 从官网下载最稳妥：
 
@@ -90,11 +95,11 @@ CutGuild-0.6.95.zip
 SHA256: c27033f1e35b04bddaf6bc7686f891775d8a0fa2483821704354214aa0ffd95d
 ```
 
-### 2. 解压并拖进「应用程序」
+#### 2. 解压并拖进「应用程序」
 
 双击 Zip 解压，把 `CutGuild.app` 拖进「应用程序」文件夹。
 
-### 3. 第一次打开
+#### 3. 第一次打开
 
 如果 macOS 提示：
 
@@ -125,7 +130,7 @@ SHA256: c27033f1e35b04bddaf6bc7686f891775d8a0fa2483821704354214aa0ffd95d
 英文：https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.95/CutGuild-0.6.95-Install-Guide-en.pdf
 ```
 
-## 免费版与授权
+### 免费版与授权
 
 - 免费版可导入，单条素材的全部片段可一键导出，无水印
 - 免费版素材栏最多 10 条
@@ -141,25 +146,25 @@ SHA256: c27033f1e35b04bddaf6bc7686f891775d8a0fa2483821704354214aa0ffd95d
 https://cutguild.com/buy.html
 ```
 
-## 常见问题
+### 常见问题
 
-### 导出会重新编码吗？
+#### 导出会重新编码吗？
 
 不会。只按关键帧切原片数据，画质和码率保持原样。
 
-### 支持 MKV 或 AV1 吗？
+#### 支持 MKV 或 AV1 吗？
 
 AV1 在 MP4 / MOV / M4V 中支持无损直剪。MKV、AVI、WebM，以及需要重新编码的格式当前不支持。
 
-### 第一次打开被 macOS 拦截怎么办？
+#### 第一次打开被 macOS 拦截怎么办？
 
 右键 App → 打开 → 再点“打开”，或到“隐私与安全性”里选择“仍要打开”。
 
-### 换电脑怎么办？
+#### 换电脑怎么办？
 
 在 App 设置 → 授权 → 解除本机授权，或打开网页设备管理解绑旧设备；再到新 Mac 激活。
 
-### 断网还能用吗？
+#### 断网还能用吗？
 
 离线租约 30 天。联网启动会自动续期。
 
@@ -169,18 +174,7 @@ AV1 在 MP4 / MOV / M4V 中支持无损直剪。MKV、AVI、WebM，以及需要�
 https://cutguild.com/help.html
 ```
 
-## English
-
-**CutGuild** is a lossless batch rough-cutting tool for macOS. It cuts MP4/MOV footage on keyframes without re-encoding, supports batch import/export, and keeps original quality and capture dates.
-
-- macOS 14+
-- Apple silicon and Intel
-- H.264 / HEVC / ProRes / AV1
-- No MKV / AVI / WebM / re-encoding
-- Download: https://cutguild.com/download.html
-- Install guide: https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.95/CutGuild-0.6.95-Install-Guide-en.pdf
-
-## 链接
+### 链接
 
 - 官网：https://cutguild.com/
 - 下载：https://cutguild.com/download.html
@@ -189,6 +183,182 @@ https://cutguild.com/help.html
 - GitHub Pages：https://shizhen-ting.github.io/cutguild-macos/
 - GitHub Releases：https://github.com/shizhen-ting/cutguild-macos/releases
 
+## English
+
+### What it is
+
+CutGuild is a lossless batch video trimming tool for macOS. It imports a whole folder, marks clips, and exports them on keyframes without re-encoding.
+
+It is suitable for:
+
+- MP4 / MOV footage from drones, cameras, and phones
+- Removing bad takes before finishing in Final Cut Pro / Premiere / Resolve
+- Processing a whole folder and exporting clips in batches
+- Workflows that must keep the original quality, bitrate, and capture date
+
+It does not:
+
+- transcode, color grade, add effects, or create subtitles
+- re-compress video
+- replace Final Cut Pro / DaVinci Resolve
+
+### Latest update 0.6.95
+
+- Fixed unstable trim-handle minimum spacing and end position during fast drags
+- Smoothed playhead following without increasing preview load
+- Unified final-position handling for scrollbars, the zoom slider, and sidebar resizing
+
+### Core features
+
+#### Lossless trimming
+
+Cuts on keyframes. Export does not re-encode; quality and bitrate stay the same.
+
+#### Batch workflow
+
+Import an entire folder, sort by filename, mark multiple clips, and export them together.
+
+#### Timeline editing
+
+Frame-accurate navigation, in/out points, splits, and undo/redo for quickly reviewing long footage.
+
+#### Preserve capture dates
+
+Exported files can keep the original capture date for later archiving and media management.
+
+#### Local processing
+
+Video and project files stay on your Mac. No uploads; no cloud dependency.
+
+### Supported formats
+
+```text
+Containers: MP4 / MOV / M4V / MTS / M2TS
+Video: H.264 / HEVC (including 10-bit) / ProRes / AV1 / MPEG-4 Part 2
+Audio: AAC / PCM
+OS: macOS 14+
+Architecture: Apple silicon / Intel
+```
+
+Not supported:
+
+```text
+MKV / AVI / WebM
+MPEG-2 / DV and other formats that require re-encoding
+```
+
+### Installation
+
+#### 1. Download
+
+Download from the official website:
+
+```text
+https://cutguild.com/download.html
+```
+
+Or from the GitHub Release:
+
+```text
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.95
+```
+
+File:
+
+```text
+CutGuild-0.6.95.zip
+SHA256: c27033f1e35b04bddaf6bc7686f891775d8a0fa2483821704354214aa0ffd95d
+```
+
+#### 2. Unzip and move to Applications
+
+Unzip the archive and drag `CutGuild.app` into the Applications folder.
+
+#### 3. First launch
+
+If macOS says:
+
+```text
+Cannot verify the developer
+```
+
+That is the default Gatekeeper block for an app without Developer ID notarization; it is not a damaged file.
+
+Workaround:
+
+```text
+Right-click CutGuild → Open → Open again
+```
+
+Or:
+
+```text
+System Settings → Privacy & Security → Open Anyway
+```
+
+macOS remembers the choice after the first launch.
+
+Illustrated guides (Release assets):
+
+```text
+Chinese: https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.95/CutGuild-0.6.95-Install-Guide-zh.pdf
+English: https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.95/CutGuild-0.6.95-Install-Guide-en.pdf
+```
+
+### Free and paid
+
+- Free: import and export, with one-click export of all segments from one source; no watermark
+- Free: up to 10 sources
+- Free: Warm Ember and Graphite themes
+- Paid: removes the source limit and unlocks batch export from multiple sources
+- One license code activates one Mac at a time
+- Move to another Mac with in-app deactivation or the web device manager
+- WeChat Pay and Alipay supported
+
+Purchase and licenses:
+
+```text
+https://cutguild.com/buy.html
+```
+
+### FAQ
+
+#### Does export re-encode video?
+
+No. It cuts the original data on keyframes; quality and bitrate stay the same.
+
+#### Are MKV or AV1 supported?
+
+AV1 in MP4 / MOV / M4V is supported for lossless trimming. MKV, AVI, WebM, and formats that require re-encoding are not supported.
+
+#### What if macOS blocks the first launch?
+
+Right-click the app → Open → Open again, or use System Settings → Privacy & Security → Open Anyway.
+
+#### How do I move to a new Mac?
+
+Use App Settings → License → Deactivate this Mac, or release the old device in the web device manager, then activate on the new Mac.
+
+#### Can I use it offline?
+
+The offline lease is 30 days. Launching the app while online renews it automatically.
+
+More help:
+
+```text
+https://cutguild.com/help.html
+```
+
+### Links
+
+- Website: https://cutguild.com/
+- Download: https://cutguild.com/download.html
+- Help: https://cutguild.com/help.html
+- Changelog: https://cutguild.com/changelog.html
+- GitHub Pages: https://shizhen-ting.github.io/cutguild-macos/
+- GitHub Releases: https://github.com/shizhen-ting/cutguild-macos/releases
+
 ---
 
-本仓库只存放公开安装包和介绍页面，不包含源码。源码仓库为私有。
+本仓库只存放公开安装包和介绍页面，不包含源码。源码仓库为私有。  
+This repository only hosts public installers and introduction pages; the source repository is private.
