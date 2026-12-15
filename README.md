@@ -180,7 +180,6 @@ https://cutguild.com/help.html
 - 下载：https://cutguild.com/download.html
 - 帮助：https://cutguild.com/help.html
 - 更新日志：https://cutguild.com/changelog.html
-- GitHub Pages：https://shizhen-ting.github.io/cutguild-macos/
 - GitHub Releases：https://github.com/shizhen-ting/cutguild-macos/releases
 
 ## English
@@ -355,7 +354,6 @@ https://cutguild.com/help.html
 - Download: https://cutguild.com/download.html
 - Help: https://cutguild.com/help.html
 - Changelog: https://cutguild.com/changelog.html
-- GitHub Pages: https://shizhen-ting.github.io/cutguild-macos/
 - GitHub Releases: https://github.com/shizhen-ting/cutguild-macos/releases
 
 ---
