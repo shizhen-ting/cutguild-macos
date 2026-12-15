@@ -10,8 +10,6 @@ Cuts video on keyframes without re-encoding, supports batch import/export, and p
 
 [中文](#中文) · [English](#english)
 
-![CutGuild interface (English) / 英文界面](docs/assets/shot-main-en-demo-1200.png)
-
 ## 中文
 
 ![CutGuild 中文界面](docs/assets/shot-main-demo-1200.png)
@@ -187,6 +185,8 @@ https://cutguild.com/help.html
 - GitHub Releases：https://github.com/shizhen-ting/cutguild-macos/releases
 
 ## English
+
+![CutGuild interface (English)](docs/assets/shot-main-en-demo-1200.png)
 
 ### What it is
 
