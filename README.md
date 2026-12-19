@@ -6,7 +6,7 @@
 不重新编码，只按关键帧切原片数据；一次导入整个文件夹，标记片段后批量导出。  
 Cuts video on keyframes without re-encoding, supports batch import/export, and preserves original quality and capture dates.
 
-[官网 / Website](https://cutguild.com/) · [下载 0.6.98 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.98) · [中文安装说明 / Install Guide (ZH)](https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.98/CutGuild-0.6.98-Install-Guide-zh.pdf) · [English Install Guide](https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.98/CutGuild-0.6.98-Install-Guide-en.pdf) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
+[官网 / Website](https://cutguild.com/) · [下载 0.6.99 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.99) · [中文安装说明 / Install Guide (ZH)](https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.99/CutGuild-0.6.99-Install-Guide-zh.pdf) · [English Install Guide](https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.99/CutGuild-0.6.99-Install-Guide-en.pdf) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
 
 [中文](#中文) · [English](#english)
 
@@ -29,12 +29,14 @@ CutGuild 首剪是一款面向 Mac 的视频无损剪辑工具，适合：
 - 不重新压缩画面
 - 不替代 Final Cut Pro / DaVinci Resolve
 
-### 最新更新 0.6.98
+### 最新更新 0.6.99
 
-- 移除 7 天专业版试用，免费版永久可用
-- 免费版单条素材导出保持不变；批量导出需激活专业版
-- 修复安装包误带调试符号，安装包体积恢复到约 4.2 MB
-- 英文界面中的简体中文名称保持中文显示
+- 修复官网下载页 SHA256 与当前安装包不一致
+- 修复免费版单条素材拆分多段后无法导出的问题
+- 修复 Waffo 退款与发码并发时可能未吊销授权的问题
+- 安装指南移除已取消的 7 天试用说明
+- 后台日志脱敏；退款/停用授权在服务端只读；支付事件校验更严格
+- 更新隐私、退款与 Waffo 披露，并补齐站点 SEO 元信息
 
 ### 核心功能
 
@@ -88,14 +90,14 @@ https://cutguild.com/download.html
 或从 GitHub Release 下载：
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.98
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.99
 ```
 
 文件：
 
 ```text
-CutGuild-0.6.98.zip
-SHA256: ae97e042999d73ad7c32f86264e0036cb3eac1efa64930a5c41338ae37ec1702
+CutGuild-0.6.99.zip
+SHA256: f97c9baf4981071eae6c63bb5a9bea2906319368fc3f3141bcd57cd78587ca78
 ```
 
 #### 2. 解压并拖进「应用程序」
@@ -129,8 +131,8 @@ SHA256: ae97e042999d73ad7c32f86264e0036cb3eac1efa64930a5c41338ae37ec1702
 更完整的图文步骤（Release 附件）：
 
 ```text
-中文：https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.98/CutGuild-0.6.98-Install-Guide-zh.pdf
-英文：https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.98/CutGuild-0.6.98-Install-Guide-en.pdf
+中文：https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.99/CutGuild-0.6.99-Install-Guide-zh.pdf
+英文：https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.99/CutGuild-0.6.99-Install-Guide-en.pdf
 ```
 
 ### 免费版与授权
@@ -206,12 +208,14 @@ It does not:
 - re-compress video
 - replace Final Cut Pro / DaVinci Resolve
 
-### Latest update 0.6.98
+### Latest update 0.6.99
 
-- Removed the 7-day Pro trial; the free plan remains free forever
-- Free single-clip export is unchanged; batch export requires the paid license
-- Removed stray debug symbols from the app bundle, restoring installer size to about 4.2 MB
-- Keep the Simplified Chinese language label self-named in English UI
+- Fixed the download-page SHA256 not matching the current installer
+- Fixed free-plan export failing when one clip has multiple segments
+- Fixed a race between Waffo refunds and license issuance that could leave a refunded license active
+- Removed the discontinued 7-day trial copy from the install guides
+- Redacted admin logs; refunded or revoked licenses are now read-only server-side; stricter payment event validation
+- Updated privacy, refund and Waffo disclosures, and improved site SEO metadata
 
 ### Core features
 
@@ -265,14 +269,14 @@ https://cutguild.com/download.html
 Or from the GitHub Release:
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.98
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.99
 ```
 
 File:
 
 ```text
-CutGuild-0.6.98.zip
-SHA256: ae97e042999d73ad7c32f86264e0036cb3eac1efa64930a5c41338ae37ec1702
+CutGuild-0.6.99.zip
+SHA256: f97c9baf4981071eae6c63bb5a9bea2906319368fc3f3141bcd57cd78587ca78
 ```
 
 #### 2. Unzip and move to Applications
@@ -306,8 +310,8 @@ macOS remembers the choice after the first launch.
 Illustrated guides (Release assets):
 
 ```text
-Chinese: https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.98/CutGuild-0.6.98-Install-Guide-zh.pdf
-English: https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.98/CutGuild-0.6.98-Install-Guide-en.pdf
+Chinese: https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.99/CutGuild-0.6.99-Install-Guide-zh.pdf
+English: https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.99/CutGuild-0.6.99-Install-Guide-en.pdf
 ```
 
 ### Free and paid
