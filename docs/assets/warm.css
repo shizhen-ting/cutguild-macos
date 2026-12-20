@@ -6,6 +6,7 @@
   scrollbar-width:thin;
   --bg:#180D07;
   --bg-deep:#0A0705;
+  --fallback-bg:#1B1008;
   --panel:#21120A;
   --card:#25150B;
   --well:#1B0F08;
@@ -43,29 +44,14 @@
   --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,"Cascadia Mono",monospace;
 }
 *{box-sizing:border-box}
-html{background:var(--bg-deep);scroll-behavior:smooth}
+html{background:var(--fallback-bg);scroll-behavior:smooth}
 html,body{margin:0;min-height:100%}
 body{
   position:relative;isolation:isolate;
   color:var(--text2);font:16px/1.75 var(--font);-webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
-  background:
-    radial-gradient(ellipse 1200px 760px at 54% 10%,rgba(255,233,194,.16),transparent 66%),
-    radial-gradient(ellipse 900px 620px at 8% 82%,rgba(240,181,95,.075),transparent 70%),
-    radial-gradient(ellipse 900px 620px at 108% 72%,rgba(240,181,95,.055),transparent 72%),
-    linear-gradient(112deg,#050302 0%,#0C0704 18%,#1B1009 38%,#0A0604 58%,#21140B 78%,#050302 100%);
-  background-color:var(--metal-base);background-attachment:fixed;
-}
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;
-  background:
-    repeating-linear-gradient(93deg,rgba(255,255,255,.011) 0 1px,transparent 1px 3px),
-    linear-gradient(115deg,transparent 15%,rgba(255,233,194,.045) 36%,rgba(255,233,194,.01) 48%,transparent 62%);
-  mix-blend-mode:soft-light;opacity:.82;
-}
-body::after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
-  background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.24) 100%);
+  /* Flat fallback base. The liquid-metal layer is the only background texture. */
+  background:var(--fallback-bg);
 }
 img{max-width:100%;height:auto}
 a{color:var(--gold);text-decoration:none;transition:color .14s ease,opacity .14s ease}
@@ -96,15 +82,13 @@ section:first-of-type{border-top:0}
   pointer-events:none;background:var(--metal-base);
 }
 .liquid-ready .liquid-metal{display:block}
-.liquid-ready .ambient{display:none}
-.liquid-ready body::before,.liquid-ready body::after{display:none}
 /* ---------------------------------------------------------------------------
    Sunlit leaf-shadow environment
    Three composited layers; no runtime noise, video, canvas or WebGL.
    --------------------------------------------------------------------------- */
 .ambient{
   position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
-  contain:strict;
+  contain:strict;display:none;
 }
 .ambient > div{position:absolute;inset:-8%;will-change:transform;pointer-events:none}
 .ambient-sun{
@@ -309,7 +293,7 @@ input[type=text],input[type=email],input[type=password],input[type=search],texta
   50%{transform:translate3d(5px,13px,0) rotate(.45deg)}
 }
 
-.liquid-ready .hero-stage .stage{
+.hero-stage .stage{
   background:rgba(24,16,11,.10)!important;
   box-shadow:0 34px 96px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,233,194,.24)!important;
 }
@@ -434,46 +418,46 @@ footer .sep{opacity:.45}
   header{background:rgba(19,13,9,.94);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
-/* Clean liquid-metal mode: keep structure and gold edges, remove foreground lighting. */
-.liquid-ready .hero-center::before,
-.liquid-ready header::after,
-.liquid-ready .btn.primary::after,
-.liquid-ready .card::after,
-.liquid-ready .plan::after,
-.liquid-ready .step-card::after,
-.liquid-ready .hero-stage::before,
-.liquid-ready .hero-visual::before{display:none!important}
-.liquid-ready .hero .icon{box-shadow:none!important}
-.liquid-ready header img{box-shadow:none!important}
-.liquid-ready header{
+/* Clean UI mode: the liquid-metal layer is the only texture; keep structure and gold edges. */
+.hero-center::before,
+header::after,
+.btn.primary::after,
+.card::after,
+.plan::after,
+.step-card::after,
+.hero-stage::before,
+.hero-visual::before{display:none!important}
+.hero .icon{box-shadow:none!important}
+header img{box-shadow:none!important}
+header{
   background:rgba(var(--panel-rgb),.50)!important;
   box-shadow:none!important;
 }
-.liquid-ready .card,
-.liquid-ready .plan,
-.liquid-ready .step-card,
-.liquid-ready .hero-visual,
-.liquid-ready .note,
-.liquid-ready .detail,
-.liquid-ready .modal-box,
-.liquid-ready .order-box{
+.card,
+.plan,
+.step-card,
+.hero-visual,
+.note,
+.detail,
+.modal-box,
+.order-box{
   background:rgba(var(--card-rgb),.64)!important;
   box-shadow:none!important;
 }
-.liquid-ready .stage{
+.stage{
   background:rgba(20,13,9,.58)!important;
   box-shadow:none!important;
 }
-.liquid-ready header.is-scrolled{
+header.is-scrolled{
   background:rgba(var(--panel-rgb),.64)!important;
 }
-.liquid-ready .card:hover{
+.card:hover{
   box-shadow:none!important;
 }
-.liquid-ready .btn{
+.btn{
   box-shadow:none!important;
 }
-.liquid-ready .btn.primary{
+.btn.primary{
   background:linear-gradient(180deg,rgba(255,233,194,.82),var(--gold) 38%,var(--gold-mid) 72%,#B98A4F 100%)!important;
 }
 
@@ -564,10 +548,10 @@ footer .sep{opacity:.45}
 a,button{-webkit-tap-highlight-color:transparent}
 
 
-/* No-WebGL / context-lost fallback: a static liquid-metal field, no animation. */
+/* No-WebGL / performance stop / context-lost fallback: flat theme color, no texture. */
 .ambient > div{animation:none!important;transform:none!important;}
 .liquid-fallback .liquid-metal{display:none!important}
-.liquid-fallback .ambient{display:block!important}
+.liquid-fallback .ambient{display:none!important}
 .liquid-fallback .ambient > div{animation:none!important;transform:none!important;}
 
 /* Brand copy pass: keep section headings clear of dense blocks and keep the pricing promise readable. */
