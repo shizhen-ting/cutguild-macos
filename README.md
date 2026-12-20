@@ -110,17 +110,11 @@ SHA256: 785905ba50dd501010603ce33fb65da8df80f491aa20bb7e9e68f3bf16ac22fd
 
 这是未公证应用的默认拦截，不是文件损坏。
 
-处理方式：
+处理方式（macOS 15 起以系统设置为准）：
 
-```text
-右键点击 CutGuild → 打开 → 再点“打开”
-```
-
-或：
-
-```text
-系统设置 → 隐私与安全性 → 仍要打开
-```
+1. 在提示里点「完成」，不要点「移到废纸篓」。
+2. 打开 系统设置 → 隐私与安全性，翻到最底部，点「仍要打开」。
+3. 输入开机密码，然后再打开一次。
 
 装好后系统会记住，以后直接双击即可。
 
@@ -159,7 +153,7 @@ AV1 在 MP4 / MOV / M4V 中支持无损直剪。MKV、AVI、WebM，以及需要�
 
 #### 第一次打开被 macOS 拦截怎么办？
 
-右键 App → 打开 → 再点“打开”，或到“隐私与安全性”里选择“仍要打开”。
+在警告里点「完成」，到「系统设置 → 隐私与安全性 → 仍要打开」，输入密码后再打开一次。右键打开在部分 macOS 版本上仍会被拦截。
 
 #### 换电脑怎么办？
 
@@ -285,17 +279,11 @@ Cannot verify the developer
 
 That is the default Gatekeeper block for an app without Developer ID notarization; it is not a damaged file.
 
-Workaround:
+Workaround (System Settings is the reliable path on macOS 15+):
 
-```text
-Right-click CutGuild → Open → Open again
-```
-
-Or:
-
-```text
-System Settings → Privacy & Security → Open Anyway
-```
+1. Click “Done” in the warning. Do not click “Move to Trash”.
+2. Open System Settings → Privacy & Security, scroll to the bottom, and click “Open Anyway”.
+3. Enter your login password, then open the app again.
 
 macOS remembers the choice after the first launch.
 
@@ -334,7 +322,7 @@ AV1 in MP4 / MOV / M4V is supported for lossless trimming. MKV, AVI, WebM, and f
 
 #### What if macOS blocks the first launch?
 
-Right-click the app → Open → Open again, or use System Settings → Privacy & Security → Open Anyway.
+Click “Done” in the warning, then go to System Settings → Privacy & Security → Open Anyway and enter your login password. Right-click → Open may still be blocked on some macOS versions.
 
 #### How do I move to a new Mac?
 
