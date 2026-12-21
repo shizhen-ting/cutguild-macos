@@ -6,7 +6,7 @@
 不重新编码，只按关键帧切原片数据；一次导入整个文件夹，标记片段后批量导出。  
 Cuts video on keyframes without re-encoding, supports batch import/export, and preserves original quality and capture dates.
 
-[官网 / Website](https://cutguild.com/) · [下载 0.6.100 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.100) · [中文安装说明 / Install Guide (ZH)](https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.100/CutGuild-0.6.100-Install-Guide-zh.pdf) · [English Install Guide](https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.100/CutGuild-0.6.100-Install-Guide-en.pdf) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
+[官网 / Website](https://cutguild.com/) · [下载 0.7.0 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.0) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
 
 [中文](#中文) · [English](#english)
 
@@ -29,10 +29,11 @@ CutGuild 首剪是一款面向 Mac 的视频无损剪辑工具，适合：
 - 不重新压缩画面
 - 不替代 Final Cut Pro / DaVinci Resolve
 
-### 最新更新 0.6.100
+### 最新更新 0.7.0
 
-- 更新中英文安装指南：补充 macOS 15 首次打开步骤，统一新版图标与文案
-- 站点搜索图标、浏览器图标和分享图已统一为新版
+- 优化素材列表：统一行高与标题宽度，把合并、缺失素材操作移到状态行，长文件名和混合语言换行更完整。
+- 更新 App 与网站图标：Dock、Finder、设置/关于页、浏览器标签、搜索图标和分享图统一使用新版徽标。
+- 提供 Developer ID 签名与 Apple 公证的拖拽安装 DMG，安装更直接；官网同时保留 ZIP 备用。
 
 ### 核心功能
 
@@ -86,44 +87,32 @@ https://cutguild.com/download.html
 或从 GitHub Release 下载：
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.100
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.0
 ```
 
-文件：
+主下载（DMG）：
 
 ```text
-CutGuild-0.6.100.zip
-SHA256: 785905ba50dd501010603ce33fb65da8df80f491aa20bb7e9e68f3bf16ac22fd
+CutGuild-0.7.0.dmg
+SHA256: f1eadb51ea26b5c47c951b5e3b444f73d4ab429d68510b5b477f7db748f067f9
 ```
 
-#### 2. 解压并拖进「应用程序」
+备用 ZIP：
 
-双击 Zip 解压，把 `CutGuild.app` 拖进「应用程序」文件夹。
+```text
+CutGuild-0.7.0.zip
+SHA256: d72732b74e03fd2580930331418d4e874ec25a9e35aca0aad3e2a1fa2c8d8512
+```
+
+#### 2. 打开 DMG 并拖进「应用程序」
+
+双击打开 `CutGuild-0.7.0.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。  
+使用 ZIP 备用包时，解压后把 `CutGuild.app` 拖进去即可。
 
 #### 3. 第一次打开
 
-如果 macOS 提示：
-
-```text
-无法验证开发者
-```
-
-这是未公证应用的默认拦截，不是文件损坏。
-
-处理方式（macOS 15 起以系统设置为准）：
-
-1. 在提示里点「完成」，不要点「移到废纸篓」。
-2. 打开 系统设置 → 隐私与安全性，翻到最底部，点「仍要打开」。
-3. 输入开机密码，然后再打开一次。
-
-装好后系统会记住，以后直接双击即可。
-
-更完整的图文步骤（Release 附件）：
-
-```text
-中文：https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.100/CutGuild-0.6.100-Install-Guide-zh.pdf
-英文：https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.100/CutGuild-0.6.100-Install-Guide-en.pdf
-```
+本版本已使用 Developer ID 签名并通过 Apple 公证，正常双击即可打开，无需右键或修改安全设置。  
+如果系统仍提示无法验证，请确认下载完整后重新下载 DMG；不要关闭 Gatekeeper。
 
 ### 免费版与授权
 
@@ -153,7 +142,7 @@ AV1 在 MP4 / MOV / M4V 中支持无损直剪。MKV、AVI、WebM，以及需要�
 
 #### 第一次打开被 macOS 拦截怎么办？
 
-在警告里点「完成」，到「系统设置 → 隐私与安全性 → 仍要打开」，输入密码后再打开一次。右键打开在部分 macOS 版本上仍会被拦截。
+本版本已签名并通过 Apple 公证，正常直接双击即可。若仍被拦截，请确认下载包完整并重新下载 DMG；不要关闭 Gatekeeper。
 
 #### 换电脑怎么办？
 
@@ -198,10 +187,11 @@ It does not:
 - re-compress video
 - replace Final Cut Pro / DaVinci Resolve
 
-### Latest update 0.6.100
+### Latest update 0.7.0
 
-- Updated the Chinese and English installation guides with the macOS 15 first-open steps and the new icon/copy
-- Aligned the website search icon, browser icon, and share image with the new brand
+- Refined the source list: unified row height and title width, moved merge and missing-source actions to the status line, and improved wrapping for long and mixed-language filenames.
+- Refreshed the app and website icon system: Dock, Finder, Settings/About, browser tabs, search icons, and share images now use the new badge.
+- Added a Developer ID–signed, Apple-notarized drag-and-drop DMG for a simpler install; the website keeps a ZIP fallback.
 
 ### Core features
 
@@ -255,44 +245,32 @@ https://cutguild.com/download.html
 Or from the GitHub Release:
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.6.100
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.0
 ```
 
-File:
+Primary DMG:
 
 ```text
-CutGuild-0.6.100.zip
-SHA256: 785905ba50dd501010603ce33fb65da8df80f491aa20bb7e9e68f3bf16ac22fd
+CutGuild-0.7.0.dmg
+SHA256: f1eadb51ea26b5c47c951b5e3b444f73d4ab429d68510b5b477f7db748f067f9
 ```
 
-#### 2. Unzip and move to Applications
+ZIP fallback:
 
-Unzip the archive and drag `CutGuild.app` into the Applications folder.
+```text
+CutGuild-0.7.0.zip
+SHA256: d72732b74e03fd2580930331418d4e874ec25a9e35aca0aad3e2a1fa2c8d8512
+```
+
+#### 2. Open the DMG and move to Applications
+
+Open `CutGuild-0.7.0.dmg`, then drag `CutGuild.app` into the Applications folder.  
+For the ZIP fallback, unzip it and drag `CutGuild.app` into Applications.
 
 #### 3. First launch
 
-If macOS says:
-
-```text
-Cannot verify the developer
-```
-
-That is the default Gatekeeper block for an app without Developer ID notarization; it is not a damaged file.
-
-Workaround (System Settings is the reliable path on macOS 15+):
-
-1. Click “Done” in the warning. Do not click “Move to Trash”.
-2. Open System Settings → Privacy & Security, scroll to the bottom, and click “Open Anyway”.
-3. Enter your login password, then open the app again.
-
-macOS remembers the choice after the first launch.
-
-Illustrated guides (Release assets):
-
-```text
-Chinese: https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.100/CutGuild-0.6.100-Install-Guide-zh.pdf
-English: https://github.com/shizhen-ting/cutguild-macos/releases/download/v0.6.100/CutGuild-0.6.100-Install-Guide-en.pdf
-```
+This version is signed with a Developer ID and notarized by Apple. A normal double-click opens it; no right-click or security-setting changes are needed.  
+If macOS still flags the app, confirm the download is complete and download the DMG again; do not disable Gatekeeper.
 
 ### Free and paid
 
@@ -322,7 +300,7 @@ AV1 in MP4 / MOV / M4V is supported for lossless trimming. MKV, AVI, WebM, and f
 
 #### What if macOS blocks the first launch?
 
-Click “Done” in the warning, then go to System Settings → Privacy & Security → Open Anyway and enter your login password. Right-click → Open may still be blocked on some macOS versions.
+This version is signed and notarized by Apple, so a normal double-click should open it. If it is still blocked, confirm the download is complete and download the DMG again; do not disable Gatekeeper.
 
 #### How do I move to a new Mac?
 
