@@ -34,6 +34,7 @@ CutGuild 首剪是一款面向 Mac 的视频无损剪辑工具，适合：
 - 优化素材列表：统一行高与标题宽度，把合并、缺失素材操作移到状态行，长文件名和混合语言换行更完整。
 - 更新 App 与网站图标：Dock、Finder、设置/关于页、浏览器标签、搜索图标和分享图统一使用新版徽标。
 - 提供 Developer ID 签名与 Apple 公证的拖拽安装 DMG，安装更直接；官网同时保留 ZIP 备用。
+- 优化 DMG 安装窗口：保留液态壁纸和卡片上半部构图，收短卡片底部避开 Finder 状态栏，重排图标、签名行与细节，并去掉背景中固定的版本号文字。
 
 ### 核心功能
 
@@ -94,7 +95,7 @@ https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.0
 
 ```text
 CutGuild-0.7.0.dmg
-SHA256: f1eadb51ea26b5c47c951b5e3b444f73d4ab429d68510b5b477f7db748f067f9
+SHA256: 94b9e989d2db930d13dcbc0e86114329e3ea286e45e70d4f5fb044844fec9c3a
 ```
 
 备用 ZIP：
@@ -192,6 +193,7 @@ It does not:
 - Refined the source list: unified row height and title width, moved merge and missing-source actions to the status line, and improved wrapping for long and mixed-language filenames.
 - Refreshed the app and website icon system: Dock, Finder, Settings/About, browser tabs, search icons, and share images now use the new badge.
 - Added a Developer ID–signed, Apple-notarized drag-and-drop DMG for a simpler install; the website keeps a ZIP fallback.
+- Refined the DMG installer window: kept the liquid wallpaper and upper card composition, shortened the card clear of Finder's status bar, realigned icons and the signing line, and removed the baked-in version label.
 
 ### Core features
 
@@ -252,7 +254,7 @@ Primary DMG:
 
 ```text
 CutGuild-0.7.0.dmg
-SHA256: f1eadb51ea26b5c47c951b5e3b444f73d4ab429d68510b5b477f7db748f067f9
+SHA256: 94b9e989d2db930d13dcbc0e86114329e3ea286e45e70d4f5fb044844fec9c3a
 ```
 
 ZIP fallback:
