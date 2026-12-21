@@ -537,6 +537,12 @@ header.is-scrolled{
   .qr,.qr-missing{width:210px;height:210px}
   .ambient-dapple{opacity:.18}
   .ambient-shadow{opacity:.20}
+  /* Mobile: the screenshot already carries the app-window edge. Suppress the
+     extra stage border / top highlight and motion so they don't read as a
+     double outline after the image is scaled down. Keep the frosted stage. */
+  .hero-stage{transform:none!important}
+  .hero-stage .stage{animation:none!important;border-color:transparent!important;box-shadow:0 24px 60px rgba(0,0,0,.34)!important}
+  .hero-stage .stage::after{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){
   *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
