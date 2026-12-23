@@ -6,7 +6,7 @@
 不重新编码，只按关键帧切原片数据；一次导入整个文件夹，标记片段后批量导出。  
 Cuts video on keyframes without re-encoding, supports batch import/export, and preserves original quality and capture dates.
 
-[官网 / Website](https://cutguild.com/) · [下载 0.7.1 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.1) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
+[官网 / Website](https://cutguild.com/) · [下载 0.7.2 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.2) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
 
 [中文](#中文) · [English](#english)
 
@@ -29,19 +29,19 @@ CutGuild 首剪是一款面向 Mac 的视频无损剪辑工具，适合：
 - 不重新压缩画面
 - 不替代 Final Cut Pro / DaVinci Resolve
 
-### 最新更新 0.7.1
+### 最新更新 0.7.2
 
 #### 这一版你会得到
 
-- 更新更省心了。从这一版开始，你可以直接在 App 里检查更新、下载并安装后续版本。更新前会先确认更新包完整、可信，是否安装、什么时候重启由你决定；CutGuild 不会在后台悄悄更新，也不会擅自重启。
-- 素材找不到时，定位更放心。CutGuild 现在只会使用和原素材信息一致的文件：文件名、文件大小、完整时长、清晰度和视频格式都要对得上，减少接错同名文件或损坏文件的机会。素材还在原来的位置时仍会自动找回；也可以选择原来的文件夹，连同子文件夹一起查找。
-- 缺失素材可以一次处理多条。在素材列表里多选后右键，就能批量重新定位；导出前看到缺失提示，也能直接进入批量查找。找到多个相似文件时，CutGuild 不会自动替你选，避免接错。
-- 更新前可以先看清楚。更新窗口会显示发布日期，并提供完整更新日志的链接，了解这次改了什么之后再决定。
+- 找回素材时，结果更清楚了。无论是选择一个文件、扫描一个文件夹，还是多选批量查找，找到后都会明确告诉你找到了几个、分别是哪些素材，不会再静悄悄地结束。
+- 没有找到、找到多个相似文件，或者只找到一部分时，也会继续给出明确提示；如果所有素材都缺失，导出前的提示会直接建议你先找回素材，再继续导出。
+- 素材回到原来的位置时，CutGuild 仍然会自动恢复，并保持安静，不打断你手头的事。
 
 #### 需要你知道
 
-- 如果你现在用的是 0.7.0：这一版还需要先到官网下载并安装一次；装好之后，后续更新就能在 App 里完成。
-- 为了尽量避免接错素材，这一版不再提供“仍然使用”这个跳过核对的入口。如果文件信息对不上，请重新定位到正确的那条素材。
+- 已经在使用 0.7.1 的用户，可以直接在 App 里检查并安装这次更新。
+- 还在使用 0.7.0 的用户，需要先到官网下载最新版安装一次；之后再使用 App 内更新。
+- 这次更新不会改变已有项目、素材或导出设置。
 
 ### 核心功能
 
@@ -95,26 +95,26 @@ https://cutguild.com/download.html
 或从 GitHub Release 下载：
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.1
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.2
 ```
 
 主下载（DMG）：
 
 ```text
-CutGuild-0.7.1.dmg
-SHA256: 5238b2014cbc96e1852137ac2551c0f4d1f21fc36641d2d62c0ae5e2dfee5992
+CutGuild-0.7.2.dmg
+SHA256: 44b14f6dca771baaa973d7e5f000e45600cec0ec0f2766d9c87a9b2c94dc32b2
 ```
 
 备用 ZIP：
 
 ```text
-CutGuild-0.7.1.zip
-SHA256: 720e4407e26db88c7ed4a9452e37027079f2785fda5ad68cf32750910658e142
+CutGuild-0.7.2.zip
+SHA256: b8d9dca1e4944489ae47848b6adcda9a9bc8b1cbe632ec0fa7be9134d5bbe2ad
 ```
 
 #### 2. 打开 DMG 并拖进「应用程序」
 
-双击打开 `CutGuild-0.7.1.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
+双击打开 `CutGuild-0.7.2.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
 使用 ZIP 备用包时，解压后把 `CutGuild.app` 拖进去即可。
 
 #### 3. 第一次打开
@@ -195,19 +195,19 @@ It does not:
 - re-compress video
 - replace Final Cut Pro / DaVinci Resolve
 
-### Latest update 0.7.1
+### Latest update 0.7.2
 
 #### What you get
 
-- Updates without a trip to the website. Starting with this version, you can check for, download, and install future updates right inside CutGuild. CutGuild checks the update for completeness and authenticity before installation, and you decide whether to install it and when to restart. CutGuild will not update silently or restart on its own.
-- More confidence when reconnecting missing clips. CutGuild now uses only files that match the original clip: file name, file size, full duration, resolution, and video format details all need to line up. That makes it less likely that a same-named or damaged file gets picked by mistake. Clips in their original location are still found automatically; you can also choose the original folder and let CutGuild search its subfolders.
-- Fix several missing clips at once. Select multiple missing clips and right-click to reconnect them in a batch. If the export warning reports missing media, you can jump straight into the batch search from there. When several similar files turn up, CutGuild will not guess for you.
-- See what is changing before you update. The update window shows the release date and lets you open the full release notes.
+- Clearer results when you recover missing media. Whether you choose a file, scan a folder, or search several clips at once, CutGuild now tells you how many clips were found and which ones, instead of finishing so quietly.
+- You'll still get clear guidance when nothing is found, when several similar files match, or when only some clips are recovered. If all clips are missing, the export prompt now recommends recovering them before exporting.
+- When clips return to their original location, CutGuild still restores them automatically and quietly, so it won't interrupt what you're doing.
 
 #### Good to know
 
-- If you are on 0.7.0: install 0.7.1 from the website once. After that, future updates can be handled inside the app.
-- To help avoid linking the wrong file, this version no longer offers the "use anyway" option that skipped the check. If a file does not match, reconnect the clip to the correct one.
+- If you're on 0.7.1, you can check for and install this update inside the app.
+- If you're on 0.7.0, download the latest version from the website once; after that, you'll be able to update inside the app.
+- This update does not change your existing projects, media, or export settings.
 
 ### Core features
 
@@ -261,26 +261,26 @@ https://cutguild.com/download.html
 Or from the GitHub Release:
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.1
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.2
 ```
 
 Primary DMG:
 
 ```text
-CutGuild-0.7.1.dmg
-SHA256: 5238b2014cbc96e1852137ac2551c0f4d1f21fc36641d2d62c0ae5e2dfee5992
+CutGuild-0.7.2.dmg
+SHA256: 44b14f6dca771baaa973d7e5f000e45600cec0ec0f2766d9c87a9b2c94dc32b2
 ```
 
 ZIP fallback:
 
 ```text
-CutGuild-0.7.1.zip
-SHA256: 720e4407e26db88c7ed4a9452e37027079f2785fda5ad68cf32750910658e142
+CutGuild-0.7.2.zip
+SHA256: b8d9dca1e4944489ae47848b6adcda9a9bc8b1cbe632ec0fa7be9134d5bbe2ad
 ```
 
 #### 2. Open the DMG and move to Applications
 
-Open `CutGuild-0.7.1.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
+Open `CutGuild-0.7.2.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
 For the ZIP fallback, unzip it and drag `CutGuild.app` into Applications.
 
 #### 3. First launch
