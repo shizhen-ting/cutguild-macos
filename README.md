@@ -3,10 +3,10 @@
 **先整理，再创作。 / Organize first. Create next.**
 
 **macOS 无损批量剪辑工具 / Lossless batch video trimming for macOS**  
-不重新编码，只按关键帧切原片数据；一次导入整个文件夹，标记片段后批量导出。  
-Cuts video on keyframes without re-encoding, supports batch import/export, and preserves original quality and capture dates.
+不重新编码，帧级精确剪切原片数据；一次导入整个文件夹，标记片段后批量导出。无损只承诺画面和声音。  
+Frame-accurate cuts without re-encoding, batch import/export, and original video and audio quality. The lossless promise covers video and audio only; timecode, subtitles and camera-private data are not guaranteed.
 
-[官网 / Website](https://cutguild.com/) · [下载 0.7.2 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.2) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
+[官网 / Website](https://cutguild.com/) · [下载 0.7.3 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.3) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
 
 [中文](#中文) · [English](#english)
 
@@ -29,25 +29,28 @@ CutGuild 首剪是一款面向 Mac 的视频无损剪辑工具，适合：
 - 不重新压缩画面
 - 不替代 Final Cut Pro / DaVinci Resolve
 
-### 最新更新 0.7.2
+### 最新更新 0.7.3
 
 #### 这一版你会得到
 
-- 找回素材时，结果更清楚了。无论是选择一个文件、扫描一个文件夹，还是多选批量查找，找到后都会明确告诉你找到了几个、分别是哪些素材，不会再静悄悄地结束。
-- 没有找到、找到多个相似文件，或者只找到一部分时，也会继续给出明确提示；如果所有素材都缺失，导出前的提示会直接建议你先找回素材，再继续导出。
-- 素材回到原来的位置时，CutGuild 仍然会自动恢复，并保持安静，不打断你手头的事。
+- 导出结果更如实：只有确认校验通过的导出才显示“无损”；无法完成校验时显示“未校验”，导出失败会明确显示“导出失败”，不再把未确认的结果说成无损。
+- 无损只承诺画面和声音；时间码、字幕、相机私有数据等拍摄附加信息不保证保留，也不会只因为缺少这些辅助信息就把导出判成未校验。
+- 反馈时可以选择附上精简诊断摘要：内容只包含版本、系统、日志要点和崩溃线索，不含素材、项目或文件名；发送前可以查看和取消，不会上传完整诊断文件。
+- 遇到导出问题时，可以从最近导出直接写反馈，自动带入该次导出报告摘要（不含路径和文件名）；异常退出后重新打开，也会提供写反馈并附诊断的入口。
+- 移除素材或清空列表前会先确认，原文件不受影响；“恢复默认设置”会同步更新检查开关；批量规则 / 等分 N 段入口已移除。
+- 授权区找不到激活码时，现在直接打开邮件联系客服；官网订单查询只显示订单状态，不再显示激活码。
 
 #### 需要你知道
 
-- 已经在使用 0.7.1 的用户，可以直接在 App 里检查并安装这次更新。
-- 还在使用 0.7.0 的用户，需要先到官网下载最新版安装一次；之后再使用 App 内更新。
+- 已经在使用 0.7.1 或 0.7.2 的用户，可以直接在 App 里检查并安装；0.7.0 及更早版本需要先到官网下载最新版安装一次。
 - 这次更新不会改变已有项目、素材或导出设置。
+- 激活码仍会发送到购买邮箱；付款成功页的取码链接有效期为 7 天。
 
 ### 核心功能
 
 #### 无损剪切
 
-按关键帧切割原片，导出不重新编码，画质和码率保持原样。
+切点精确到帧，导出不重新编码，画面和声音保持原始编码数据。无损只承诺画面和声音；时间码、字幕、相机私有数据等拍摄附加信息不保证保留。
 
 #### 批量工作流
 
@@ -95,26 +98,26 @@ https://cutguild.com/download.html
 或从 GitHub Release 下载：
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.2
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.3
 ```
 
 主下载（DMG）：
 
 ```text
-CutGuild-0.7.2.dmg
-SHA256: 44b14f6dca771baaa973d7e5f000e45600cec0ec0f2766d9c87a9b2c94dc32b2
+CutGuild-0.7.3.dmg
+SHA256: 7ca10ffc08edf3e1b85d0ee4c742713913a6b6b45c184cce90d84a55dccdeb30
 ```
 
 备用 ZIP：
 
 ```text
-CutGuild-0.7.2.zip
-SHA256: b8d9dca1e4944489ae47848b6adcda9a9bc8b1cbe632ec0fa7be9134d5bbe2ad
+CutGuild-0.7.3.zip
+SHA256: ae15c08a23e61d3d24a3ecc6b79351d975225e38a89b2dadd496dee18cdb3717
 ```
 
 #### 2. 打开 DMG 并拖进「应用程序」
 
-双击打开 `CutGuild-0.7.2.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
+双击打开 `CutGuild-0.7.3.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
 使用 ZIP 备用包时，解压后把 `CutGuild.app` 拖进去即可。
 
 #### 3. 第一次打开
@@ -142,7 +145,7 @@ https://cutguild.com/buy.html
 
 #### 导出会重新编码吗？
 
-不会。只按关键帧切原片数据，画质和码率保持原样。
+不会。切点可以落在任意一帧，导出时直接复用原片画面和声音数据，不重新编码；无损只承诺画面和声音。
 
 #### 支持 MKV 或 AV1 吗？
 
@@ -180,7 +183,7 @@ https://cutguild.com/help.html
 
 ### What it is
 
-CutGuild is a lossless batch video trimming tool for macOS. It imports a whole folder, marks clips, and exports them on keyframes without re-encoding.
+CutGuild is a lossless batch video trimming tool for macOS. It imports a whole folder, marks segments, and exports with frame-accurate cuts without re-encoding.
 
 It is suitable for:
 
@@ -195,25 +198,28 @@ It does not:
 - re-compress video
 - replace Final Cut Pro / DaVinci Resolve
 
-### Latest update 0.7.2
+### Latest update 0.7.3
 
 #### What you get
 
-- Clearer results when you recover missing media. Whether you choose a file, scan a folder, or search several clips at once, CutGuild now tells you how many clips were found and which ones, instead of finishing so quietly.
-- You'll still get clear guidance when nothing is found, when several similar files match, or when only some clips are recovered. If all clips are missing, the export prompt now recommends recovering them before exporting.
-- When clips return to their original location, CutGuild still restores them automatically and quietly, so it won't interrupt what you're doing.
+- Export results are more honest: only exports with confirmed verification show as lossless. When verification cannot be completed, CutGuild shows unchecked; failed exports are clearly labelled as failed instead of being described as lossless.
+- The lossless promise covers video and audio only. Timecode, subtitles, camera-private data and other capture metadata are not guaranteed to be preserved, and their absence alone will no longer make an export show as unchecked.
+- Feedback can include a compact diagnostic summary containing only the app version, system, log highlights and crash clues, with no media, projects or file names. You can review or remove it before sending, and full diagnostic files are never uploaded.
+- When an export has a problem, you can open feedback directly from the recent exports list with that export’s report summary attached (without paths or file names). After an abnormal exit, the next launch also offers a feedback entry with diagnostics.
+- Removing media or clearing the list now asks for confirmation and never deletes the original files. Restoring default settings now updates the update-check setting too. The retired batch-rules / equal-split entry has been removed.
+- If you cannot find your activation code, the license area now opens an email to support. The public order lookup only shows order status and no longer shows the activation code.
 
 #### Good to know
 
-- If you're on 0.7.1, you can check for and install this update inside the app.
-- If you're on 0.7.0, download the latest version from the website once; after that, you'll be able to update inside the app.
-- This update does not change your existing projects, media, or export settings.
+- If you are on 0.7.1 or 0.7.2, you can check for and install this update inside the app. Users on 0.7.0 or earlier need to download the latest version from the website once.
+- This update does not change your existing projects, media or export settings.
+- Activation codes are still sent to the purchase email, and the pickup link on the payment success page remains valid for 7 days.
 
 ### Core features
 
 #### Lossless trimming
 
-Cuts on keyframes. Export does not re-encode; quality and bitrate stay the same.
+Frame-accurate cuts. Export does not re-encode; video and audio keep their original encoded data. The lossless promise covers video and audio only; timecode, subtitles, camera-private data and other capture metadata are not guaranteed.
 
 #### Batch workflow
 
@@ -261,26 +267,26 @@ https://cutguild.com/download.html
 Or from the GitHub Release:
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.2
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.3
 ```
 
 Primary DMG:
 
 ```text
-CutGuild-0.7.2.dmg
-SHA256: 44b14f6dca771baaa973d7e5f000e45600cec0ec0f2766d9c87a9b2c94dc32b2
+CutGuild-0.7.3.dmg
+SHA256: 7ca10ffc08edf3e1b85d0ee4c742713913a6b6b45c184cce90d84a55dccdeb30
 ```
 
 ZIP fallback:
 
 ```text
-CutGuild-0.7.2.zip
-SHA256: b8d9dca1e4944489ae47848b6adcda9a9bc8b1cbe632ec0fa7be9134d5bbe2ad
+CutGuild-0.7.3.zip
+SHA256: ae15c08a23e61d3d24a3ecc6b79351d975225e38a89b2dadd496dee18cdb3717
 ```
 
 #### 2. Open the DMG and move to Applications
 
-Open `CutGuild-0.7.2.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
+Open `CutGuild-0.7.3.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
 For the ZIP fallback, unzip it and drag `CutGuild.app` into Applications.
 
 #### 3. First launch
@@ -308,7 +314,7 @@ https://cutguild.com/buy.html
 
 #### Does export re-encode video?
 
-No. It cuts the original data on keyframes; quality and bitrate stay the same.
+No. Cuts can land on any frame, and export reuses the original video and audio data without re-encoding. The lossless promise covers video and audio only.
 
 #### Are MKV or AV1 supported?
 
