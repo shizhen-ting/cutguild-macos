@@ -6,7 +6,7 @@
 不重新编码，帧级精确剪切原片数据；一次导入整个文件夹，标记片段后批量导出。无损只承诺画面和声音。  
 Frame-accurate cuts without re-encoding, batch import/export, and original video and audio quality. The lossless promise covers video and audio only; timecode, subtitles and camera-private data are not guaranteed.
 
-[官网 / Website](https://cutguild.com/) · [下载 0.7.3 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.3) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
+[官网 / Website](https://cutguild.com/) · [下载 0.7.4 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.4) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
 
 [中文](#中文) · [English](#english)
 
@@ -29,22 +29,19 @@ CutGuild 首剪是一款面向 Mac 的视频无损剪辑工具，适合：
 - 不重新压缩画面
 - 不替代 Final Cut Pro / DaVinci Resolve
 
-### 最新更新 0.7.3
+### 最新更新 0.7.4
 
 #### 这一版你会得到
 
-- 导出结果更如实：只有确认校验通过的导出才显示“无损”；无法完成校验时显示“未校验”，导出失败会明确显示“导出失败”，不再把未确认的结果说成无损。
-- 无损只承诺画面和声音；时间码、字幕、相机私有数据等拍摄附加信息不保证保留，也不会只因为缺少这些辅助信息就把导出判成未校验。
-- 反馈时可以选择附上精简诊断摘要：内容只包含版本、系统、日志要点和崩溃线索，不含素材、项目或文件名；发送前可以查看和取消，不会上传完整诊断文件。
-- 遇到导出问题时，可以从最近导出直接写反馈，自动带入该次导出报告摘要（不含路径和文件名）；异常退出后重新打开，也会提供写反馈并附诊断的入口。
-- 移除素材或清空列表前会先确认，原文件不受影响；“恢复默认设置”会同步更新检查开关；批量规则 / 等分 N 段入口已移除。
-- 授权区找不到激活码时，现在直接打开邮件联系客服；官网订单查询只显示订单状态，不再显示激活码。
+- 英文界面窄栏素材列表的状态更完整：待导出、已导出 · 无损、未校验、建议检查、失败等状态改用短标签，不再被截断；完整含义仍保留在悬停提示里。
+- 授权区新增“找回激活码”：直接打开购买页，填写购买或接收邮箱即可收到当前有效的激活码；每 7 天最多 2 次，不限购买时间，多个有效码合并一封邮件。
+- 找回不再要求订单号；已停用/更换、退款、待支付、无邮箱或独立测试码不会发送，页面会提示联系客服；授权区仍保留“联系客服”。
 
 #### 需要你知道
 
-- 已经在使用 0.7.1 或 0.7.2 的用户，可以直接在 App 里检查并安装；0.7.0 及更早版本需要先到官网下载最新版安装一次。
 - 这次更新不会改变已有项目、素材或导出设置。
-- 激活码仍会发送到购买邮箱；付款成功页的取码链接有效期为 7 天。
+- 付款成功页的取码链接有效期为 24 小时；过期后可用购买或接收邮箱找回（每 7 天最多 2 次）。
+- 已在 0.7.1–0.7.3 的用户可以在 App 里检查并安装；0.7.0 及更早版本请先到官网下载最新版安装一次。
 
 ### 核心功能
 
@@ -98,26 +95,26 @@ https://cutguild.com/download.html
 或从 GitHub Release 下载：
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.3
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.4
 ```
 
 主下载（DMG）：
 
 ```text
-CutGuild-0.7.3.dmg
-SHA256: 7ca10ffc08edf3e1b85d0ee4c742713913a6b6b45c184cce90d84a55dccdeb30
+CutGuild-0.7.4.dmg
+SHA256: a9f259748a39485ddece69f3b21a188a72ee13a68630adb058374600e6b8d865
 ```
 
 备用 ZIP：
 
 ```text
-CutGuild-0.7.3.zip
-SHA256: ae15c08a23e61d3d24a3ecc6b79351d975225e38a89b2dadd496dee18cdb3717
+CutGuild-0.7.4.zip
+SHA256: ea446548990eb875dc957d2be8b89c3b92fed8e581bb6cafa42cfa428699b0e4
 ```
 
 #### 2. 打开 DMG 并拖进「应用程序」
 
-双击打开 `CutGuild-0.7.3.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
+双击打开 `CutGuild-0.7.4.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
 使用 ZIP 备用包时，解压后把 `CutGuild.app` 拖进去即可。
 
 #### 3. 第一次打开
@@ -198,22 +195,19 @@ It does not:
 - re-compress video
 - replace Final Cut Pro / DaVinci Resolve
 
-### Latest update 0.7.3
+### Latest update 0.7.4
 
 #### What you get
 
-- Export results are more honest: only exports with confirmed verification show as lossless. When verification cannot be completed, CutGuild shows unchecked; failed exports are clearly labelled as failed instead of being described as lossless.
-- The lossless promise covers video and audio only. Timecode, subtitles, camera-private data and other capture metadata are not guaranteed to be preserved, and their absence alone will no longer make an export show as unchecked.
-- Feedback can include a compact diagnostic summary containing only the app version, system, log highlights and crash clues, with no media, projects or file names. You can review or remove it before sending, and full diagnostic files are never uploaded.
-- When an export has a problem, you can open feedback directly from the recent exports list with that export’s report summary attached (without paths or file names). After an abnormal exit, the next launch also offers a feedback entry with diagnostics.
-- Removing media or clearing the list now asks for confirmation and never deletes the original files. Restoring default settings now updates the update-check setting too. The retired batch-rules / equal-split entry has been removed.
-- If you cannot find your activation code, the license area now opens an email to support. The public order lookup only shows order status and no longer shows the activation code.
+- Compact status labels in the English sidebar are no longer truncated: Pending, Exported · Lossless, Unverified, Review, Failed and related states use short labels, with the full meaning kept in the tooltip.
+- The license area now has Recover code: it opens the purchase page, where entering your purchase or recipient email sends the active activation codes under that email — at most twice per 7 days, with no purchase-time limit, combined into one email.
+- Recovery no longer requires an order number. Inactive/replaced codes, refunds, pending payments, records without an email, and standalone test codes are not sent; the page directs you to support, and the license area keeps a Contact support link.
 
 #### Good to know
 
-- If you are on 0.7.1 or 0.7.2, you can check for and install this update inside the app. Users on 0.7.0 or earlier need to download the latest version from the website once.
 - This update does not change your existing projects, media or export settings.
-- Activation codes are still sent to the purchase email, and the pickup link on the payment success page remains valid for 7 days.
+- The pickup link on the payment success page is valid for 24 hours; after it expires, use email recovery on the purchase page (up to twice per 7 days).
+- Users on 0.7.1–0.7.3 can check for and install this update inside the app; users on 0.7.0 or earlier should download the latest version from the website once.
 
 ### Core features
 
@@ -267,26 +261,26 @@ https://cutguild.com/download.html
 Or from the GitHub Release:
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.3
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.4
 ```
 
 Primary DMG:
 
 ```text
-CutGuild-0.7.3.dmg
-SHA256: 7ca10ffc08edf3e1b85d0ee4c742713913a6b6b45c184cce90d84a55dccdeb30
+CutGuild-0.7.4.dmg
+SHA256: a9f259748a39485ddece69f3b21a188a72ee13a68630adb058374600e6b8d865
 ```
 
 ZIP fallback:
 
 ```text
-CutGuild-0.7.3.zip
-SHA256: ae15c08a23e61d3d24a3ecc6b79351d975225e38a89b2dadd496dee18cdb3717
+CutGuild-0.7.4.zip
+SHA256: ea446548990eb875dc957d2be8b89c3b92fed8e581bb6cafa42cfa428699b0e4
 ```
 
 #### 2. Open the DMG and move to Applications
 
-Open `CutGuild-0.7.3.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
+Open `CutGuild-0.7.4.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
 For the ZIP fallback, unzip it and drag `CutGuild.app` into Applications.
 
 #### 3. First launch
