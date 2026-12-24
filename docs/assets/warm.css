@@ -617,3 +617,14 @@ a,button{-webkit-tap-highlight-color:transparent}
   .device .btn{margin-top:2px}
   .device .name{white-space:normal;overflow-wrap:anywhere}
 }
+/* customer device query: input + button on one row, status below */
+.device-query-label{display:block;margin-bottom:7px}
+.device-query{flex-wrap:nowrap;margin-top:0}
+.device-query input[type=text]{flex:1;min-width:0;width:auto;min-height:46px}
+.device-query .btn{flex:0 0 auto;min-width:112px;white-space:nowrap}
+.device-status{margin-top:10px}
+.device-status:empty{display:none}
+@media(max-width:620px){
+  .device-query{flex-wrap:wrap}
+  .device-query input[type=text],.device-query .btn{width:100%}
+}
