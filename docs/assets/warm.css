@@ -497,7 +497,7 @@ header.is-scrolled{
   }
 }
 @media(forced-colors:active){
-  h1,h2,h3,section h2,header .name,header strong,.card h3,.plan h3,.step h3,.step-card h3,.license-main,td:first-child,summary{
+  h1,h2,h3,section h2,header .name,header strong,.card h3,.plan h3,.step h3,.step-card h3,.license-main,td:first-child,summary,.device-query-label{
     background-image:none!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;
   }
 }
@@ -618,13 +618,29 @@ a,button{-webkit-tap-highlight-color:transparent}
   .device .name{white-space:normal;overflow-wrap:anywhere}
 }
 /* customer device query: input + button on one row, status below */
-.device-query-label{display:block;margin-bottom:7px}
+.device-query-label{display:block;margin-bottom:8px;font-size:15px;font-weight:650;letter-spacing:.02em;color:var(--gold-hi)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .device-query-label{
+    width:fit-content;
+    background-image:linear-gradient(135deg,#FBF3E7 0%,#FFE9C2 48%,#E2A64F 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+}
 .device-query{flex-wrap:nowrap;margin-top:0}
 .device-query input[type=text]{flex:1;min-width:0;width:auto;min-height:46px}
 .device-query .btn{flex:0 0 auto;min-width:112px;white-space:nowrap}
 .device-status{margin-top:10px}
 .device-status:empty{display:none}
+#result.card{margin-top:20px}
+.device-notes{margin-top:20px}
+.device-notes .note{margin:0}
+.device-notes .note + .note{margin-top:14px}
 @media(max-width:620px){
   .device-query{flex-wrap:wrap}
   .device-query input[type=text],.device-query .btn{width:100%}
+  .device-notes{margin-top:16px}
 }
+/* buy page: keep the purchase card and recovery card visually separate */
+#step1 > .card + .card{margin-top:20px}
+@media(max-width:680px){#step1 > .card + .card{margin-top:16px}}
