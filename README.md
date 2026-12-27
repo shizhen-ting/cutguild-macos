@@ -6,7 +6,7 @@
 不重新编码，帧级精确剪切原片数据；一次导入整个文件夹，标记片段后批量导出。无损只承诺画面和声音。  
 Frame-accurate cuts without re-encoding, batch import/export, and original video and audio quality. The lossless promise covers video and audio only; timecode, subtitles and camera-private data are not guaranteed.
 
-[官网 / Website](https://cutguild.com/) · [下载 0.7.4 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.4) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
+[官网 / Website](https://cutguild.com/) · [下载 0.7.5 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.5) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
 
 [中文](#中文) · [English](#english)
 
@@ -29,19 +29,22 @@ CutGuild 首剪是一款面向 Mac 的视频无损剪辑工具，适合：
 - 不重新压缩画面
 - 不替代 Final Cut Pro / DaVinci Resolve
 
-### 最新更新 0.7.4
+### 最新更新 0.7.5
 
 #### 这一版你会得到
 
-- 英文界面窄栏素材列表的状态更完整：待导出、已导出 · 无损、未校验、建议检查、失败等状态改用短标签，不再被截断；完整含义仍保留在悬停提示里。
-- 授权区新增“找回激活码”：直接打开购买页，填写购买或接收邮箱即可收到当前有效的激活码；每 7 天最多 2 次，不限购买时间，多个有效码合并一封邮件。
-- 找回不再要求订单号；已停用/更换、退款、待支付、无邮箱或独立测试码不会发送，页面会提示联系客服；授权区仍保留“联系客服”。
+- 界面交互更统一：按钮、输入框、下拉、开关、菜单、素材列表、最近导出、时间轴和弹窗使用同一套原生反馈，悬停、按下与键盘焦点更清楚。
+- 素材列表与最近导出更清晰：行更宽、缩略图更大、状态更完整；快速滚动后不再出现多行悬停残留，封面刷新也不再整表闪烁。
+- 时间轴拖动更稳定：播放头拖动不再被手柄吸走；拖动手柄保留固定 12pt 吸附，松手后精确落帧；预览画面会跟随播放头更新。
+- 暖曜主题材质进一步收敛：更深中性的咖啡底、缎面黄铜金属边，扫光、金属边和移动小光晕沿 45° 往返，亮度与宽度稳定。
+- 快捷键与诊断更顺手：常用/完整快捷键切换，速查窗可滚动并跟随主题和语言；诊断摘要可选中复制，支持 Esc 与 ⌘W 关闭。
+- 导入重复文件时会汇总说明跳过原因；告警和错误卡文字可选中复制，四角金属边完整。
 
 #### 需要你知道
 
-- 这次更新不会改变已有项目、素材或导出设置。
-- 付款成功页的取码链接有效期为 24 小时；过期后可用购买或接收邮箱找回（每 7 天最多 2 次）。
-- 已在 0.7.1–0.7.3 的用户可以在 App 里检查并安装；0.7.0 及更早版本请先到官网下载最新版安装一次。
+- 这次更新不会改变已有项目、素材、导出格式或无损判定规则，升级后可以接着原来的工作。
+- “播放头跟随手柄”开启时，手柄吸附会自动停用；关闭它后，拖动手柄可吸附播放头。
+- 已经在 0.7.1–0.7.4 的用户可以直接在 App 内检查更新；0.7.0 及更早版本请先到官网下载最新版安装。
 
 ### 核心功能
 
@@ -95,26 +98,26 @@ https://cutguild.com/download.html
 或从 GitHub Release 下载：
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.4
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.5
 ```
 
 主下载（DMG）：
 
 ```text
-CutGuild-0.7.4.dmg
-SHA256: a9f259748a39485ddece69f3b21a188a72ee13a68630adb058374600e6b8d865
+CutGuild-0.7.5.dmg
+SHA256: 92f2f9e99d4fe3017fa2ace118b45a11c543db27873fb15517839eb7098fb186
 ```
 
 备用 ZIP：
 
 ```text
-CutGuild-0.7.4.zip
-SHA256: ea446548990eb875dc957d2be8b89c3b92fed8e581bb6cafa42cfa428699b0e4
+CutGuild-0.7.5.zip
+SHA256: 18d7ef9e97abf82ae96d2aacc4c7c5e101b697648c8ec62fd4be208cb0cb28b2
 ```
 
 #### 2. 打开 DMG 并拖进「应用程序」
 
-双击打开 `CutGuild-0.7.4.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
+双击打开 `CutGuild-0.7.5.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
 使用 ZIP 备用包时，解压后把 `CutGuild.app` 拖进去即可。
 
 #### 3. 第一次打开
@@ -195,19 +198,22 @@ It does not:
 - re-compress video
 - replace Final Cut Pro / DaVinci Resolve
 
-### Latest update 0.7.4
+### Latest update 0.7.5
 
 #### What you get
 
-- Compact status labels in the English sidebar are no longer truncated: Pending, Exported · Lossless, Unverified, Review, Failed and related states use short labels, with the full meaning kept in the tooltip.
-- The license area now has Recover code: it opens the purchase page, where entering your purchase or recipient email sends the active activation codes under that email — at most twice per 7 days, with no purchase-time limit, combined into one email.
-- Recovery no longer requires an order number. Inactive/replaced codes, refunds, pending payments, records without an email, and standalone test codes are not sent; the page directs you to support, and the license area keeps a Contact support link.
+- Interface feedback is more unified: buttons, fields, popups, switches, menus, the source list, recent exports, timeline and dialogs now use the same native feedback, with clearer hover, press and keyboard focus.
+- Source lists and recent exports are clearer: wider rows, larger thumbnails and fuller status text; after fast scrolling no stale multi-row hover remains, and thumbnail refreshes no longer rebuild the whole table.
+- Timeline dragging is more stable: the playhead no longer snaps to clip handles; dragging a handle keeps a fixed 12pt snap, commits to the floor frame on release, and the preview follows the playhead.
+- The warm theme has been refined: a deeper neutral coffee base, satin-brass metal rim and a steady 45° round-trip for sheen, rim highlights and moving glints, with stable brightness and width.
+- Shortcuts and diagnostics are easier to use: common/full shortcut switching, a scrollable quick-reference that follows theme and language, and diagnostic summaries that can be selected and closed with Esc or ⌘W.
+- Duplicate imports now summarize skipped files; alert and error text can be selected for copying, and the rounded metal rim is complete at all four corners.
 
 #### Good to know
 
-- This update does not change your existing projects, media or export settings.
-- The pickup link on the payment success page is valid for 24 hours; after it expires, use email recovery on the purchase page (up to twice per 7 days).
-- Users on 0.7.1–0.7.3 can check for and install this update inside the app; users on 0.7.0 or earlier should download the latest version from the website once.
+- This update does not change your existing projects, media, export formats or lossless verification rules — you can continue where you left off.
+- When “Playhead follows handle” is on, handle-to-playhead snapping is automatically off; turn it off to use handle snapping.
+- Users on 0.7.1–0.7.4 can check for and install this update inside the app; on 0.7.0 or earlier, please download the latest installer from the website first.
 
 ### Core features
 
@@ -261,26 +267,26 @@ https://cutguild.com/download.html
 Or from the GitHub Release:
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.4
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.5
 ```
 
 Primary DMG:
 
 ```text
-CutGuild-0.7.4.dmg
-SHA256: a9f259748a39485ddece69f3b21a188a72ee13a68630adb058374600e6b8d865
+CutGuild-0.7.5.dmg
+SHA256: 92f2f9e99d4fe3017fa2ace118b45a11c543db27873fb15517839eb7098fb186
 ```
 
 ZIP fallback:
 
 ```text
-CutGuild-0.7.4.zip
-SHA256: ea446548990eb875dc957d2be8b89c3b92fed8e581bb6cafa42cfa428699b0e4
+CutGuild-0.7.5.zip
+SHA256: 18d7ef9e97abf82ae96d2aacc4c7c5e101b697648c8ec62fd4be208cb0cb28b2
 ```
 
 #### 2. Open the DMG and move to Applications
 
-Open `CutGuild-0.7.4.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
+Open `CutGuild-0.7.5.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
 For the ZIP fallback, unzip it and drag `CutGuild.app` into Applications.
 
 #### 3. First launch
