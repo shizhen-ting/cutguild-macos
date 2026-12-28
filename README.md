@@ -33,19 +33,24 @@ CutGuild 首剪是一款面向 Mac 的视频无损剪辑工具，适合：
 
 #### 这一版你会得到
 
-- 导出验证更准确：合并片段和单段使用同一套源时间线取样，修复合并文件误报“建议检查”；VFR 素材按实际时间点校验，重新导入时帧率识别更稳定。
-- 音频和画质检查更细：逐音轨核对数量、时长和 A/V 起点；10-bit、HDR、ProRes 等素材使用 16-bit 采样，普通 8-bit 仍走轻量路径。
-- 高帧率链路继续覆盖：100 / 119.88 / 239.76fps 真实素材的分段与合并验证通过。
-- 导入失败只弹一次汇总：说明已导入/未导入数量和原因；全部成功不打扰；文件夹里的普通非视频附件不会反复弹窗，主动选错文件仍会提示。
-- MTS 容器音轨探测更准确；导出报告会注明验证策略、容差和音频覆盖。
-- 无损剪切、批量导出、项目格式、主题数量、授权规则和最低系统版本不变。
+- 导出检查更可靠：合并片段和单段导出都按原素材核对，修复了合并文件被误报“建议检查”的问题；帧率会变化的素材也按实际时间检查，重新导入时帧率识别更稳定。
+- 音频和画面检查更细：导出后会核对每条音轨是否存在、时长以及是否与画面的起点对应；10-bit、HDR、ProRes 等素材的检查也更准确。MTS 文件的音频检查同样更准确，减少把已有音轨误报成缺失。
+- 高帧率素材继续有覆盖：100、119.88、239.76 fps 素材的分段和合并验证都已通过。
+- 导入提示更安静、更清楚：全部成功不再弹窗；有文件没有导入时，只提示一次数量和原因。文件夹里的普通非视频附件不会反复弹窗；主动选错文件、文件夹里没有视频或不支持的视频格式仍会提示。同名文件自动编号不算失败，也不会弹窗。
+- 导出报告更好读：会写清检查了什么以及音轨覆盖情况，并继续只保存在本机。
 
 #### 需要你知道
 
 - 0.7.8 是 0.7.7 之后的下一次公开版。
+- 已有项目、素材、导出格式和无损判定规则不变，升级后可以接着原来的工作；本版没有新增格式支持或转码功能。
 - 主题策略不变：暖曜、石墨免费，其余 4 套为专业版权益。
-- 无损仍只承诺画面和声音；时间码、字幕与相机私有数据等拍摄附加信息的边界不变。
+- 无损仍只承诺画面和声音；时间码、字幕与相机私有数据等辅助信息不在无损承诺内。
+- 导出报告仍只保存在本机，不会自动上传。
 - 已有 0.7.1–0.7.7 的用户可以直接在 App 内检查更新；0.7.0 及更早版本请先到官网下载最新版安装。
+
+#### 需要帮忙？
+
+- 更新后如果遇到任何问题，欢迎直接写信到 hi@cutguild.com，或在 App 里发送反馈；我们会尽快帮你处理。谢谢你的支持。
 
 ### 核心功能
 
@@ -203,19 +208,24 @@ It does not:
 
 #### What you get
 
-- More reliable export verification: merged and single exports use the same source-timeline sampling, fixing false “review suggested” flags on merged files; VFR sources are checked by time, and frame-rate detection is more stable on reimport.
-- More precise audio and quality checks: each audio track is checked for count, duration and A/V start; 10-bit, HDR and ProRes sources use 16-bit sampling while ordinary 8-bit stays on the light path.
-- High-frame-rate coverage continues: real 100 / 119.88 / 239.76 fps footage passed split and merge verification.
-- Import failures now produce one summary: imported and not-imported counts with reasons; successful imports stay quiet; ordinary non-video files beside videos in a folder no longer trigger repeated alerts, while explicitly selected wrong files still do.
-- More accurate MTS container audio-track detection; export reports note the verification strategy, tolerance and audio coverage.
-- Lossless trimming, batch export, project format, theme count, licensing rules and the minimum macOS version are unchanged.
+- More reliable export checks: merged and single-segment exports now check against the original footage in the same way, fixing false “review suggested” warnings on merged files. Footage with a changing frame rate is checked by actual time, and frame-rate detection is more stable when you reimport.
+- Closer audio and picture checks: after export, each audio track is checked for presence, duration and whether its start aligns with the picture. 10-bit, HDR and ProRes footage also get a more accurate check. MTS audio detection is more accurate too, reducing false missing-audio warnings.
+- High-frame-rate coverage continues: 100, 119.88 and 239.76 fps clips passed split and merge checks.
+- Quieter, clearer import messages: successful imports no longer show a popup. When something is not imported, you get one summary with counts and reasons. Ordinary non-video files in a folder no longer trigger repeated alerts; a file you explicitly pick, a folder with no video, or an unsupported video format still gets a warning. Files with the same name are automatically numbered and are not treated as failures or popups.
+- Easier-to-read export reports: they now say what was checked and how audio was covered, and still stay on this Mac only.
 
 #### Good to know
 
 - 0.7.8 is the next public release after 0.7.7.
+- Existing projects, media, export formats and lossless rules are unchanged — you can continue where you left off. No new format support or transcoding was added.
 - Theme rules are unchanged: Ember and Graphite are free; the other four themes are included with the Pro edition.
 - The lossless promise still covers video and audio only; timecode, subtitles, camera-private data and other auxiliary information remain outside it.
+- Export reports still stay on this Mac and are never uploaded automatically.
 - Users on 0.7.1–0.7.7 can check for and install this update inside the app; on 0.7.0 or earlier, download the latest installer from the website first.
+
+#### Need a hand?
+
+- If anything looks off after updating, write to hi@cutguild.com or send feedback from the app — we are here to help. Thank you for using CutGuild.
 
 ### Core features
 
