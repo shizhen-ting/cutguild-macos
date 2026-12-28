@@ -6,7 +6,7 @@
 不重新编码，帧级精确剪切原片数据；一次导入整个文件夹，标记片段后批量导出。无损只承诺画面和声音。  
 Frame-accurate cuts without re-encoding, batch import/export, and original video and audio quality. The lossless promise covers video and audio only; timecode, subtitles and camera-private data are not guaranteed.
 
-[官网 / Website](https://cutguild.com/) · [下载 0.7.7 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.7) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
+[官网 / Website](https://cutguild.com/) · [下载 0.7.8 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.8) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
 
 [中文](#中文) · [English](#english)
 
@@ -29,21 +29,23 @@ CutGuild 首剪是一款面向 Mac 的视频无损剪辑工具，适合：
 - 不重新压缩画面
 - 不替代 Final Cut Pro / DaVinci Resolve
 
-### 最新更新 0.7.7
+### 最新更新 0.7.8
 
 #### 这一版你会得到
 
-- 素材列表也能撤销了：导入一批素材、移除、清空列表进入同一条撤销链。一次导入算一个撤销节点，撤销/重做按时间顺序恢复素材顺序、选中项、主素材、项目上下文和播放头；免费版 10 条上限只在导入时检查，撤销不会绕过上限。
-- 卡片与金属边框的高光更亮一点：卡片内部可移动扫光峰值提高到 0.068，卡片金属边框 glint 峰值提高到 0.68；光带宽度、移动节奏、主题配色和暖曜专属比例保持不变。
-- 包含 0.7.6 的底层维护：导入、预览、缺失素材重定位、导出验证和导出会话完成兼容性整理；App 与 engine 当前构建均无警告。
-- 无损剪切、批量导出、项目格式、主题数量和授权规则保持不变。
+- 导出验证更准确：合并片段和单段使用同一套源时间线取样，修复合并文件误报“建议检查”；VFR 素材按实际时间点校验，重新导入时帧率识别更稳定。
+- 音频和画质检查更细：逐音轨核对数量、时长和 A/V 起点；10-bit、HDR、ProRes 等素材使用 16-bit 采样，普通 8-bit 仍走轻量路径。
+- 高帧率链路继续覆盖：100 / 119.88 / 239.76fps 真实素材的分段与合并验证通过。
+- 导入失败只弹一次汇总：说明已导入/未导入数量和原因；全部成功不打扰；文件夹里的普通非视频附件不会反复弹窗，主动选错文件仍会提示。
+- MTS 容器音轨探测更准确；导出报告会注明验证策略、容差和音频覆盖。
+- 无损剪切、批量导出、项目格式、主题数量、授权规则和最低系统版本不变。
 
 #### 需要你知道
 
-- 0.7.6 未单独公开发布；0.7.7 是 0.7.5 之后的下一次公开版。
-- 主题策略不变：暖曜、石墨免费，其余 4 套为专业版权益；官网说明已与 App 保持一致。
+- 0.7.8 是 0.7.7 之后的下一次公开版。
+- 主题策略不变：暖曜、石墨免费，其余 4 套为专业版权益。
 - 无损仍只承诺画面和声音；时间码、字幕与相机私有数据等拍摄附加信息的边界不变。
-- 已有 0.7.1–0.7.6 的用户可以直接在 App 内检查更新；0.7.0 及更早版本请先到官网下载最新版安装。
+- 已有 0.7.1–0.7.7 的用户可以直接在 App 内检查更新；0.7.0 及更早版本请先到官网下载最新版安装。
 
 ### 核心功能
 
@@ -97,26 +99,26 @@ https://cutguild.com/download.html
 或从 GitHub Release 下载：
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.7
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.8
 ```
 
 主下载（DMG）：
 
 ```text
-CutGuild-0.7.7.dmg
-SHA256: c0d421f12309272a08bdf866a222c399e5244dae4fd846e565b234e0606d3c85
+CutGuild-0.7.8.dmg
+SHA256: 41b494303b0caa7cf6596322ba0fe727b025f9c7c4f55b26471e323ee91e3da9
 ```
 
 备用 ZIP：
 
 ```text
-CutGuild-0.7.7.zip
-SHA256: 16eb8b5de30b8dd33ebe69eeb72948913fee6cf34a98a86615547585906c333d
+CutGuild-0.7.8.zip
+SHA256: 2d52a85bb87561aa1aa0964c8441856ecd08a3d3d2b81b4456a9cd37fc458580
 ```
 
 #### 2. 打开 DMG 并拖进「应用程序」
 
-双击打开 `CutGuild-0.7.7.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
+双击打开 `CutGuild-0.7.8.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
 使用 ZIP 备用包时，解压后把 `CutGuild.app` 拖进去即可。
 
 #### 3. 第一次打开
@@ -197,21 +199,23 @@ It does not:
 - re-compress video
 - replace Final Cut Pro / DaVinci Resolve
 
-### Latest update 0.7.7
+### Latest update 0.7.8
 
 #### What you get
 
-- Imported batches, removing clips and clearing the clip list now share one undo chain. One import batch is one undo step, and undo/redo restores clip order, selection, primary clip, project context and playhead in chronological order. The free 10-clip limit is still checked only at import time and cannot be bypassed by undo.
-- The moving highlight is a little brighter: the card sheen peak is 0.068 and the card metal-rim glint peak is 0.68. Band width, timing, theme colors and the warm-theme overrides are unchanged.
-- This release includes the underlying 0.7.6 maintenance: import, preview, missing-media relinking, export verification and export sessions were prepared for compatibility; the app and engine builds currently have 0 warnings.
-- Lossless cutting, batch export, project formats, the number of themes and licensing rules are unchanged.
+- More reliable export verification: merged and single exports use the same source-timeline sampling, fixing false “review suggested” flags on merged files; VFR sources are checked by time, and frame-rate detection is more stable on reimport.
+- More precise audio and quality checks: each audio track is checked for count, duration and A/V start; 10-bit, HDR and ProRes sources use 16-bit sampling while ordinary 8-bit stays on the light path.
+- High-frame-rate coverage continues: real 100 / 119.88 / 239.76 fps footage passed split and merge verification.
+- Import failures now produce one summary: imported and not-imported counts with reasons; successful imports stay quiet; ordinary non-video files beside videos in a folder no longer trigger repeated alerts, while explicitly selected wrong files still do.
+- More accurate MTS container audio-track detection; export reports note the verification strategy, tolerance and audio coverage.
+- Lossless trimming, batch export, project format, theme count, licensing rules and the minimum macOS version are unchanged.
 
 #### Good to know
 
-- 0.7.6 was not separately released; 0.7.7 is the next public release after 0.7.5.
-- Theme rules are unchanged: Ember and Graphite are free; the other four themes are included with the Pro edition. The website now says the same as the app.
-- The lossless promise still covers video and audio only; the boundaries for timecode, subtitles, camera-private data and other auxiliary information are unchanged.
-- Users on 0.7.1–0.7.6 can check for and install this update inside the app; on 0.7.0 or earlier, please download the latest installer from the website first.
+- 0.7.8 is the next public release after 0.7.7.
+- Theme rules are unchanged: Ember and Graphite are free; the other four themes are included with the Pro edition.
+- The lossless promise still covers video and audio only; timecode, subtitles, camera-private data and other auxiliary information remain outside it.
+- Users on 0.7.1–0.7.7 can check for and install this update inside the app; on 0.7.0 or earlier, download the latest installer from the website first.
 
 ### Core features
 
@@ -265,26 +269,26 @@ https://cutguild.com/download.html
 Or from the GitHub Release:
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.7
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.8
 ```
 
 Primary DMG:
 
 ```text
-CutGuild-0.7.7.dmg
-SHA256: c0d421f12309272a08bdf866a222c399e5244dae4fd846e565b234e0606d3c85
+CutGuild-0.7.8.dmg
+SHA256: 41b494303b0caa7cf6596322ba0fe727b025f9c7c4f55b26471e323ee91e3da9
 ```
 
 ZIP fallback:
 
 ```text
-CutGuild-0.7.7.zip
-SHA256: 16eb8b5de30b8dd33ebe69eeb72948913fee6cf34a98a86615547585906c333d
+CutGuild-0.7.8.zip
+SHA256: 2d52a85bb87561aa1aa0964c8441856ecd08a3d3d2b81b4456a9cd37fc458580
 ```
 
 #### 2. Open the DMG and move to Applications
 
-Open `CutGuild-0.7.7.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
+Open `CutGuild-0.7.8.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
 For the ZIP fallback, unzip it and drag `CutGuild.app` into Applications.
 
 #### 3. First launch
