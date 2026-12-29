@@ -6,7 +6,7 @@
 不重新编码，帧级精确剪切原片数据；一次导入整个文件夹，标记片段后批量导出。无损只承诺画面和声音。  
 Frame-accurate cuts without re-encoding, batch import/export, and original video and audio quality. The lossless promise covers video and audio only; timecode, subtitles and camera-private data are not guaranteed.
 
-[官网 / Website](https://cutguild.com/) · [下载 0.7.8 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.8) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
+[官网 / Website](https://cutguild.com/) · [下载 0.7.11 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.11) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
 
 [中文](#中文) · [English](#english)
 
@@ -29,28 +29,38 @@ CutGuild 首剪是一款面向 Mac 的视频无损剪辑工具，适合：
 - 不重新压缩画面
 - 不替代 Final Cut Pro / DaVinci Resolve
 
-### 最新更新 0.7.8
+### 最新更新 0.7.11
 
 #### 这一版你会得到
 
-- 导出检查更可靠：合并片段和单段导出都按原素材核对，修复了合并文件被误报“建议检查”的问题；帧率会变化的素材也按实际时间检查，重新导入时帧率识别更稳定。
-- 音频和画面检查更细：导出后会核对每条音轨是否存在、时长以及是否与画面的起点对应；10-bit、HDR、ProRes 等素材的检查也更准确。MTS 文件的音频检查同样更准确，减少把已有音轨误报成缺失。
-- 高帧率素材继续有覆盖：100、119.88、239.76 fps 素材的分段和合并验证都已通过。
-- 导入提示更安静、更清楚：全部成功不再弹窗；有文件没有导入时，只提示一次数量和原因。文件夹里的普通非视频附件不会反复弹窗；主动选错文件、文件夹里没有视频或不支持的视频格式仍会提示。同名文件自动编号不算失败，也不会弹窗。
-- 导出报告更好读：会写清检查了什么以及音轨覆盖情况，并继续只保存在本机。
+- 素材可以排序了：素材栏支持按名称、导入顺序、拍摄时间排序，并可切换升序/降序。排序作用于整个项目，列表和“导出全部”使用同一顺序。
+- 整个项目统一，不再只是一批一批排：多次导入后保持当前排序；排序方式和方向会随项目保存，重新打开继续使用。
+- 导入更顺手：拖入素材后的导入汇总不再挡住拖拽预览；连续导入时一次只显示一张汇总，关闭后再显示下一张。
+- 导入进行中再次拖入会排队：当前批次结束后自动继续，不用重新拖；导出进行中仍会提示等导出结束。
+- 界面更短、更统一：导入、搜索、导出位置和设置入口的用词更一致；英文排序标签更短，窄侧栏也不会把素材卡片撑出范围。
+- 项目恢复更稳：项目加载中断、外接盘素材恢复或文件暂时读不到时，项目条目和排序信息会保留，不会在下次保存时静默丢失。
+- 导入额度更准确：免费版只按最终成功导入的素材计算名额；损坏、重复或本机无法预览的文件不会再挤掉后面的有效素材。
+- 清空和备份更可靠：清空素材列表或移除最后一条后，重新打开不会恢复已经清空的旧列表；设置里的“备份项目…”会保存当前项目的最新状态。
+- 长时间使用更稳：查看长录音或反复切换大量素材时，内存占用更可控；完整时间轴缩略图和波形只保留最近使用的少量素材，较早看过的素材在重新打开时按需重建。
 
 #### 需要你知道
 
-- 0.7.8 是 0.7.7 之后的下一次公开版。
-- 已有项目、素材、导出格式和无损判定规则不变，升级后可以接着原来的工作；本版没有新增格式支持或转码功能。
-- 主题策略不变：暖曜、石墨免费，其余 4 套为专业版权益。
-- 无损仍只承诺画面和声音；时间码、字幕与相机私有数据等辅助信息不在无损承诺内。
-- 导出报告仍只保存在本机，不会自动上传。
-- 已有 0.7.1–0.7.7 的用户可以直接在 App 内检查更新；0.7.0 及更早版本请先到官网下载最新版安装。
+- 旧项目保持原来的素材顺序，新项目默认按名称排序。升级不会打乱已有项目里的素材编排。
+- 排序方式和方向随项目保存，不放在偏好设置里。改变排序会同时改变“导出全部”的顺序和输出文件名里的序号，请先确认顺序。
+- 项目文件格式升级到 v2。旧版本打开新版保存的项目会提示只读，不能覆盖；新版仍可正常读取旧项目。
+- “导入顺序”指素材加入项目的先后。同一批导入内部仍按文件名排序，不是 Finder 里勾选或拖入时的原始顺序。
+- 清空当前素材列表后，本次会话保留当前排序方式；重新启动或全新的空项目回到“名称”。
+- 导入按钮上不再显示 ⌘O 提示，但快捷键仍然可用。
+- 英文界面的排序短标签使用 Added（导入顺序）和 Taken（拍摄时间）；中文界面仍是“导入顺序”和“拍摄时间”。拍摄时间读取不到时使用文件创建时间兜底，仍然没有的排最后。
+- 切回较早查看的素材时，时间轴缩略图和波形会按需重新加载；素材封面和项目数据不受影响。
+- 原计划在 0.7.9 和 0.7.10 中发布的内容已合并到本版，版本号从 0.7.8 直接到 0.7.11。
+- 本版不新增视频格式、不引入转码，也不改变主题、价格、授权规则或隐私策略。
+- 授权校验方式已更新：激活码、设备席位和离线租约时长规则不变；升级后不需要重新购买或更换激活码。
 
 #### 需要帮忙？
 
-- 更新后如果遇到任何问题，欢迎直接写信到 hi@cutguild.com，或在 App 里发送反馈；我们会尽快帮你处理。谢谢你的支持。
+- 更新后先打开一个旧项目、再导入一个新项目，确认素材顺序和“导出全部”的顺序符合预期。
+- 如果某个项目的顺序和以前不一样，或在使用中发现问题，请在 App 里发送反馈，或直接写信到 hi@cutguild.com。谢谢。
 
 ### 核心功能
 
@@ -104,26 +114,26 @@ https://cutguild.com/download.html
 或从 GitHub Release 下载：
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.8
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.11
 ```
 
 主下载（DMG）：
 
 ```text
-CutGuild-0.7.8.dmg
-SHA256: 41b494303b0caa7cf6596322ba0fe727b025f9c7c4f55b26471e323ee91e3da9
+CutGuild-0.7.11.dmg
+SHA256: 7562db05c25437703f573c1fe1fcbc4ab48d4e4d0c3f1e625305959861f1567c
 ```
 
 备用 ZIP：
 
 ```text
-CutGuild-0.7.8.zip
-SHA256: 2d52a85bb87561aa1aa0964c8441856ecd08a3d3d2b81b4456a9cd37fc458580
+CutGuild-0.7.11.zip
+SHA256: 9322b1760deaaed1aa448b03975aab5a9d44bf2798aef8b0696b62726afa6371
 ```
 
 #### 2. 打开 DMG 并拖进「应用程序」
 
-双击打开 `CutGuild-0.7.8.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
+双击打开 `CutGuild-0.7.11.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
 使用 ZIP 备用包时，解压后把 `CutGuild.app` 拖进去即可。
 
 #### 3. 第一次打开
@@ -204,28 +214,38 @@ It does not:
 - re-compress video
 - replace Final Cut Pro / DaVinci Resolve
 
-### Latest update 0.7.8
+### Latest update 0.7.11
 
 #### What you get
 
-- More reliable export checks: merged and single-segment exports now check against the original footage in the same way, fixing false “review suggested” warnings on merged files. Footage with a changing frame rate is checked by actual time, and frame-rate detection is more stable when you reimport.
-- Closer audio and picture checks: after export, each audio track is checked for presence, duration and whether its start aligns with the picture. 10-bit, HDR and ProRes footage also get a more accurate check. MTS audio detection is more accurate too, reducing false missing-audio warnings.
-- High-frame-rate coverage continues: 100, 119.88 and 239.76 fps clips passed split and merge checks.
-- Quieter, clearer import messages: successful imports no longer show a popup. When something is not imported, you get one summary with counts and reasons. Ordinary non-video files in a folder no longer trigger repeated alerts; a file you explicitly pick, a folder with no video, or an unsupported video format still gets a warning. Files with the same name are automatically numbered and are not treated as failures or popups.
-- Easier-to-read export reports: they now say what was checked and how audio was covered, and still stay on this Mac only.
+- Sort your clips: sort by Name, Added, or Taken, and switch between ascending and descending order. Sorting applies to the whole project, so the list and Export All use the same order.
+- One consistent order across imports: sorting holds after multiple import batches; the sort mode and direction are saved with the project and restored when you reopen it.
+- A smoother import flow: the import summary no longer gets stuck over the drag preview; when several imports finish, summaries appear one at a time.
+- Dropping more clips while an import is running now queues them: they continue after the current batch, so you do not have to drag them again. Exporting still asks you to wait until the export finishes.
+- Shorter, more consistent interface text: import, search, output location and Preferences use more consistent wording. English sort labels are shorter and no longer push the material card out in a narrow sidebar.
+- Safer project recovery: if loading is interrupted, footage comes back from an external drive, or a file is temporarily unreadable, clip entries and sort information are kept instead of silently disappearing on the next save.
+- More accurate import limits: the free plan counts only clips that actually import. Damaged, duplicate or unplayable files no longer use up space and block valid clips behind them.
+- More reliable clearing and backup: after clearing the list, or removing the last clip, the old list will not come back when you reopen the app. Back Up Project in Preferences now saves the current project state.
+- Steadier long sessions: memory use is more controlled when viewing long recordings or switching among many clips. Full timeline thumbnails and waveforms are kept only for the most recently used clips; older ones rebuild when you open them again.
 
 #### Good to know
 
-- 0.7.8 is the next public release after 0.7.7.
-- Existing projects, media, export formats and lossless rules are unchanged — you can continue where you left off. No new format support or transcoding was added.
-- Theme rules are unchanged: Ember and Graphite are free; the other four themes are included with the Pro edition.
-- The lossless promise still covers video and audio only; timecode, subtitles, camera-private data and other auxiliary information remain outside it.
-- Export reports still stay on this Mac and are never uploaded automatically.
-- Users on 0.7.1–0.7.7 can check for and install this update inside the app; on 0.7.0 or earlier, download the latest installer from the website first.
+- Existing projects keep their current clip order; new projects default to Name. Upgrading does not rearrange existing projects.
+- Sort mode and direction are saved with each project, not in Preferences. Changing the sort also changes Export All order and the sequence numbers in output names, so check the order first.
+- Project files use format v2. Older app versions will open v2 projects read-only rather than overwriting them; the new version still opens older projects normally.
+- "Import order" means the order clips were added to the project. Within one imported batch, files are still ordered by filename; this is not the order in which you selected or dragged them in Finder.
+- Clearing the clip list keeps the current sort for this session; restarting the app or starting a brand-new empty project returns to Name.
+- The import button no longer shows the ⌘O hint, but the shortcut still works.
+- The English interface uses the short sort labels Added (import order) and Taken (capture time). If capture time is unavailable, file creation time is used; clips with neither are sorted last.
+- Switching back to a clip viewed earlier rebuilds its timeline thumbnails and waveform on demand; its cover image and project data are unaffected.
+- Everything planned for 0.7.9 and 0.7.10 is included here, so the version goes directly from 0.7.8 to 0.7.11.
+- This release does not add new video formats, introduce transcoding, or change themes, pricing, licensing rules or privacy.
+- Authorization verification has been updated. Activation codes, device seats and offline lease duration rules are unchanged; you do not need to buy again or replace your code after upgrading.
 
 #### Need a hand?
 
-- If anything looks off after updating, write to hi@cutguild.com or send feedback from the app — we are here to help. Thank you for using CutGuild.
+- After updating, open an existing project and import a new one, then check that the clip order and Export All order match what you expect.
+- If a project's order looks different from before, or if you run into any issue, send feedback in the app or email hi@cutguild.com. Thanks.
 
 ### Core features
 
@@ -279,26 +299,26 @@ https://cutguild.com/download.html
 Or from the GitHub Release:
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.8
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.11
 ```
 
 Primary DMG:
 
 ```text
-CutGuild-0.7.8.dmg
-SHA256: 41b494303b0caa7cf6596322ba0fe727b025f9c7c4f55b26471e323ee91e3da9
+CutGuild-0.7.11.dmg
+SHA256: 7562db05c25437703f573c1fe1fcbc4ab48d4e4d0c3f1e625305959861f1567c
 ```
 
 ZIP fallback:
 
 ```text
-CutGuild-0.7.8.zip
-SHA256: 2d52a85bb87561aa1aa0964c8441856ecd08a3d3d2b81b4456a9cd37fc458580
+CutGuild-0.7.11.zip
+SHA256: 9322b1760deaaed1aa448b03975aab5a9d44bf2798aef8b0696b62726afa6371
 ```
 
 #### 2. Open the DMG and move to Applications
 
-Open `CutGuild-0.7.8.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
+Open `CutGuild-0.7.11.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
 For the ZIP fallback, unzip it and drag `CutGuild.app` into Applications.
 
 #### 3. First launch
