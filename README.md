@@ -6,7 +6,7 @@
 不重新编码，帧级精确剪切原片数据；一次导入整个文件夹，标记片段后批量导出。无损只承诺画面和声音。  
 Frame-accurate cuts without re-encoding, batch import/export, and original video and audio quality. The lossless promise covers video and audio only; timecode, subtitles and camera-private data are not guaranteed.
 
-[官网 / Website](https://cutguild.com/) · [下载 0.7.11 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.11) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
+[官网 / Website](https://cutguild.com/) · [下载 0.8.0 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.8.0) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
 
 [中文](#中文) · [English](#english)
 
@@ -29,38 +29,34 @@ CutGuild 首剪是一款面向 Mac 的视频无损剪辑工具，适合：
 - 不重新压缩画面
 - 不替代 Final Cut Pro / DaVinci Resolve
 
-### 最新更新 0.7.11
+### 最新更新 0.8.0
 
 #### 这一版你会得到
 
-- 素材可以排序了：素材栏支持按名称、导入顺序、拍摄时间排序，并可切换升序/降序。排序作用于整个项目，列表和“导出全部”使用同一顺序。
-- 整个项目统一，不再只是一批一批排：多次导入后保持当前排序；排序方式和方向会随项目保存，重新打开继续使用。
-- 导入更顺手：拖入素材后的导入汇总不再挡住拖拽预览；连续导入时一次只显示一张汇总，关闭后再显示下一张。
-- 导入进行中再次拖入会排队：当前批次结束后自动继续，不用重新拖；导出进行中仍会提示等导出结束。
-- 界面更短、更统一：导入、搜索、导出位置和设置入口的用词更一致；英文排序标签更短，窄侧栏也不会把素材卡片撑出范围。
-- 项目恢复更稳：项目加载中断、外接盘素材恢复或文件暂时读不到时，项目条目和排序信息会保留，不会在下次保存时静默丢失。
-- 导入额度更准确：免费版只按最终成功导入的素材计算名额；损坏、重复或本机无法预览的文件不会再挤掉后面的有效素材。
-- 清空和备份更可靠：清空素材列表或移除最后一条后，重新打开不会恢复已经清空的旧列表；设置里的“备份项目…”会保存当前项目的最新状态。
-- 长时间使用更稳：查看长录音或反复切换大量素材时，内存占用更可控；完整时间轴缩略图和波形只保留最近使用的少量素材，较早看过的素材在重新打开时按需重建。
+- 每条素材都可以有自己的导出位置和名称了（专业版）。没有单独设置的素材继续跟随全局导出设置；导出一条素材仍然免费、无损。
+- 多条设置更省事：选中多条素材后，可以一次给它们设置位置或名称，不必逐条重复操作。所选素材里已有单独设置时，会先提醒你，确认后只覆盖勾选的项目。
+- 设置更经得起误操作：单条和多条设置都先作为草稿编辑，取消不会改动项目；有未完成设置时退出会先提醒；关闭主窗口后再打开，正在编辑的设置和已单独设置的素材列表都会保留。
+- 查找和管理更方便：右栏会显示有多少条素材使用了单独设置，可以进入列表逐条修改或统一恢复；最近用过的导出文件夹也会记住，方便下次直接选。
+- 偏好设置更清爽：“支持的格式”移到了“数据”页，导出页和其他默认页面都能完整显示，不用滚动就能看完；展开“显示全部快捷键”时仍可滚动查看完整列表。
+- 一些细节更稳：设置面板打开时，拖入的新素材不会绕过设置修改项目；英文界面里较长的标签和数值显示更完整。
+- 授权状态变化也更清楚：以前保存的单条导出设置如果遇到专业版停用，会标成“已保存但未生效”，导出改走全局位置和名称，设置仍会保留；重新激活专业版后自动恢复。免费版可以打开列表查看和清除这些已保存设置，但不能修改。
+- 悬浮提示统一：素材小圆钮、文件名、右栏下拉和其他说明都使用同一套主题玻璃；鼠标放到小圆钮上时只显示小圆钮自己的提示，不再和素材行提示同时出现。
+- 单条设置圆钮更容易分辨：已设置并启用时使用更饱满的主题强调色；未设置的入口更轻、更透明；已保存但专业版停用的入口仍保留锁定标记。六套主题都使用各自的强调色。
 
 #### 需要你知道
 
-- 旧项目保持原来的素材顺序，新项目默认按名称排序。升级不会打乱已有项目里的素材编排。
-- 排序方式和方向随项目保存，不放在偏好设置里。改变排序会同时改变“导出全部”的顺序和输出文件名里的序号，请先确认顺序。
-- 项目文件格式升级到 v2。旧版本打开新版保存的项目会提示只读，不能覆盖；新版仍可正常读取旧项目。
-- “导入顺序”指素材加入项目的先后。同一批导入内部仍按文件名排序，不是 Finder 里勾选或拖入时的原始顺序。
-- 清空当前素材列表后，本次会话保留当前排序方式；重新启动或全新的空项目回到“名称”。
-- 导入按钮上不再显示 ⌘O 提示，但快捷键仍然可用。
-- 英文界面的排序短标签使用 Added（导入顺序）和 Taken（拍摄时间）；中文界面仍是“导入顺序”和“拍摄时间”。拍摄时间读取不到时使用文件创建时间兜底，仍然没有的排最后。
-- 切回较早查看的素材时，时间轴缩略图和波形会按需重新加载；素材封面和项目数据不受影响。
-- 原计划在 0.7.9 和 0.7.10 中发布的内容已合并到本版，版本号从 0.7.8 直接到 0.7.11。
-- 本版不新增视频格式、不引入转码，也不改变主题、价格、授权规则或隐私策略。
-- 授权校验方式已更新：激活码、设备席位和离线租约时长规则不变；升级后不需要重新购买或更换激活码。
+- 单条和多条导出设置是专业版功能。免费版继续使用统一的导出位置和名称；单条素材导出仍然免费，多条素材批量导出仍需要专业版。
+- 项目文件格式升级到 v3。旧版本打开新版保存的项目会以只读方式打开，不能编辑或覆盖；新版仍可正常读取旧项目。
+- 如果专业版到期或解除本机激活，已经设置的单条/多条导出位置和名称会保留在项目里，但会停用；重新激活后会恢复。
+- 界面里显示命名规则时会用中点，例如“原名 · 序号”；实际导出的文件名仍用原来的连接方式，输出结果不变。
+- “支持的格式”现在在“数据”页；“输出格式”和“最近导出位置”仍在“导出”页。
+- 本版不新增支持的视频格式，不做转码，也不改变主题、价格、授权规则或隐私政策。
+- 从 0.7.11 升级不需要重新购买或更换激活码。
 
 #### 需要帮忙？
 
-- 更新后先打开一个旧项目、再导入一个新项目，确认素材顺序和“导出全部”的顺序符合预期。
-- 如果某个项目的顺序和以前不一样，或在使用中发现问题，请在 App 里发送反馈，或直接写信到 hi@cutguild.com。谢谢。
+- 更新后，先用一条素材试试单独设置导出位置和名称，再用“导出全部”确认每条素材都到了各自的位置。
+- 切换免费版和专业版后，可以检查原来的单独设置是否保留、重新激活后是否恢复。如果发现任何问题，请在 App 里发送反馈，或直接写信到 hi@cutguild.com。谢谢。
 
 ### 核心功能
 
@@ -114,26 +110,26 @@ https://cutguild.com/download.html
 或从 GitHub Release 下载：
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.11
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.8.0
 ```
 
 主下载（DMG）：
 
 ```text
-CutGuild-0.7.11.dmg
-SHA256: 7562db05c25437703f573c1fe1fcbc4ab48d4e4d0c3f1e625305959861f1567c
+CutGuild-0.8.0.dmg
+SHA256: 93ed37b2f4cfb442c545772410751bb84b36892d4e274aa852e44ea1b93b03aa
 ```
 
 备用 ZIP：
 
 ```text
-CutGuild-0.7.11.zip
-SHA256: 9322b1760deaaed1aa448b03975aab5a9d44bf2798aef8b0696b62726afa6371
+CutGuild-0.8.0.zip
+SHA256: f21f20a0595cf332736fd1ed79452f0dfca1a5cd3a4edb3aecf79fd6c897d767
 ```
 
 #### 2. 打开 DMG 并拖进「应用程序」
 
-双击打开 `CutGuild-0.7.11.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
+双击打开 `CutGuild-0.8.0.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
 使用 ZIP 备用包时，解压后把 `CutGuild.app` 拖进去即可。
 
 #### 3. 第一次打开
@@ -214,38 +210,34 @@ It does not:
 - re-compress video
 - replace Final Cut Pro / DaVinci Resolve
 
-### Latest update 0.7.11
+### Latest update 0.8.0
 
 #### What you get
 
-- Sort your clips: sort by Name, Added, or Taken, and switch between ascending and descending order. Sorting applies to the whole project, so the list and Export All use the same order.
-- One consistent order across imports: sorting holds after multiple import batches; the sort mode and direction are saved with the project and restored when you reopen it.
-- A smoother import flow: the import summary no longer gets stuck over the drag preview; when several imports finish, summaries appear one at a time.
-- Dropping more clips while an import is running now queues them: they continue after the current batch, so you do not have to drag them again. Exporting still asks you to wait until the export finishes.
-- Shorter, more consistent interface text: import, search, output location and Preferences use more consistent wording. English sort labels are shorter and no longer push the material card out in a narrow sidebar.
-- Safer project recovery: if loading is interrupted, footage comes back from an external drive, or a file is temporarily unreadable, clip entries and sort information are kept instead of silently disappearing on the next save.
-- More accurate import limits: the free plan counts only clips that actually import. Damaged, duplicate or unplayable files no longer use up space and block valid clips behind them.
-- More reliable clearing and backup: after clearing the list, or removing the last clip, the old list will not come back when you reopen the app. Back Up Project in Preferences now saves the current project state.
-- Steadier long sessions: memory use is more controlled when viewing long recordings or switching among many clips. Full timeline thumbnails and waveforms are kept only for the most recently used clips; older ones rebuild when you open them again.
+- You can now give each clip its own export location and name (Pro). Clips without their own settings keep using the global export settings; exporting a single clip remains free and lossless.
+- Set up several clips at once: select a group and give them a location or name together instead of repeating the same change for each clip. If any selected clips already have their own settings, you are warned first and only the fields you tick are overwritten.
+- Settings are safer to try: per-clip and multi-clip edits stay in drafts until you choose Done or Apply, so Cancel leaves the project untouched. If you quit with unfinished settings, you are asked first; closing the main window keeps the open settings and the list of clips with custom settings.
+- Easier to find and manage: the inspector shows how many clips have their own settings, and you can open the list to edit one clip or reset all of them. Recently used export folders are remembered so you can pick them again.
+- A cleaner Preferences window: Supported Formats now lives under Data, so Export and the other default pages fit without scrolling. Showing all shortcuts still expands into a longer, scrollable list.
+- Smaller fixes: dropping files while a settings panel is open can no longer change the project, and long English labels and values in the inspector display more completely.
+- License changes are clearer too: saved per-clip export settings are marked as saved but inactive when Pro stops, exports use the global location and name, and the settings are kept for reactivation. The free plan can open the list to view or clear those saved settings, but cannot edit them.
+- Hover tooltips now use the same themed glass everywhere: the per-clip button, file names, right-panel menus and other hints. Hovering the per-clip button shows only its own hint instead of stacking with the row hint.
+- Per-clip buttons are easier to tell apart: enabled settings use a fuller, more saturated theme accent, unset buttons are lighter and more transparent, and saved settings whose Pro license is inactive keep a lock marker. All six themes use their own accent color.
 
 #### Good to know
 
-- Existing projects keep their current clip order; new projects default to Name. Upgrading does not rearrange existing projects.
-- Sort mode and direction are saved with each project, not in Preferences. Changing the sort also changes Export All order and the sequence numbers in output names, so check the order first.
-- Project files use format v2. Older app versions will open v2 projects read-only rather than overwriting them; the new version still opens older projects normally.
-- "Import order" means the order clips were added to the project. Within one imported batch, files are still ordered by filename; this is not the order in which you selected or dragged them in Finder.
-- Clearing the clip list keeps the current sort for this session; restarting the app or starting a brand-new empty project returns to Name.
-- The import button no longer shows the ⌘O hint, but the shortcut still works.
-- The English interface uses the short sort labels Added (import order) and Taken (capture time). If capture time is unavailable, file creation time is used; clips with neither are sorted last.
-- Switching back to a clip viewed earlier rebuilds its timeline thumbnails and waveform on demand; its cover image and project data are unaffected.
-- Everything planned for 0.7.9 and 0.7.10 is included here, so the version goes directly from 0.7.8 to 0.7.11.
+- Per-clip and multi-clip export settings are a Pro feature. The free plan continues to use one global export location and name; single-clip export is still free, while batch export still requires Pro.
+- Project files now use format v3. Older app versions open v3 projects read-only and cannot edit or overwrite them; the new version still opens older projects.
+- If Pro expires or you deactivate this Mac, per-clip and multi-clip export locations and names already set in the project remain but are disabled. Activating Pro again restores them.
+- Name summaries in the app use a dot, such as Originals · Sequence. Actual export file names still use the same separators as before, so output names do not change.
+- Supported Formats is now on the Data page; Output Format and Recent Export Locations remain on the Export page.
 - This release does not add new video formats, introduce transcoding, or change themes, pricing, licensing rules or privacy.
-- Authorization verification has been updated. Activation codes, device seats and offline lease duration rules are unchanged; you do not need to buy again or replace your code after upgrading.
+- Upgrading from 0.7.11 does not require a new purchase or activation code.
 
 #### Need a hand?
 
-- After updating, open an existing project and import a new one, then check that the clip order and Export All order match what you expect.
-- If a project's order looks different from before, or if you run into any issue, send feedback in the app or email hi@cutguild.com. Thanks.
+- After updating, try setting a custom export location and name for one clip, then use Export All to confirm each clip lands where expected.
+- After switching between the free and Pro versions, check that existing per-clip settings are kept and return after activation. If you run into any problem, send feedback in the app or email hi@cutguild.com. Thanks.
 
 ### Core features
 
@@ -299,26 +291,26 @@ https://cutguild.com/download.html
 Or from the GitHub Release:
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.7.11
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.8.0
 ```
 
 Primary DMG:
 
 ```text
-CutGuild-0.7.11.dmg
-SHA256: 7562db05c25437703f573c1fe1fcbc4ab48d4e4d0c3f1e625305959861f1567c
+CutGuild-0.8.0.dmg
+SHA256: 93ed37b2f4cfb442c545772410751bb84b36892d4e274aa852e44ea1b93b03aa
 ```
 
 ZIP fallback:
 
 ```text
-CutGuild-0.7.11.zip
-SHA256: 9322b1760deaaed1aa448b03975aab5a9d44bf2798aef8b0696b62726afa6371
+CutGuild-0.8.0.zip
+SHA256: f21f20a0595cf332736fd1ed79452f0dfca1a5cd3a4edb3aecf79fd6c897d767
 ```
 
 #### 2. Open the DMG and move to Applications
 
-Open `CutGuild-0.7.11.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
+Open `CutGuild-0.8.0.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
 For the ZIP fallback, unzip it and drag `CutGuild.app` into Applications.
 
 #### 3. First launch
