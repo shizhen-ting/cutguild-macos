@@ -6,7 +6,7 @@
 不重新编码，帧级精确剪切原片数据；一次导入整个文件夹，标记片段后批量导出。无损只承诺画面和声音。  
 Frame-accurate cuts without re-encoding, batch import/export, and original video and audio quality. The lossless promise covers video and audio only; timecode, subtitles and camera-private data are not guaranteed.
 
-[官网 / Website](https://cutguild.com/) · [下载 0.8.1 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.8.1) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
+[官网 / Website](https://cutguild.com/) · [下载 0.8.2 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.8.2) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
 
 [中文](#中文) · [English](#english)
 
@@ -29,24 +29,24 @@ CutGuild 首剪是一款面向 Mac 的视频无损剪辑工具，适合：
 - 不重新压缩画面
 - 不替代 Final Cut Pro / DaVinci Resolve
 
-### 最新更新 0.8.1
+### 最新更新 0.8.2
 
 #### 这一版你会得到
 
-- 快捷键更稳定：打开并关闭偏好设置后，退格、空格、J/K/L 等单键快捷键不会整组失效；Command+K 等菜单快捷键保持原来的行为。
-- 输入优先：在搜索框或其他文字输入框中输入时，方向键优先移动文字光标，不会误动播放头；I/O、方向键和 Command+Delete 的快捷键统一按文本焦点优先处理。
-- 点击输入框外会自动结束文字编辑，快捷键随即恢复；偏好设置关闭、最小化或恢复时，快捷键门控会正确复位。
-- 搜索词只筛选素材列表显示，不会删除项目里的素材；当前选中的素材仍可在时间轴查看。
+- 右键和其他鼠标键点击时间轴、预览或空白区域时，也会结束文字编辑；搜索框不再一直占着输入焦点，快捷键更容易恢复。
+- 关闭再打开偏好设置时，上一次的升级成功或设备提示会被清理，不会重复出现；授权状态不受影响。
+- 快捷键路由新增行为级回归检查：关闭设置后方向键恢复可用，搜索框聚焦时方向键只移动文字光标。
 
 #### 需要你知道
 
-- 本次是快捷键修复版，不新增功能，不改变单条/多条导出设置、项目格式、授权、导出或文件命名。
-- 如果更新前快捷键已经失效，升级后会自动恢复；无需重新激活、重建项目或重新设置导出。
-- 搜索框有内容时，列表只显示名称匹配的素材；清空搜索后全部素材恢复显示。
+- 本版是快捷键体验的收尾修复，不新增功能，不改变导出、授权、项目格式，也不改变 Command+K / Command+E 现有的菜单行为。
+- 右键或其他鼠标键在非文本区域结束编辑后，如果还要继续搜索，请重新点一下搜索框。
+- 设置窗口重开只会清理临时提示，不会改变授权或设备绑定。
+- 从 0.8.1 升级不需要重新激活。
 
 #### 需要帮忙？
 
-- 更新后先打开再关闭一次偏好设置，再试空格、退格、J/K/L 和 Command+K；在搜索框输入时试左右键，确认文字光标移动而播放头不移动。
+- 更新后，在搜索框输入文字，再右键点一下时间轴、预览或空白区域，然后试方向键或空格，确认快捷键恢复；再打开并关闭一次偏好设置，确认上一次的升级或设备提示没有残留。
 - 如果仍有异常，请告诉我们使用的输入法（豆包、系统拼音或 ABC）和操作顺序，或直接写信到 hi@cutguild.com。谢谢。
 
 ### 核心功能
@@ -101,26 +101,26 @@ https://cutguild.com/download.html
 或从 GitHub Release 下载：
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.8.1
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.8.2
 ```
 
 主下载（DMG）：
 
 ```text
-CutGuild-0.8.1.dmg
-SHA256: 5e006963ca60e478b3db298e3e7436970f4814391dff0c38027c34d260168aa0
+CutGuild-0.8.2.dmg
+SHA256: bf3bca2ec89cfbc811940eb7740e8b3e03929a8d2cea86c42cd15abcef25daa7
 ```
 
 备用 ZIP：
 
 ```text
-CutGuild-0.8.1.zip
-SHA256: f13c2f874805a0dfc17295b03859fe657c625e8deb1479d34e0673531af760fd
+CutGuild-0.8.2.zip
+SHA256: 6c61a805263857fac563414ba2accb79894d7c37f69c65e86704733dc08b5774
 ```
 
 #### 2. 打开 DMG 并拖进「应用程序」
 
-双击打开 `CutGuild-0.8.1.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
+双击打开 `CutGuild-0.8.2.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
 使用 ZIP 备用包时，解压后把 `CutGuild.app` 拖进去即可。
 
 #### 3. 第一次打开
@@ -201,24 +201,24 @@ It does not:
 - re-compress video
 - replace Final Cut Pro / DaVinci Resolve
 
-### Latest update 0.8.1
+### Latest update 0.8.2
 
 #### What you get
 
-- More reliable shortcuts: after opening and closing Preferences, Backspace, Space and J/K/L no longer stay disabled as a group; Command+K and other menu shortcuts keep working as before.
-- Text input comes first: while typing in Search or another text field, the arrow keys move the text cursor instead of the playhead. I, O, the arrow keys and Command+Delete follow the same text-first rule.
-- Clicking outside a text field ends text editing and returns shortcuts immediately. Closing, minimizing or restoring Preferences now resets the shortcut gate correctly.
-- Search only filters the clip list; it never deletes clips from the project. The selected clip remains available in the timeline.
+- Right-clicking or using another mouse button on the timeline, preview or empty areas now also ends text editing. Search no longer keeps input focus indefinitely, so shortcuts recover more reliably.
+- When you close and reopen Preferences, the previous upgrade or device notice is cleared instead of showing again. Licensing is unaffected.
+- Shortcut routing now has behavior-level regression checks: arrow shortcuts recover after closing Preferences, and while Search is focused the arrow keys move only the text cursor.
 
 #### Good to know
 
-- This is a shortcut-fix release. It adds no new features and does not change per-clip or multi-clip export settings, project format, licensing, export or file naming.
-- If shortcuts had stopped working before the update, they recover after upgrading; there is no need to reactivate, rebuild the project or reconfigure exports.
-- While Search contains text, the list shows only clips whose names match it; clearing the query brings all clips back.
+- This release is a shortcut-experience cleanup. It adds no new features and does not change exporting, licensing, project format, or the current menu behavior of Command+K and Command+E.
+- After a right-click or other mouse click ends editing outside a text field, click Search again if you want to keep typing.
+- Reopening Preferences only clears temporary notices; it does not change licensing or device binding.
+- Upgrading from 0.8.1 does not require reactivation.
 
 #### Need a hand?
 
-- After updating, open and close Preferences once, then test Space, Backspace, J/K/L and Command+K. While typing in Search, test the left and right arrows and confirm the text cursor moves while the playhead does not.
+- After updating, type in Search, right-click the timeline, preview or an empty area, then try the arrow keys or Space and confirm shortcuts recover. Open and close Preferences once and confirm the previous upgrade or device notice did not remain.
 - If anything still fails, tell us which input method you use (Doubao, macOS Pinyin or ABC) and the steps, or email hi@cutguild.com. Thanks.
 
 ### Core features
@@ -273,26 +273,26 @@ https://cutguild.com/download.html
 Or from the GitHub Release:
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.8.1
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.8.2
 ```
 
 Primary DMG:
 
 ```text
-CutGuild-0.8.1.dmg
-SHA256: 5e006963ca60e478b3db298e3e7436970f4814391dff0c38027c34d260168aa0
+CutGuild-0.8.2.dmg
+SHA256: bf3bca2ec89cfbc811940eb7740e8b3e03929a8d2cea86c42cd15abcef25daa7
 ```
 
 ZIP fallback:
 
 ```text
-CutGuild-0.8.1.zip
-SHA256: f13c2f874805a0dfc17295b03859fe657c625e8deb1479d34e0673531af760fd
+CutGuild-0.8.2.zip
+SHA256: 6c61a805263857fac563414ba2accb79894d7c37f69c65e86704733dc08b5774
 ```
 
 #### 2. Open the DMG and move to Applications
 
-Open `CutGuild-0.8.1.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
+Open `CutGuild-0.8.2.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
 For the ZIP fallback, unzip it and drag `CutGuild.app` into Applications.
 
 #### 3. First launch
