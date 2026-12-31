@@ -6,7 +6,7 @@
 不重新编码，帧级精确剪切原片数据；一次导入整个文件夹，标记片段后批量导出。无损只承诺画面和声音。  
 Frame-accurate cuts without re-encoding, batch import/export, and original video and audio quality. The lossless promise covers video and audio only; timecode, subtitles and camera-private data are not guaranteed.
 
-[官网 / Website](https://cutguild.com/) · [下载 0.8.0 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.8.0) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
+[官网 / Website](https://cutguild.com/) · [下载 0.8.1 / Download](https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.8.1) · [更新日志 / Changelog](https://cutguild.com/changelog.html)
 
 [中文](#中文) · [English](#english)
 
@@ -29,34 +29,25 @@ CutGuild 首剪是一款面向 Mac 的视频无损剪辑工具，适合：
 - 不重新压缩画面
 - 不替代 Final Cut Pro / DaVinci Resolve
 
-### 最新更新 0.8.0
+### 最新更新 0.8.1
 
 #### 这一版你会得到
 
-- 每条素材都可以有自己的导出位置和名称了（专业版）。没有单独设置的素材继续跟随全局导出设置；导出一条素材仍然免费、无损。
-- 多条设置更省事：选中多条素材后，可以一次给它们设置位置或名称，不必逐条重复操作。所选素材里已有单独设置时，会先提醒你，确认后只覆盖勾选的项目。
-- 设置更经得起误操作：单条和多条设置都先作为草稿编辑，取消不会改动项目；有未完成设置时退出会先提醒；关闭主窗口后再打开，正在编辑的设置和已单独设置的素材列表都会保留。
-- 查找和管理更方便：右栏会显示有多少条素材使用了单独设置，可以进入列表逐条修改或统一恢复；最近用过的导出文件夹也会记住，方便下次直接选。
-- 偏好设置更清爽：“支持的格式”移到了“数据”页，导出页和其他默认页面都能完整显示，不用滚动就能看完；展开“显示全部快捷键”时仍可滚动查看完整列表。
-- 一些细节更稳：设置面板打开时，拖入的新素材不会绕过设置修改项目；英文界面里较长的标签和数值显示更完整。
-- 授权状态变化也更清楚：以前保存的单条导出设置如果遇到专业版停用，会标成“已保存但未生效”，导出改走全局位置和名称，设置仍会保留；重新激活专业版后自动恢复。免费版可以打开列表查看和清除这些已保存设置，但不能修改。
-- 悬浮提示统一：素材小圆钮、文件名、右栏下拉和其他说明都使用同一套主题玻璃；鼠标放到小圆钮上时只显示小圆钮自己的提示，不再和素材行提示同时出现。
-- 单条设置圆钮更容易分辨：已设置并启用时使用更饱满的主题强调色；未设置的入口更轻、更透明；已保存但专业版停用的入口仍保留锁定标记。六套主题都使用各自的强调色。
+- 快捷键更稳定：打开并关闭偏好设置后，退格、空格、J/K/L 等单键快捷键不会整组失效；Command+K 等菜单快捷键保持原来的行为。
+- 输入优先：在搜索框或其他文字输入框中输入时，方向键优先移动文字光标，不会误动播放头；I/O、方向键和 Command+Delete 的快捷键统一按文本焦点优先处理。
+- 点击输入框外会自动结束文字编辑，快捷键随即恢复；偏好设置关闭、最小化或恢复时，快捷键门控会正确复位。
+- 搜索词只筛选素材列表显示，不会删除项目里的素材；当前选中的素材仍可在时间轴查看。
 
 #### 需要你知道
 
-- 单条和多条导出设置是专业版功能。免费版继续使用统一的导出位置和名称；单条素材导出仍然免费，多条素材批量导出仍需要专业版。
-- 项目文件格式升级到 v3。旧版本打开新版保存的项目会以只读方式打开，不能编辑或覆盖；新版仍可正常读取旧项目。
-- 如果专业版到期或解除本机激活，已经设置的单条/多条导出位置和名称会保留在项目里，但会停用；重新激活后会恢复。
-- 界面里显示命名规则时会用中点，例如“原名 · 序号”；实际导出的文件名仍用原来的连接方式，输出结果不变。
-- “支持的格式”现在在“数据”页；“输出格式”和“最近导出位置”仍在“导出”页。
-- 本版不新增支持的视频格式，不做转码，也不改变主题、价格、授权规则或隐私政策。
-- 从 0.7.11 升级不需要重新购买或更换激活码。
+- 本次是快捷键修复版，不新增功能，不改变单条/多条导出设置、项目格式、授权、导出或文件命名。
+- 如果更新前快捷键已经失效，升级后会自动恢复；无需重新激活、重建项目或重新设置导出。
+- 搜索框有内容时，列表只显示名称匹配的素材；清空搜索后全部素材恢复显示。
 
 #### 需要帮忙？
 
-- 更新后，先用一条素材试试单独设置导出位置和名称，再用“导出全部”确认每条素材都到了各自的位置。
-- 切换免费版和专业版后，可以检查原来的单独设置是否保留、重新激活后是否恢复。如果发现任何问题，请在 App 里发送反馈，或直接写信到 hi@cutguild.com。谢谢。
+- 更新后先打开再关闭一次偏好设置，再试空格、退格、J/K/L 和 Command+K；在搜索框输入时试左右键，确认文字光标移动而播放头不移动。
+- 如果仍有异常，请告诉我们使用的输入法（豆包、系统拼音或 ABC）和操作顺序，或直接写信到 hi@cutguild.com。谢谢。
 
 ### 核心功能
 
@@ -110,26 +101,26 @@ https://cutguild.com/download.html
 或从 GitHub Release 下载：
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.8.0
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.8.1
 ```
 
 主下载（DMG）：
 
 ```text
-CutGuild-0.8.0.dmg
-SHA256: 93ed37b2f4cfb442c545772410751bb84b36892d4e274aa852e44ea1b93b03aa
+CutGuild-0.8.1.dmg
+SHA256: 5e006963ca60e478b3db298e3e7436970f4814391dff0c38027c34d260168aa0
 ```
 
 备用 ZIP：
 
 ```text
-CutGuild-0.8.0.zip
-SHA256: f21f20a0595cf332736fd1ed79452f0dfca1a5cd3a4edb3aecf79fd6c897d767
+CutGuild-0.8.1.zip
+SHA256: f13c2f874805a0dfc17295b03859fe657c625e8deb1479d34e0673531af760fd
 ```
 
 #### 2. 打开 DMG 并拖进「应用程序」
 
-双击打开 `CutGuild-0.8.0.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
+双击打开 `CutGuild-0.8.1.dmg`，把 `CutGuild.app` 拖进「应用程序」文件夹。<br>
 使用 ZIP 备用包时，解压后把 `CutGuild.app` 拖进去即可。
 
 #### 3. 第一次打开
@@ -210,34 +201,25 @@ It does not:
 - re-compress video
 - replace Final Cut Pro / DaVinci Resolve
 
-### Latest update 0.8.0
+### Latest update 0.8.1
 
 #### What you get
 
-- You can now give each clip its own export location and name (Pro). Clips without their own settings keep using the global export settings; exporting a single clip remains free and lossless.
-- Set up several clips at once: select a group and give them a location or name together instead of repeating the same change for each clip. If any selected clips already have their own settings, you are warned first and only the fields you tick are overwritten.
-- Settings are safer to try: per-clip and multi-clip edits stay in drafts until you choose Done or Apply, so Cancel leaves the project untouched. If you quit with unfinished settings, you are asked first; closing the main window keeps the open settings and the list of clips with custom settings.
-- Easier to find and manage: the inspector shows how many clips have their own settings, and you can open the list to edit one clip or reset all of them. Recently used export folders are remembered so you can pick them again.
-- A cleaner Preferences window: Supported Formats now lives under Data, so Export and the other default pages fit without scrolling. Showing all shortcuts still expands into a longer, scrollable list.
-- Smaller fixes: dropping files while a settings panel is open can no longer change the project, and long English labels and values in the inspector display more completely.
-- License changes are clearer too: saved per-clip export settings are marked as saved but inactive when Pro stops, exports use the global location and name, and the settings are kept for reactivation. The free plan can open the list to view or clear those saved settings, but cannot edit them.
-- Hover tooltips now use the same themed glass everywhere: the per-clip button, file names, right-panel menus and other hints. Hovering the per-clip button shows only its own hint instead of stacking with the row hint.
-- Per-clip buttons are easier to tell apart: enabled settings use a fuller, more saturated theme accent, unset buttons are lighter and more transparent, and saved settings whose Pro license is inactive keep a lock marker. All six themes use their own accent color.
+- More reliable shortcuts: after opening and closing Preferences, Backspace, Space and J/K/L no longer stay disabled as a group; Command+K and other menu shortcuts keep working as before.
+- Text input comes first: while typing in Search or another text field, the arrow keys move the text cursor instead of the playhead. I, O, the arrow keys and Command+Delete follow the same text-first rule.
+- Clicking outside a text field ends text editing and returns shortcuts immediately. Closing, minimizing or restoring Preferences now resets the shortcut gate correctly.
+- Search only filters the clip list; it never deletes clips from the project. The selected clip remains available in the timeline.
 
 #### Good to know
 
-- Per-clip and multi-clip export settings are a Pro feature. The free plan continues to use one global export location and name; single-clip export is still free, while batch export still requires Pro.
-- Project files now use format v3. Older app versions open v3 projects read-only and cannot edit or overwrite them; the new version still opens older projects.
-- If Pro expires or you deactivate this Mac, per-clip and multi-clip export locations and names already set in the project remain but are disabled. Activating Pro again restores them.
-- Name summaries in the app use a dot, such as Originals · Sequence. Actual export file names still use the same separators as before, so output names do not change.
-- Supported Formats is now on the Data page; Output Format and Recent Export Locations remain on the Export page.
-- This release does not add new video formats, introduce transcoding, or change themes, pricing, licensing rules or privacy.
-- Upgrading from 0.7.11 does not require a new purchase or activation code.
+- This is a shortcut-fix release. It adds no new features and does not change per-clip or multi-clip export settings, project format, licensing, export or file naming.
+- If shortcuts had stopped working before the update, they recover after upgrading; there is no need to reactivate, rebuild the project or reconfigure exports.
+- While Search contains text, the list shows only clips whose names match it; clearing the query brings all clips back.
 
 #### Need a hand?
 
-- After updating, try setting a custom export location and name for one clip, then use Export All to confirm each clip lands where expected.
-- After switching between the free and Pro versions, check that existing per-clip settings are kept and return after activation. If you run into any problem, send feedback in the app or email hi@cutguild.com. Thanks.
+- After updating, open and close Preferences once, then test Space, Backspace, J/K/L and Command+K. While typing in Search, test the left and right arrows and confirm the text cursor moves while the playhead does not.
+- If anything still fails, tell us which input method you use (Doubao, macOS Pinyin or ABC) and the steps, or email hi@cutguild.com. Thanks.
 
 ### Core features
 
@@ -291,26 +273,26 @@ https://cutguild.com/download.html
 Or from the GitHub Release:
 
 ```text
-https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.8.0
+https://github.com/shizhen-ting/cutguild-macos/releases/tag/v0.8.1
 ```
 
 Primary DMG:
 
 ```text
-CutGuild-0.8.0.dmg
-SHA256: 93ed37b2f4cfb442c545772410751bb84b36892d4e274aa852e44ea1b93b03aa
+CutGuild-0.8.1.dmg
+SHA256: 5e006963ca60e478b3db298e3e7436970f4814391dff0c38027c34d260168aa0
 ```
 
 ZIP fallback:
 
 ```text
-CutGuild-0.8.0.zip
-SHA256: f21f20a0595cf332736fd1ed79452f0dfca1a5cd3a4edb3aecf79fd6c897d767
+CutGuild-0.8.1.zip
+SHA256: f13c2f874805a0dfc17295b03859fe657c625e8deb1479d34e0673531af760fd
 ```
 
 #### 2. Open the DMG and move to Applications
 
-Open `CutGuild-0.8.0.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
+Open `CutGuild-0.8.1.dmg`, then drag `CutGuild.app` into the Applications folder.<br>
 For the ZIP fallback, unzip it and drag `CutGuild.app` into Applications.
 
 #### 3. First launch
